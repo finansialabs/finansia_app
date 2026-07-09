@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../data/models/quick_action_data.dart';
+import '../../../kpr/presentation/pages/kpr_calculator_page.dart'; // ✅ IMPORT ROUTING KPR
 
 class QuickActionGrid extends StatefulWidget {
   const QuickActionGrid({super.key});
@@ -12,6 +13,7 @@ class QuickActionGrid extends StatefulWidget {
 class _QuickActionGridState extends State<QuickActionGrid> {
   bool _isExpanded = false;
 
+  // ✅ KPR disisipkan di Index ID '5'
   final List<QuickActionData> _actions = [
     const QuickActionData(
         id: '1',
@@ -35,9 +37,9 @@ class _QuickActionGridState extends State<QuickActionGrid> {
         color: Colors.purple),
     const QuickActionData(
         id: '5',
-        icon: Icons.pie_chart_outline_rounded,
-        label: "Budget",
-        color: Colors.orange),
+        icon: Icons.real_estate_agent_rounded,
+        label: "KPR",
+        color: Colors.orange), // ✅ MENU KPR
     const QuickActionData(
         id: '6',
         icon: Icons.bar_chart_rounded,
@@ -62,6 +64,17 @@ class _QuickActionGridState extends State<QuickActionGrid> {
     });
   }
 
+  void _handleActionTap(QuickActionData item) {
+    // ✅ LOGIKA NAVIGASI
+    if (item.label == "KPR") {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const KprCalculatorPage()),
+      );
+    }
+    // TODO: Tambahkan navigasi modul lain di sini nanti
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -71,9 +84,8 @@ class _QuickActionGridState extends State<QuickActionGrid> {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start, // ✅ KUNCI FIX 1
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // ✅ KUNCI FIX 2: Membungkus Column dengan Expanded
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,8 +104,8 @@ class _QuickActionGridState extends State<QuickActionGrid> {
                               "Tekan lama dan geser untuk memindahkan",
                               style: TextStyle(
                                   fontSize: 11, color: AppColors.textSecondary),
-                              maxLines: 2, // ✅ KUNCI FIX 3
-                              overflow: TextOverflow.ellipsis, // ✅ KUNCI FIX 4
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             )
                           : const SizedBox.shrink(),
                     )
@@ -159,35 +171,38 @@ class _QuickActionGridState extends State<QuickActionGrid> {
   }
 
   Widget _buildActionIcon(QuickActionData item, {required bool isHovered}) {
-    return Container(
-      decoration: BoxDecoration(
-        color: isHovered ? AppColors.neutral200 : Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            height: 56,
-            width: 56,
-            decoration: BoxDecoration(
-              color: item.color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(16),
+    return GestureDetector(
+      onTap: () => _handleActionTap(item), // ✅ TRIGGER NAVIGASI DI SINI
+      child: Container(
+        decoration: BoxDecoration(
+          color: isHovered ? AppColors.neutral200 : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              height: 56,
+              width: 56,
+              decoration: BoxDecoration(
+                color: item.color.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Icon(item.icon, color: item.color, size: 28),
             ),
-            child: Icon(item.icon, color: item.color, size: 28),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            item.label,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                color: AppColors.neutral700,
-                fontSize: 11,
-                fontWeight: FontWeight.w600),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Text(
+              item.label,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                  color: AppColors.neutral700,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
       ),
     );
   }
