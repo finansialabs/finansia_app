@@ -252,7 +252,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                         TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
-                  value: _selectedWallet,
+                  initialValue: _selectedWallet,
                   icon: const Icon(Icons.keyboard_arrow_down_rounded,
                       color: AppColors.neutral400),
                   decoration: InputDecoration(

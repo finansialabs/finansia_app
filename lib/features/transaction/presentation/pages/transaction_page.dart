@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../widgets/expense_form.dart';
-import '../widgets/income_form.dart'; // ✅ IMPORT TAMBAHAN
+import '../widgets/income_form.dart';
+import '../widgets/transfer_form.dart'; // ✅ Import Form Transfer
 
 class TransactionPage extends StatelessWidget {
   const TransactionPage({super.key});
@@ -63,10 +64,8 @@ class TransactionPage extends StatelessWidget {
         body: const TabBarView(
           children: [
             ExpenseForm(),
-            IncomeForm(), // ✅ MEMANGGIL WIDGET FORM PEMASUKAN YANG BARU DIBUAT
-            Center(
-                child: Text("Form Transfer (Segera Hadir)",
-                    style: TextStyle(color: AppColors.textSecondary))),
+            IncomeForm(),
+            TransferForm(), // ✅ Widget Transfer Form yang baru dirender
           ],
         ),
       ),
