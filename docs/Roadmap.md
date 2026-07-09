@@ -11,7 +11,7 @@
 * [x] 2. Modul 2: Authentication & Security (Login, Register, PIN, Biometric).
 * [x] 3. Modul 3: Dashboard & Main Layout (Bottom Nav, 8 Aksi Cepat, Banner).
 * [x] 4. Modul 4, 5 & 7: Manajemen Dompet, Transaksi (3-in-1 Form), KPR 240 Bulan.
-* [ ] 5. Modul 6: UI Smart Bottom Sheet untuk AI Scanner.
+* [x] 5. Modul 6: UI Smart Bottom Sheet untuk AI Scanner.
 * [ ] 6. Modul 8 & 9: UI Perencanaan, Target Tabungan, Profil (Paywall Pro, Ekspor Data).
 
 **Fase 3: Integrasi Backend (Supabase) & Logika Sistem**
