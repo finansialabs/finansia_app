@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../scanner/presentation/pages/scanner_camera_page.dart'; // ✅ Import halaman kamera Scanner
 
 class SmartAIBottomSheet extends StatelessWidget {
   const SmartAIBottomSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // ✅ Mengambil ukuran padding sistem (System Bottom Navigation Bar)
+    final double systemBottomPadding = MediaQuery.paddingOf(context).bottom;
+
     return Padding(
-      padding: const EdgeInsets.all(24.0),
+      // ✅ Menambahkan padding sistem ke padding dasar agar UI tidak tertutup
+      padding:
+          EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 24.0 + systemBottomPadding),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -40,12 +46,21 @@ class SmartAIBottomSheet extends StatelessWidget {
               _buildAIButton(
                 icon: Icons.document_scanner_rounded,
                 label: "Pindai Struk (OCR)",
-                onTap: () => Navigator.pop(context),
+                onTap: () {
+                  // ✅ Logika Navigasi Terintegrasi
+                  Navigator.pop(context); // 1. Tutup bottom sheet
+                  Navigator.push(
+                    // 2. Buka layar simulasi kamera
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const ScannerCameraPage()),
+                  );
+                },
               ),
               _buildAIButton(
                 icon: Icons.mic_rounded,
                 label: "Input Suara",
-                onTap: () => Navigator.pop(context),
+                onTap: () => Navigator.pop(context), // TODO: Modul Input Suara
               ),
             ],
           ),
@@ -77,9 +92,10 @@ class SmartAIBottomSheet extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-                fontWeight: FontWeight.w600,
-                color: AppColors.neutral800,
-                fontSize: 14),
+              fontWeight: FontWeight.w600,
+              color: AppColors.neutral800,
+              fontSize: 14,
+            ),
           )
         ],
       ),
