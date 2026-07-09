@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart'; // ✅ TAMBAHAN: Untuk mengontrol Status Bar
+import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../widgets/smart_ai_bottom_sheet.dart';
 import 'dashboard_page.dart';
+import '../../../transaction/presentation/pages/transaction_page.dart'; // ✅ Import Halaman Transaksi
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -16,10 +17,7 @@ class _MainPageState extends State<MainPage> {
 
   final List<Widget> _pages = [
     const DashboardPage(),
-    const Scaffold(
-        body: Center(
-            child: Text("Halaman Transaksi",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)))),
+    const TransactionPage(), // ✅ Menggunakan Halaman Transaksi 3-in-1
     const Scaffold(
         body: Center(
             child: Text("Halaman Laporan",
@@ -83,7 +81,6 @@ class _MainPageState extends State<MainPage> {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ REFACTOR: Membungkus seluruh aplikasi dengan AnnotatedRegion dinamis
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
         statusBarColor:
@@ -91,8 +88,7 @@ class _MainPageState extends State<MainPage> {
         // Logika cerdas: Ikon Putih jika di Dashboard, Ikon Hitam jika di tab lain
         statusBarIconBrightness:
             _selectedIndex == 0 ? Brightness.light : Brightness.dark,
-        systemNavigationBarColor:
-            Colors.white, // Menyesuaikan warna background navigasi bawah
+        systemNavigationBarColor: Colors.white,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
@@ -110,6 +106,7 @@ class _MainPageState extends State<MainPage> {
               clipBehavior: Clip.none,
               alignment: Alignment.bottomCenter,
               children: [
+                // 1. Kotak Background Navigasi Bawah
                 Container(
                   width: double.infinity,
                   height: 72,
@@ -139,7 +136,9 @@ class _MainPageState extends State<MainPage> {
                             icon: Icons.history_rounded,
                             label: "Transaksi",
                             index: 1),
-                        const SizedBox(width: 70),
+                        const SizedBox(
+                            width:
+                                70), // Ruang statis di tengah untuk menampung FAB
                         _buildNavItem(
                             icon: Icons.analytics_rounded,
                             label: "Laporan",
@@ -152,8 +151,11 @@ class _MainPageState extends State<MainPage> {
                     ),
                   ),
                 ),
+
+                // 2. FAB & Teks AI Scan
                 Positioned(
-                  bottom: 12,
+                  bottom:
+                      12, // Membuat teks "AI Scan" sejajar dengan teks menu lain
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -161,7 +163,7 @@ class _MainPageState extends State<MainPage> {
                         onTap: _openSmartAISheet,
                         borderRadius: BorderRadius.circular(24),
                         child: Container(
-                          width: 48,
+                          width: 48, // Ukuran proporsional
                           height: 48,
                           decoration: const BoxDecoration(
                             color: AppColors.primary,
@@ -181,6 +183,7 @@ class _MainPageState extends State<MainPage> {
                           ),
                         ),
                       ),
+                      // Jarak 8px ini mendorong FAB naik overlap 1/3 bagian
                       const SizedBox(height: 8),
                       const Text(
                         'AI Scan',
