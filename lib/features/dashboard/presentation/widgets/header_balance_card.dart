@@ -28,7 +28,7 @@ class HeaderBalanceCard extends StatelessWidget {
                     backgroundColor: AppColors.neutral200,
                     child: ClipOval(
                       child: SvgPicture.asset(
-                        'assets/images/avatars/avatar_male.svg',
+                        'assets/images/avatars/avatar_default.svg',
                         width: 40,
                         height: 40,
                         fit: BoxFit.cover,

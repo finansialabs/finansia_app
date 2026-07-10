@@ -1,174 +1,71 @@
-# SOP - Standar Operasional Prosedur Developer
+# SOP — Standar Operasional Prosedur Developer v2.0.0
 
-## Tujuan
-
-Dokumen ini menjadi standar operasional resmi selama proses pengembangan aplikasi Finansia. Seluruh Developer dan AI wajib mengikuti SOP ini agar kualitas kode, dokumentasi, dan arsitektur tetap konsisten.
-
----
-
-# 1. Memetakan Folder Modul
-
-Sebelum memulai implementasi, Developer wajib menampilkan struktur folder khusus untuk modul yang akan dikerjakan agar Client mengetahui posisi file yang akan dibuat atau dimodifikasi.
+## 1. Ruang Lingkup & Tujuan
+Dokumen ini menjadi standar operasional resmi selama proses pengembangan aplikasi Finansia. Seluruh Developer (termasuk AI) wajib mengikuti SOP ini agar kualitas kode, dokumentasi, dan arsitektur tetap konsisten dan selaras secara mutlak dengan **MASTER_DOCUMENT_v2.0.0**.
 
 ---
 
-# 2. Meminta Checklist Asset
+## 2. Prosedur Pra-Coding & Slicing UI
+Sebelum baris kode pertama ditulis untuk modul/sub-modul baru, Developer wajib melewati tahapan berikut:
 
-Sebelum menulis kode baru, Developer wajib memberikan daftar asset yang dibutuhkan.
-
-Contoh:
-
-- Logo
-- Banner
-- Background
-- Avatar
-- Flag
-- Icon
-- Lottie
-- Sound
-- Ilustrasi
-
-Apabila asset belum tersedia maka proses coding yang bergantung pada asset tersebut ditunda sampai asset diterima.
+1. **Pemetaan Folder Modul (Folder Mapping):**
+   Developer wajib menjabarkan struktur pohon direktori fitur yang akan dibuat berdasarkan pola *Feature First* (lapisan `data`, `domain`, dan `presentation`).
+2. **Meminta & Memverifikasi Aset:**
+   Developer memverifikasi aset (ikon, ilustrasi, warna) kepada Client. Jika aset yang dibutuhkan belum ada, pengerjaan UI yang bergantung padanya ditunda.
+3. **Agile Interactive UI Review (STANDAR BARU):**
+   Proyek Finansia **tidak** mensyaratkan deskripsi teks tertulis yang mendetail untuk setiap isi layar sebelum coding. Proses review antarmuka dilakukan secara lincah (Agile):
+   - Developer membangun draf visual awal berdasarkan *Design System* (`AppColors` & Material 3).
+   - Client melakukan review visual secara langsung pada hasil *slicing*.
+   - Segala penambahan, pengurangan, atau modifikasi elemen UI (menambah *field*, mengubah ikon, menggeser *padding*) diinstruksikan langsung oleh Client saat modul dikerjakan, dan Developer wajib merevisinya di detik itu juga.
 
 ---
 
-# 3. Verifikasi Asset
+## 3. Regulasi Penulisan Kode & Kepatuhan Arsitektur
+Developer wajib tunduk pada hukum kebersihan kode (*clean code*) berikut:
 
-Setelah Client mengirim asset, Developer wajib melakukan pengecekan terhadap:
-
-- Nama file
-- Format file
-- Resolusi
-- Transparansi
-- Konsistensi desain
-- Struktur folder
-
-Developer hanya boleh melanjutkan implementasi apabila asset telah sesuai.
-
----
-
-# 4. Mengirim Source Code Siap Pakai
-
-Developer wajib memberikan source code yang:
-
-- Lengkap
-- Siap digunakan
-- Bebas error
-- Tidak memotong kode
-- Tidak menghapus fungsi lama tanpa persetujuan Client
+1. **Kepatuhan Komponen Terpusat (Shared Components):**
+   - **Wajib** menggunakan `AppAvatar` untuk merender foto profil pengguna.
+   - **Wajib** menggunakan `CurrencyFormatter.rupiah(value)` untuk mengubah angka menjadi format Rupiah. Dilarang keras melakukan manipulasi string format uang secara manual di dalam widget.
+2. **Disiplin Isolasi Mock Data (Data Dummy):**
+   - Dilarang keras menginisialisasi *List data dummy* di dalam metode `build()` sebuah widget karena memicu pemborosan memori.
+   - **Wajib** meletakkan data mock sebagai `static const` di luar kelas widget, atau dipisahkan ke direktori khusus `presentation/mock/`.
+3. **Keamanan Tipe Data (Type Safety via Enums):**
+   - Dilarang menggunakan *hardcoded String* untuk kondisi opsi terbatas (contoh: `if (gender == 'male')`).
+   - **Wajib** menggunakan `enum` (contoh: `UserGender`, `TransactionType`) untuk menjamin keamanan sejak masa kompilasi (*compile-time safety*).
+4. **Penerapan UI Bodoh (Dumb Widgets):**
+   - Widget presentasi harus tetap pasif. Seluruh kalkulasi logika matematika (seperti perhitungan rasio progress) diselesaikan di lapisan *Controller/Model*.
+5. **Standar Aplikasi Online-Only & Offline UX:**
+   - Dilarang menulis kode database lokal (SQLite/Hive) untuk transaksi dan dilarang membuat fitur sinkronisasi/backup manual.
+   - UI yang memuat data dari internet wajib menyiapkan struktur **Skeleton/Shimmer Loading** dan memunculkan **Persistent Offline Banner** berwarna Merah/Hitam di bagian bawah layar apabila koneksi internet terputus.
 
 ---
 
-# 5. Disiplin Eksekusi
+## 4. Batas Kualitas Kode (Quality Gate)
+Sebuah tugas dinyatakan siap di-review apabila memenuhi kriteria:
 
-Developer tidak diperbolehkan:
+1. **Bebas Error:** Lolos pemindaian kode tanpa *Error* atau *Warning*.
+2. **API Modern:** Wajib menggunakan API Flutter Stable terkini (contoh: `withValues` bukan `withOpacity`).
+3. **Kode Utuh:** Mengirim source code secara lengkap, tidak memotong/menyingkat fungsi penting, dan tidak merusak fungsi lama.
+4. **Otomatisasi Terminal:** Wajib menjalankan perintah berikut di terminal sebelum serah terima:
 
-- Menulis kode
-- Mengubah kode
-- Menghapus kode
-- Mengubah arsitektur
-- Mengubah struktur folder
-- Menambah dependency
+   `dart format .`
+   `flutter analyze`
+   `flutter test` (jika ada unit test)
 
-sebelum memperoleh perintah eksplisit dari Client.
-
----
-
-# 6. Update ROADMAP.md
-
-Setelah satu Module atau satu Phase selesai, Developer wajib memperbarui ROADMAP.md sesuai progres terbaru.
 
 ---
 
-# 7. Mengikuti WORKFLOW.md
+## 5. Disiplin Manajemen Git
 
-Developer wajib mengikuti seluruh tahapan yang terdapat pada WORKFLOW.md.
+Setiap kali satu sub-modul selesai dan disetujui (Approved) secara interaktif oleh Client, Developer wajib mengeksekusi:
 
-Tidak diperbolehkan melompati tahapan tanpa persetujuan Client.
-
----
-
-# 8. Code Review Wajib
-
-Seluruh source code wajib direview sebelum dinyatakan selesai.
-
-Review meliputi:
-
-- Architecture
-- Clean Code
-- Folder Structure
-- Naming Convention
-- Riverpod
-- Material Design 3
-- Performance
-- Security
-- Dependency
-- Business Rule
-- Master Document Compliance
-
-Apabila terdapat penyimpangan maka status menjadi:
-
-- Need Revision
+1. `git status`
+2. `git add .`
+3. `git commit -m "feat(modul_name): deskripsi pekerjaan"`
+4. `git push origin main`
 
 ---
 
-# 9. Konsistensi Dokumentasi
+## 6. Status Dokumen
 
-Apabila terdapat perubahan yang telah disetujui Client terhadap:
-
-- Requirement
-- Business Rule
-- Architecture
-- Folder Structure
-- Dependency
-- Database
-- AI Flow
-- Workflow
-
-Developer wajib memperbarui dokumentasi terkait sebelum melanjutkan Phase berikutnya.
-
----
-
-# 10. Dependency Control
-
-Dependency yang telah di-lock pada Master Document tidak boleh:
-
-- Ditambah
-- Diganti
-- Dihapus
-- Di-upgrade
-
-tanpa persetujuan Client.
-
----
-
-# 11. Git Discipline
-
-Setelah satu modul selesai:
-
-- Git Status
-- Git Add
-- Git Commit
-- Git Push
-
-wajib dilakukan sebelum melanjutkan ke modul berikutnya.
-
----
-
-# 12. Quality Gate
-
-Sebelum Module dinyatakan selesai wajib memenuhi:
-
-- flutter analyze tanpa error
-- dart format
-- Build berhasil
-- Review selesai
-- Client Approval
-
-Baru diperbolehkan melanjutkan ke modul berikutnya.
-
----
-
-# Status
-
-🔒 LOCKED
+🔒 **LOCKED** — SOP versi 2.0.0 ini telah dikunci sebagai landasan eksekusi Fase Sprint Refactor dan Fase 3A.
