@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/utils/currency_formatter.dart';
+import '../../data/models/transaction_model.dart'; // ✅ Model Baru Dirujuk Di Sini
+import '../mock/mock_dashboard_data.dart';
 
 class RecentTransactions extends StatelessWidget {
   const RecentTransactions({super.key});
@@ -14,14 +17,13 @@ class RecentTransactions extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                "Transaksi Terakhir",
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.neutral900),
-              ),
+              const Text("Transaksi Terakhir",
+                  style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.neutral900)),
               TextButton(
+                // TODO(Fase 3): Navigasi ke History
                 onPressed: () {},
                 child: const Text("Lihat Semua",
                     style: TextStyle(fontWeight: FontWeight.w600)),
@@ -29,43 +31,18 @@ class RecentTransactions extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          _buildTransactionItem(
-              title: "Makan Siang",
-              category: "Makanan & Minuman",
-              amount: "- Rp 45.000",
-              isIncome: false,
-              icon: Icons.restaurant_rounded),
-          _buildTransactionItem(
-              title: "Gaji Bulanan",
-              category: "Pendapatan",
-              amount: "+ Rp 8.000.000",
-              isIncome: true,
-              icon: Icons.work_rounded),
-          _buildTransactionItem(
-              title: "Netflix",
-              category: "Hiburan",
-              amount: "- Rp 153.000",
-              isIncome: false,
-              icon: Icons.movie_rounded),
-          _buildTransactionItem(
-              title: "Beli Kopi",
-              category: "Makanan & Minuman",
-              amount: "- Rp 25.000",
-              isIncome: false,
-              icon: Icons.local_cafe_rounded),
-          const SizedBox(height: 40),
+          ...mockTransactions.map((tx) => _buildTransactionItem(tx)),
         ],
       ),
     );
   }
 
-  Widget _buildTransactionItem({
-    required String title,
-    required String category,
-    required String amount,
-    required bool isIncome,
-    required IconData icon,
-  }) {
+  Widget _buildTransactionItem(TransactionModel tx) {
+    // ✅ Menggunakan tipe kelas terstandardisasi
+    final String amountPrefix = tx.isIncome ? "+ " : "- ";
+    final String formattedAmount =
+        amountPrefix + CurrencyFormatter.rupiah(tx.amount);
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
@@ -81,31 +58,31 @@ class RecentTransactions extends StatelessWidget {
             decoration: BoxDecoration(
                 color: AppColors.neutral100,
                 borderRadius: BorderRadius.circular(12)),
-            child: Icon(icon, color: AppColors.neutral700),
+            child: Icon(tx.icon, color: AppColors.neutral700),
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
+                Text(tx.title,
                     style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                         color: AppColors.neutral900)),
                 const SizedBox(height: 4),
-                Text(category,
+                Text(tx.category,
                     style: const TextStyle(
                         color: AppColors.textSecondary, fontSize: 12)),
               ],
             ),
           ),
           Text(
-            amount,
+            formattedAmount,
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14,
-              color: isIncome ? Colors.green : AppColors.neutral900,
+              color: tx.isIncome ? AppColors.success : AppColors.neutral900,
             ),
           ),
         ],

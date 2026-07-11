@@ -25,7 +25,6 @@ class AppAvatar extends StatelessWidget {
       case UserGender.female:
         return 'assets/images/avatars/avatar_female.svg';
       case UserGender.unknown:
-      default:
         return 'assets/images/avatars/avatar_default.svg';
     }
   }

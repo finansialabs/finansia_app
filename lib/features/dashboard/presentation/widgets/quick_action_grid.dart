@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../data/models/quick_action_data.dart';
-import '../../../kpr/presentation/pages/kpr_calculator_page.dart'; // ✅ IMPORT ROUTING KPR
+import '../../data/models/quick_action_model.dart';
+import '../constants/dashboard_menu.dart';
+import 'quick_action_bottom_sheet.dart';
+import '../../../kpr/presentation/pages/kpr_calculator_page.dart';
+
+enum QuickActionState { collapsed, expanded }
 
 class QuickActionGrid extends StatefulWidget {
   const QuickActionGrid({super.key});
@@ -11,173 +15,120 @@ class QuickActionGrid extends StatefulWidget {
 }
 
 class _QuickActionGridState extends State<QuickActionGrid> {
-  bool _isExpanded = false;
+  QuickActionState _state = QuickActionState.collapsed;
 
-  // ✅ KPR disisipkan di Index ID '5'
-  final List<QuickActionData> _actions = [
-    const QuickActionData(
-        id: '1',
-        icon: Icons.download_rounded,
-        label: "Pemasukan",
-        color: Colors.green),
-    const QuickActionData(
-        id: '2',
-        icon: Icons.upload_rounded,
-        label: "Pengeluaran",
-        color: Colors.red),
-    const QuickActionData(
-        id: '3',
-        icon: Icons.swap_horiz_rounded,
-        label: "Transfer",
-        color: Colors.blue),
-    const QuickActionData(
-        id: '4',
-        icon: Icons.account_balance_wallet_rounded,
-        label: "Dompet",
-        color: Colors.purple),
-    const QuickActionData(
-        id: '5',
-        icon: Icons.real_estate_agent_rounded,
-        label: "KPR",
-        color: Colors.orange), // ✅ MENU KPR
-    const QuickActionData(
-        id: '6',
-        icon: Icons.bar_chart_rounded,
-        label: "Laporan",
-        color: Colors.teal),
-    const QuickActionData(
-        id: '7',
-        icon: Icons.receipt_long_rounded,
-        label: "Tagihan",
-        color: Colors.amber),
-    const QuickActionData(
-        id: '8',
-        icon: Icons.document_scanner_rounded,
-        label: "AI Scan",
-        color: Colors.indigo),
-  ];
-
-  void _onReorder(int oldIndex, int newIndex) {
-    setState(() {
-      final item = _actions.removeAt(oldIndex);
-      _actions.insert(newIndex, item);
-    });
+  void _handleActionTap(QuickActionType type) {
+    switch (type) {
+      case QuickActionType.kpr:
+        Navigator.push(context,
+            MaterialPageRoute(builder: (context) => const KprCalculatorPage()));
+        break;
+      case QuickActionType.others:
+        _showFullMenuBottomSheet();
+        break;
+      default:
+        // TODO(Fase 3): Navigasi ke modul sesuai rute resmi type
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Menu ${type.name} ditekan')));
+    }
   }
 
-  void _handleActionTap(QuickActionData item) {
-    // ✅ LOGIKA NAVIGASI
-    if (item.label == "KPR") {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => const KprCalculatorPage()),
-      );
-    }
-    // TODO: Tambahkan navigasi modul lain di sini nanti
+  void _showFullMenuBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => const QuickActionBottomSheet(),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    final List<QuickActionModel> userFavorites = mockFavoriteActionTypes
+        .map((type) =>
+            allFinansiaActions.firstWhere((action) => action.type == type))
+        .toList();
+
+    final bool isExpanded = _state == QuickActionState.expanded;
+
+    // ✅ LINT FIX: Variabel displayCount yang tidak terpakai telah dihapus
+
+    List<QuickActionModel> renderList = [];
+    if (isExpanded) {
+      renderList.addAll(userFavorites.take(7));
+      renderList.add(
+        const QuickActionModel(
+          type: QuickActionType.others,
+          icon: Icons.grid_view_rounded,
+          label: "Lainnya",
+          color: AppColors.neutral600,
+        ),
+      );
+    } else {
+      renderList.addAll(userFavorites.take(4));
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      "Aksi Cepat",
-                      style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.neutral900),
-                    ),
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 300),
-                      child: _isExpanded
-                          ? const Text(
-                              "Tekan lama dan geser untuk memindahkan",
-                              style: TextStyle(
-                                  fontSize: 11, color: AppColors.textSecondary),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            )
-                          : const SizedBox.shrink(),
-                    )
-                  ],
-                ),
-              ),
+              const Text("Aksi Cepat",
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.neutral900)),
               TextButton(
-                onPressed: () => setState(() => _isExpanded = !_isExpanded),
-                child: Text(
-                  _isExpanded ? "Tutup" : "Lihat Semua",
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
+                onPressed: () {
+                  setState(() {
+                    _state = isExpanded
+                        ? QuickActionState.collapsed
+                        : QuickActionState.expanded;
+                  });
+                },
+                child: Text(isExpanded ? "Sembunyikan" : "Lihat Semua",
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w600, fontSize: 13)),
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 350),
-            curve: Curves.easeInOut,
-            child: GridView.builder(
-              padding: EdgeInsets.zero,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 4,
-                childAspectRatio: 0.8,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 8,
-              ),
-              itemCount: _isExpanded ? _actions.length : 4,
-              itemBuilder: (context, index) => _buildDraggableActionItem(index),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildDraggableActionItem(int index) {
-    final item = _actions[index];
-    return DragTarget<int>(
-      onWillAcceptWithDetails: (details) => true,
-      onAcceptWithDetails: (details) => _onReorder(details.data, index),
-      builder: (context, candidateData, rejectedData) {
-        final isHovered = candidateData.isNotEmpty;
-        return LongPressDraggable<int>(
-          data: index,
-          feedback: Material(
-            color: Colors.transparent,
-            child: Transform.scale(
-              scale: 1.1,
-              child: _buildActionIcon(item, isHovered: true),
-            ),
-          ),
-          childWhenDragging: Opacity(
-            opacity: 0.3,
-            child: _buildActionIcon(item, isHovered: false),
-          ),
-          child: _buildActionIcon(item, isHovered: isHovered),
-        );
-      },
-    );
-  }
-
-  Widget _buildActionIcon(QuickActionData item, {required bool isHovered}) {
-    return GestureDetector(
-      onTap: () => _handleActionTap(item), // ✅ TRIGGER NAVIGASI DI SINI
-      child: Container(
-        decoration: BoxDecoration(
-          color: isHovered ? AppColors.neutral200 : Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
         ),
+        const SizedBox(height: 8),
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: GridView.builder(
+            padding: EdgeInsets.zero,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4,
+              childAspectRatio: 0.8,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+            ),
+            itemCount: renderList.length,
+            itemBuilder: (context, index) {
+              final item = renderList[index];
+              return _buildActionIcon(item);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildActionIcon(QuickActionModel item) {
+    final bool isSystemButton = item.type == QuickActionType.others;
+
+    return GestureDetector(
+      onTap: () => _handleActionTap(item.type),
+      child: Container(
+        color: Colors.transparent,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -185,10 +136,13 @@ class _QuickActionGridState extends State<QuickActionGrid> {
               height: 56,
               width: 56,
               decoration: BoxDecoration(
-                color: item.color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Icon(item.icon, color: item.color, size: 28),
+                  color: isSystemButton
+                      ? AppColors.neutral200
+                      : item.color.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(16)),
+              child: Icon(item.icon,
+                  color: isSystemButton ? AppColors.neutral700 : item.color,
+                  size: 28),
             ),
             const SizedBox(height: 8),
             Text(

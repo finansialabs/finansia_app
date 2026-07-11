@@ -1,6 +1,8 @@
+import 'dart:ui'; // ✅ Wajib diimport untuk ImageFilter.blur
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/presentation/widgets/app_avatar.dart'; // ✅ Shared Component
+import '../../../../shared/utils/currency_formatter.dart'; // ✅ Shared Component
 
 class HeaderBalanceCard extends StatelessWidget {
   const HeaderBalanceCard({super.key});
@@ -17,83 +19,140 @@ class HeaderBalanceCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Profil & Notifikasi Row
+          // 1. Row Profil & Notifikasi
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
+              const Row(
                 children: [
-                  CircleAvatar(
-                    radius: 20,
-                    backgroundColor: AppColors.neutral200,
-                    child: ClipOval(
-                      child: SvgPicture.asset(
-                        'assets/images/avatars/avatar_default.svg',
-                        width: 40,
-                        height: 40,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  const Column(
+                  AppAvatar(radius: 20, gender: UserGender.unknown),
+                  SizedBox(width: 12),
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Halo, Pengguna",
-                          style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500)),
-                      Text("Selamat Datang",
+                      Text("Selamat pagi,",
+                          style:
+                              TextStyle(color: Colors.white70, fontSize: 12)),
+                      SizedBox(height: 2),
+                      Text("Pengguna Finansia",
                           style: TextStyle(
                               color: Colors.white,
-                              fontSize: 14,
+                              fontSize: 16,
                               fontWeight: FontWeight.bold)),
                     ],
                   ),
                 ],
               ),
-              IconButton(
-                icon: const Icon(Icons.notifications_none_rounded,
-                    color: Colors.white),
-                onPressed: () {},
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.notifications_none_rounded,
+                    color: Colors.white, size: 24),
               ),
             ],
           ),
-          const SizedBox(height: 24),
-          // Total Saldo
-          const Text("Total Saldo Anda",
-              style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500)),
-          const SizedBox(height: 4),
-          const Text("Rp 25.450.000",
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.5)),
-          const SizedBox(height: 24),
-          // Pemasukan & Pengeluaran Ringkas Card
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2), // ✅ LINT FIX
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.2)), // ✅ LINT FIX
+          const SizedBox(height: 28),
+
+          // 2. HERO CARD: Total Saldo dengan Sentuhan Liquid Glass
+          ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    width: 1.0,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text("Total Saldo",
+                        style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500)),
+                    const SizedBox(height: 6),
+                    Text(
+                      CurrencyFormatter.rupiah(25450000),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 30,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: -0.5),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildSummaryItem(Icons.arrow_downward_rounded, "Pemasukan",
-                    "Rp 8.500.000", Colors.greenAccent),
-                Container(width: 1, height: 32, color: Colors.white24),
-                _buildSummaryItem(Icons.arrow_upward_rounded, "Pengeluaran",
-                    "Rp 3.210.000", Colors.redAccent),
-              ],
-            ),
+          ),
+          const SizedBox(height: 16),
+
+          // 3. SPLIT CARDS: Pemasukan & Pengeluaran Terpisah Berdampingan (Liquid Glass)
+          Row(
+            children: [
+              // Kartu Pemasukan
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.15),
+                          width: 1.0,
+                        ),
+                      ),
+                      child: _buildSummaryItem(
+                        Icons.arrow_downward_rounded,
+                        "Pemasukan",
+                        CurrencyFormatter.rupiah(8500000),
+                        AppColors.success,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              // Kartu Pengeluaran
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.15),
+                          width: 1.0,
+                        ),
+                      ),
+                      child: _buildSummaryItem(
+                        Icons.arrow_upward_rounded,
+                        "Pengeluaran",
+                        CurrencyFormatter.rupiah(3210000),
+                        AppColors.error,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -102,31 +161,35 @@ class HeaderBalanceCard extends StatelessWidget {
 
   Widget _buildSummaryItem(
       IconData icon, String label, String amount, Color iconColor) {
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.3),
-              shape: BoxShape.circle), // ✅ LINT FIX
-          child: Icon(icon, color: iconColor, size: 18),
-        ),
-        const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        Row(
           children: [
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, color: iconColor, size: 14),
+            ),
+            const SizedBox(width: 8),
             Text(label,
                 style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 11,
                     fontWeight: FontWeight.w500)),
-            const SizedBox(height: 2),
-            Text(amount,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold)),
           ],
+        ),
+        const SizedBox(height: 10),
+        Text(
+          amount,
+          style: const TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              overflow: TextOverflow.ellipsis),
         ),
       ],
     );
