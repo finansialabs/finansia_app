@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../data/models/dashboard_balance_model.dart';
-import '../../data/models/transaction_model.dart';
+import '../../data/models/dashboard_balance_data.dart';
+import '../../data/models/transaction_data.dart';
 
-// ✅ MURNI INSTANSIASI VARIABEL DATA (Definisi class dipisah ke Lapisan Data Layer)
+// ✅ MURNI DATA DUMMY UNTUK KEBUTUHAN UI
 
-const mockDashboardBalance = DashboardBalanceModel(
+const mockDashboardBalance = DashboardBalanceData(
   totalBalance: 12500000.0,
   totalIncome: 8500000.0,
   totalExpense: 3210000.0,
@@ -18,26 +18,26 @@ const List<String> mockPromoBanners = [
   'assets/images/banners/banner_premium.png',
 ];
 
-const List<TransactionModel> mockTransactions = [
-  TransactionModel(
+const List<TransactionData> mockTransactions = [
+  TransactionData(
       title: "Makan Siang",
       category: "Makanan & Minuman",
       amount: 45000,
       isIncome: false,
       icon: Icons.restaurant_rounded),
-  TransactionModel(
+  TransactionData(
       title: "Gaji Bulanan",
       category: "Pendapatan",
       amount: 8000000,
       isIncome: true,
       icon: Icons.work_rounded),
-  TransactionModel(
+  TransactionData(
       title: "Topup GoPay",
       category: "Transportasi",
       amount: 150000,
       isIncome: false,
       icon: Icons.directions_car_rounded),
-  TransactionModel(
+  TransactionData(
       title: "Belanja Bulanan",
       category: "Kebutuhan Pokok",
       amount: 1250000,

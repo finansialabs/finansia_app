@@ -1,68 +1,57 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../data/models/quick_action_model.dart';
+import 'dashboard_menu_item.dart';
 
-// ✅ ALL ACTIONS: Master Menu Fitur Utama Finansia (Statis)
-const List<QuickActionModel> allFinansiaActions = [
-  QuickActionModel(
+// ✅ ALL ACTIONS: Master Menu Fitur Utama Finansia (Statis / App Config)
+const List<DashboardMenuItem> allFinansiaActions = [
+  DashboardMenuItem(
       type: QuickActionType.income,
       icon: Icons.download_rounded,
       label: "Pemasukan",
       color: AppColors.success),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.expense,
       icon: Icons.upload_rounded,
       label: "Pengeluaran",
       color: AppColors.error),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.transfer,
       icon: Icons.swap_horiz_rounded,
       label: "Transfer",
       color: AppColors.primary),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.wallet,
       icon: Icons.account_balance_wallet_rounded,
       label: "Dompet",
       color: AppColors.purple),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.kpr,
       icon: Icons.calculate_rounded,
       label: "KPR",
       color: AppColors.primary),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.bill,
       icon: Icons.receipt_long_rounded,
       label: "Tagihan",
       color: AppColors.warning),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.report,
       icon: Icons.analytics_rounded,
       label: "Laporan",
       color: AppColors.success),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.planning,
       icon: Icons.savings_rounded,
       label: "Target",
       color: AppColors.primary),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.scanner,
       icon: Icons.document_scanner_rounded,
       label: "Scan AI",
       color: AppColors.purple),
-  QuickActionModel(
+  DashboardMenuItem(
       type: QuickActionType.debt,
       icon: Icons.handshake_rounded,
       label: "Utang",
       color: AppColors.error),
-];
-
-// ✅ USER FAVORITES: Urutan Menu Utama di Dashboard Pengguna (Dinamis)
-const List<QuickActionType> mockFavoriteActionTypes = [
-  QuickActionType.scanner,
-  QuickActionType.planning,
-  QuickActionType.transfer,
-  QuickActionType.wallet,
-  QuickActionType.kpr,
-  QuickActionType.report,
-  QuickActionType.income,
 ];

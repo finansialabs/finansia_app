@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/utils/currency_formatter.dart';
-import '../../data/models/transaction_model.dart'; // ✅ Model Baru Dirujuk Di Sini
+import '../../data/models/transaction_data.dart';
 import '../mock/mock_dashboard_data.dart';
 
 class RecentTransactions extends StatelessWidget {
@@ -31,14 +31,14 @@ class RecentTransactions extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
+          // ✅ Melakukan mapping terhadap data mock
           ...mockTransactions.map((tx) => _buildTransactionItem(tx)),
         ],
       ),
     );
   }
 
-  Widget _buildTransactionItem(TransactionModel tx) {
-    // ✅ Menggunakan tipe kelas terstandardisasi
+  Widget _buildTransactionItem(TransactionData tx) {
     final String amountPrefix = tx.isIncome ? "+ " : "- ";
     final String formattedAmount =
         amountPrefix + CurrencyFormatter.rupiah(tx.amount);

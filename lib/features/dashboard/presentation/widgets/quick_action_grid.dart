@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../data/models/quick_action_model.dart';
+import '../constants/dashboard_menu_item.dart';
 import '../constants/dashboard_menu.dart';
+import '../mock/mock_dashboard_preferences.dart';
 import 'quick_action_bottom_sheet.dart';
 import '../../../kpr/presentation/pages/kpr_calculator_page.dart';
 
@@ -44,20 +45,20 @@ class _QuickActionGridState extends State<QuickActionGrid> {
 
   @override
   Widget build(BuildContext context) {
-    final List<QuickActionModel> userFavorites = mockFavoriteActionTypes
+    // ✅ Memetakan tipe favorit ke data UI lengkap (Master Menu)
+    final List<DashboardMenuItem> userFavorites = mockFavoriteActionTypes
         .map((type) =>
             allFinansiaActions.firstWhere((action) => action.type == type))
         .toList();
 
     final bool isExpanded = _state == QuickActionState.expanded;
 
-    // ✅ LINT FIX: Variabel displayCount yang tidak terpakai telah dihapus
-
-    List<QuickActionModel> renderList = [];
+    List<DashboardMenuItem> renderList = [];
     if (isExpanded) {
       renderList.addAll(userFavorites.take(7));
+      // ✅ Menyuntikkan System Button "Lainnya"
       renderList.add(
-        const QuickActionModel(
+        const DashboardMenuItem(
           type: QuickActionType.others,
           icon: Icons.grid_view_rounded,
           label: "Lainnya",
@@ -122,7 +123,7 @@ class _QuickActionGridState extends State<QuickActionGrid> {
     );
   }
 
-  Widget _buildActionIcon(QuickActionModel item) {
+  Widget _buildActionIcon(DashboardMenuItem item) {
     final bool isSystemButton = item.type == QuickActionType.others;
 
     return GestureDetector(

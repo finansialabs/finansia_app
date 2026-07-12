@@ -14,13 +14,13 @@ enum QuickActionType {
   others
 }
 
-class QuickActionModel {
+class DashboardMenuItem {
   final QuickActionType type;
   final IconData icon;
   final String label;
   final Color color;
 
-  const QuickActionModel({
+  const DashboardMenuItem({
     required this.type,
     required this.icon,
     required this.label,
