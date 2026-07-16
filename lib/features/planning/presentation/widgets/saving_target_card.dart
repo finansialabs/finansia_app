@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/utils/currency_formatter.dart'; // ✅ Import Shared Utils
+import '../../../../shared/utils/currency_formatter.dart';
 
 class SavingTargetCard extends StatelessWidget {
   final String title;
@@ -31,12 +32,12 @@ class SavingTargetCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.neutral200),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: AppColors.neutral900.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -60,29 +61,37 @@ class SavingTargetCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title,
-                        style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.neutral900)),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.neutral900,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     Text(
-                        daysLeft > 0
-                            ? 'Sisa $daysLeft hari'
-                            : 'Tenggat waktu terlewati',
-                        style: TextStyle(
-                            fontSize: 12,
-                            color: daysLeft > 0
-                                ? AppColors.textSecondary
-                                : Colors.red,
-                            fontWeight: FontWeight.w500)),
+                      daysLeft > 0
+                          ? 'Sisa $daysLeft hari'
+                          : 'Tenggat waktu terlewati',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: daysLeft > 0
+                            ? AppColors.textSecondary
+                            : AppColors.error,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ],
                 ),
               ),
               Text(
                 '${(progress * 100).toStringAsFixed(0)}%',
                 style: TextStyle(
-                    fontSize: 16, fontWeight: FontWeight.bold, color: color),
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
               ),
             ],
           ),
@@ -90,17 +99,22 @@ class SavingTargetCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // ✅ Menggunakan Shared Formatter
-              Text(CurrencyFormatter.rupiah(currentAmount),
-                  style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.neutral900)),
-              Text(CurrencyFormatter.rupiah(targetAmount),
-                  style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.neutral400)),
+              Text(
+                CurrencyFormatter.rupiah(currentAmount),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.neutral900,
+                ),
+              ),
+              Text(
+                CurrencyFormatter.rupiah(targetAmount),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.neutral400,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),

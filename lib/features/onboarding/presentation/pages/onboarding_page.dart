@@ -171,7 +171,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                color: AppColors.glassWhite,
                               ),
                             ),
                           ),
@@ -183,8 +183,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
               ],
             ),
 
-            // ✅ INI DIA SOLUSINYA:
-            // Memanggil widget LanguageSelector yang melayang melingkar indah
             const Positioned(
               top: 16,
               left: 24,

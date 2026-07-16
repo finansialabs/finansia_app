@@ -15,6 +15,8 @@ class AppColors {
   static const Color info = Color(0xFF3B82F6);
   static const Color purple = Color(0xFF8B5CF6);
   static const Color teal = Color(0xFF14B8A6);
+  static const Color premium = Color(0xFFFFD54F);
+  static const Color premiumDark = Color(0xFF0A2E22);
 
   // === Neutral / Greyscale Colors ===
   static const Color neutral50 = Color(0xFFF8FAFC);
@@ -30,11 +32,18 @@ class AppColors {
 
   // === Background & Text ===
   static const Color background = Color(0xFFFFFFFF);
+  static const Color transparent = Color(0x00000000);
   static const Color textPrimary = neutral900;
   static const Color textSecondary = neutral500;
   static const Color divider = neutral200;
+  static const Color overlayDark = Color(0xFF000000);
 
-  // ✅ TAMBAHAN GRADIENT GLOBAL: Terpusat dan Siap Pakai di Mana Saja
+  // === Glass / Overlay Colors (untuk Liquid Glass Effect) ===
+  static const Color glassWhite = Color(0xFFFFFFFF);
+  static const Color glassWhite70 = Color(0xB3FFFFFF); // 70% opacity white
+  static const Color glassBorder = Color(0x40FFFFFF); // 25% opacity white
+
+  // Gradient global Finansia.
   static final LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,

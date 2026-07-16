@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../../core/theme/app_colors.dart';
 
-// ✅ Siap untuk Fase 3, aman dari typo String
 enum UserGender { male, female, unknown }
 
 class AppAvatar extends StatelessWidget {
   final double radius;
   final UserGender gender;
-  final String? imageUrl; // Persiapan untuk ditarik dari Supabase
+  final String? imageUrl;
 
   const AppAvatar({
     super.key,
@@ -17,7 +17,6 @@ class AppAvatar extends StatelessWidget {
     this.imageUrl,
   });
 
-  // ✅ Logika pemilihan aset disembunyikan di dalam komponen
   String get _assetPath {
     switch (gender) {
       case UserGender.male:
@@ -31,16 +30,23 @@ class AppAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: AppColors.neutral200,
-      child: ClipOval(
-        // TODO(Fase 3): Tambahkan logika if (imageUrl != null) CachedNetworkImage(...)
-        child: SvgPicture.asset(
-          _assetPath,
-          width: radius * 2,
-          height: radius * 2,
-          fit: BoxFit.cover,
+    final size = radius * 2;
+
+    return SizedBox.square(
+      dimension: size,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          color: AppColors.neutral200,
+          shape: BoxShape.circle,
+        ),
+        child: ClipOval(
+          // TODO(Fase 3): Tambahkan dukungan photo URL setelah dependency image resmi dipilih.
+          child: SvgPicture.asset(
+            _assetPath,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+          ),
         ),
       ),
     );

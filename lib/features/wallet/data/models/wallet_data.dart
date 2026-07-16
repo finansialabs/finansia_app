@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class WalletData {
   final String id;
   final String name;
-  final String balance;
+  final double balance; // Menggunakan double untuk type safety
   final String type;
   final String accountNumber;
   final Color color;

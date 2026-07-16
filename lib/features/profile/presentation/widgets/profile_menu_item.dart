@@ -21,9 +21,9 @@ class ProfileMenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color mainColor = isDanger ? Colors.redAccent : AppColors.neutral900;
+    final Color mainColor = isDanger ? AppColors.error : AppColors.neutral900;
     final Color iconBgColor = isDanger
-        ? Colors.redAccent.withValues(alpha: 0.1)
+        ? AppColors.error.withValues(alpha: 0.1)
         : AppColors.neutral100;
 
     return InkWell(

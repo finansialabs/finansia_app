@@ -13,25 +13,25 @@ class AppTheme {
         secondary: AppColors.primaryLight,
         surface: AppColors.background,
         error: AppColors.error,
-        onPrimary: Colors.white,
+        onPrimary: AppColors.glassWhite,
         onSurface: AppColors.textPrimary,
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.primary,
         elevation: 0,
         centerTitle: true,
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: IconThemeData(color: AppColors.glassWhite),
         titleTextStyle: TextStyle(
           fontFamily: 'Poppins',
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: Colors.white,
+          color: AppColors.glassWhite,
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.glassWhite,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
@@ -42,7 +42,6 @@ class AppTheme {
           ),
         ),
       ),
-      // PERBAIKAN DI SINI: Menggunakan CardThemeData sesuai standar Flutter terbaru
       cardTheme: CardThemeData(
         color: AppColors.background,
         elevation: 2,

@@ -13,7 +13,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
   final TextEditingController _customCategoryController =
-      TextEditingController(); // ✅ Kontroler untuk kategori baru
+      TextEditingController();
 
   String _selectedCategory = 'Makanan';
   String _selectedWallet = 'Dompet Utama';
@@ -24,22 +24,22 @@ class _ExpenseFormState extends State<ExpenseForm> {
     {
       'name': 'Makanan',
       'icon': Icons.restaurant_rounded,
-      'color': Colors.orange
+      'color': AppColors.warning
     },
     {
       'name': 'Transport',
       'icon': Icons.directions_car_rounded,
-      'color': Colors.blue
+      'color': AppColors.info
     },
     {
       'name': 'Belanja',
       'icon': Icons.shopping_bag_rounded,
-      'color': Colors.purple
+      'color': AppColors.purple
     },
     {
       'name': 'Tagihan',
       'icon': Icons.receipt_long_rounded,
-      'color': Colors.red
+      'color': AppColors.error
     },
     {
       'name': 'Lainnya',
@@ -66,7 +66,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
               primary: AppColors.primary,
-              onPrimary: Colors.white,
+              onPrimary: AppColors.glassWhite,
               onSurface: AppColors.neutral900,
             ),
           ),
@@ -85,7 +85,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
   void dispose() {
     _amountController.dispose();
     _noteController.dispose();
-    _customCategoryController.dispose(); // ✅ Jangan lupa dibersihkan
+    _customCategoryController.dispose();
     super.dispose();
   }
 
@@ -161,8 +161,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                   child: Row(
                     children: _categories.map((cat) {
                       final isSelected = _selectedCategory == cat['name'];
-                      final Color catColor =
-                          cat['color'] as Color; // ✅ Cast aman untuk Linter
+                      final Color catColor = cat['color'] as Color;
                       return GestureDetector(
                         onTap: () =>
                             setState(() => _selectedCategory = cat['name']),
@@ -174,7 +173,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? catColor.withValues(alpha: 0.1)
-                                : Colors.white,
+                                : AppColors.background,
                             border: Border.all(
                               color:
                                   isSelected ? catColor : AppColors.neutral200,
@@ -209,7 +208,6 @@ class _ExpenseFormState extends State<ExpenseForm> {
                   ),
                 ),
 
-                // ✅ FITUR BARU: Form Tambahan Jika Memilih "Lainnya"
                 AnimatedSize(
                   duration: const Duration(milliseconds: 300),
                   curve: Curves.easeInOut,
@@ -237,7 +235,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                                   borderSide: const BorderSide(
                                       color: AppColors.primary, width: 2)),
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: AppColors.background,
                             ),
                           ),
                         )
@@ -271,7 +269,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                         borderSide: const BorderSide(
                             color: AppColors.primary, width: 2)),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: AppColors.background,
                   ),
                   items: _wallets
                       .map((wallet) => DropdownMenuItem(
@@ -304,7 +302,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 12, vertical: 16),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: AppColors.background,
                                 border: Border.all(color: AppColors.neutral200),
                                 borderRadius: BorderRadius.circular(16),
                               ),
@@ -313,7 +311,6 @@ class _ExpenseFormState extends State<ExpenseForm> {
                                   const Icon(Icons.calendar_today_rounded,
                                       color: AppColors.primary, size: 20),
                                   const SizedBox(width: 8),
-                                  // ✅ FIX OVERFLOW 13px: Dibungkus Expanded dan ditambahkan ellipsis
                                   Expanded(
                                     child: Text(
                                       "${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}",
@@ -360,7 +357,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                                   borderSide: const BorderSide(
                                       color: AppColors.primary, width: 2)),
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: AppColors.background,
                             ),
                           ),
                         ],
@@ -377,10 +374,10 @@ class _ExpenseFormState extends State<ExpenseForm> {
         Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.background,
             boxShadow: [
               BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
+                  color: AppColors.neutral900.withValues(alpha: 0.05),
                   blurRadius: 20,
                   offset: const Offset(0, -5))
             ],
@@ -404,7 +401,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                     style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white)),
+                        color: AppColors.glassWhite)),
               ),
             ),
           ),

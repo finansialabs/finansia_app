@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/presentation/widgets/app_back_button.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -18,7 +19,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
   double _strengthValue = 0.0;
   String _strengthLabel = '';
-  Color _strengthColor = Colors.transparent;
+  Color _strengthColor = AppColors.transparent;
 
   bool _hasMinLength = false;
   bool _hasUpperLower = false;
@@ -49,7 +50,7 @@ class _RegisterPageState extends State<RegisterPage> {
       if (password.isEmpty) {
         _strengthValue = 0.0;
         _strengthLabel = '';
-        _strengthColor = Colors.transparent;
+        _strengthColor = AppColors.transparent;
       } else if (metCount <= 1) {
         _strengthValue = 0.25;
         _strengthLabel = 'Lemah';
@@ -74,7 +75,7 @@ class _RegisterPageState extends State<RegisterPage> {
     return Row(
       children: [
         Icon(isMet ? Icons.check_circle : Icons.radio_button_unchecked,
-            color: isMet ? Colors.green : AppColors.neutral400, size: 18),
+            color: isMet ? AppColors.success : AppColors.neutral400, size: 18),
         const SizedBox(width: 8),
         Text(text,
             style: TextStyle(
@@ -90,13 +91,10 @@ class _RegisterPageState extends State<RegisterPage> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.transparent,
         elevation: 0,
         systemOverlayStyle: SystemUiOverlayStyle.dark,
-        leading: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new,
-                color: AppColors.neutral900),
-            onPressed: () => context.pop()),
+        leading: const AppBackButton(),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -216,7 +214,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Colors.white)),
+                          color: AppColors.glassWhite)),
                 ),
               ),
               const SizedBox(height: 40),

@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../data/models/wallet_data.dart';
 import '../widgets/wallet_card.dart';
 
 class WalletPage extends StatelessWidget {
   const WalletPage({super.key});
 
-  final List<WalletData> _wallets = const [
+  /// Mock data wallet - dipindahkan keluar dari build() sesuai ADR
+  static const List<WalletData> _wallets = [
     WalletData(
       id: '1',
       name: 'Dompet Utama',
-      balance: 'Rp 2.450.000',
+      balance: 2450000,
       type: 'Uang Tunai',
       accountNumber: '**** ****',
       color: AppColors.primary,
@@ -19,37 +21,42 @@ class WalletPage extends StatelessWidget {
     WalletData(
       id: '2',
       name: 'BCA Tahapan',
-      balance: 'Rp 15.000.000',
+      balance: 15000000,
       type: 'Rekening Bank',
       accountNumber: '**** 8821',
-      color: Colors.blueAccent,
+      color: AppColors.info,
       icon: Icons.account_balance_rounded,
     ),
     WalletData(
       id: '3',
       name: 'GoPay',
-      balance: 'Rp 450.000',
+      balance: 450000,
       type: 'E-Wallet',
       accountNumber: '0812 **** ****',
-      color: Colors.teal,
+      color: AppColors.teal,
       icon: Icons.phone_android_rounded,
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final bool canPop = ModalRoute.of(context)?.canPop ?? false;
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
+        leading: canPop ? const AppBackButton() : null,
         title: const Text(
           'Daftar Dompet',
           style: TextStyle(
-              color: AppColors.neutral900,
-              fontSize: 18,
-              fontWeight: FontWeight.bold),
+            color: AppColors.neutral900,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
       body: ListView.builder(
@@ -62,9 +69,14 @@ class WalletPage extends StatelessWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {},
         backgroundColor: AppColors.primary,
-        icon: const Icon(Icons.add_rounded, color: Colors.white),
-        label: const Text('Tambah Dompet',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        icon: const Icon(Icons.add_rounded, color: AppColors.glassWhite),
+        label: const Text(
+          'Tambah Dompet',
+          style: TextStyle(
+            color: AppColors.glassWhite,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
     );
   }

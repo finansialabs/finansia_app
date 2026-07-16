@@ -1,6 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../mock/mock_dashboard_data.dart';
 
 class PromoCarousel extends StatefulWidget {
   const PromoCarousel({super.key});
@@ -14,21 +17,13 @@ class _PromoCarouselState extends State<PromoCarousel> {
   int _currentBannerIndex = 0;
   Timer? _carouselTimer;
 
-  final List<String> _banners = [
-    'assets/images/banners/banner_ai_scanner.png',
-    'assets/images/banners/banner_planning.png',
-    'assets/images/banners/banner_ads.png',
-    'assets/images/banners/banner_notifications.png',
-    'assets/images/banners/banner_premium.png',
-  ];
-
   @override
   void initState() {
     super.initState();
     _carouselTimer = Timer.periodic(const Duration(seconds: 5), (Timer timer) {
       if (_pageController.hasClients) {
         int nextPage = _currentBannerIndex + 1;
-        if (nextPage >= _banners.length) nextPage = 0;
+        if (nextPage >= mockPromoBanners.length) nextPage = 0;
         _pageController.animateToPage(
           nextPage,
           duration: const Duration(milliseconds: 900),
@@ -56,12 +51,15 @@ class _PromoCarouselState extends State<PromoCarousel> {
         fit: StackFit.expand,
         children: [
           Image.asset(
-            _banners[index],
+            mockPromoBanners[index],
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
               return const Center(
-                child: Icon(Icons.image_not_supported_rounded,
-                    color: AppColors.neutral400, size: 32),
+                child: Icon(
+                  Icons.image_not_supported_rounded,
+                  color: AppColors.neutral400,
+                  size: 32,
+                ),
               );
             },
           ),
@@ -72,15 +70,16 @@ class _PromoCarouselState extends State<PromoCarousel> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.3), // ✅ LINT FIX
+                  color: AppColors.neutral900.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: const Text(
                   'Ad',
                   style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold),
+                    color: AppColors.background,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),
@@ -102,11 +101,10 @@ class _PromoCarouselState extends State<PromoCarousel> {
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.neutral900
-                        .withValues(alpha: 0.05), // ✅ LINT FIX
+                    color: AppColors.neutral900.withValues(alpha: 0.05),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
-                  )
+                  ),
                 ],
               ),
               child: ClipRRect(
@@ -115,7 +113,7 @@ class _PromoCarouselState extends State<PromoCarousel> {
                   controller: _pageController,
                   onPageChanged: (index) =>
                       setState(() => _currentBannerIndex = index),
-                  itemCount: _banners.length,
+                  itemCount: mockPromoBanners.length,
                   itemBuilder: (context, index) => _buildBannerItem(index),
                 ),
               ),
@@ -126,7 +124,7 @@ class _PromoCarouselState extends State<PromoCarousel> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
-            _banners.length,
+            mockPromoBanners.length,
             (index) => AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               margin: const EdgeInsets.symmetric(horizontal: 4),

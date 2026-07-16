@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_colors.dart';
-import '../../../scanner/presentation/pages/scanner_camera_page.dart'; // ✅ Import halaman kamera Scanner
+import '../../../scanner/presentation/pages/scanner_camera_page.dart';
 
 class SmartAIBottomSheet extends StatelessWidget {
   const SmartAIBottomSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Mengambil ukuran padding sistem (System Bottom Navigation Bar)
     final double systemBottomPadding = MediaQuery.paddingOf(context).bottom;
 
     return Padding(
-      // ✅ Menambahkan padding sistem ke padding dasar agar UI tidak tertutup
       padding:
           EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 24.0 + systemBottomPadding),
       child: Column(
@@ -27,7 +26,7 @@ class SmartAIBottomSheet extends StatelessWidget {
             ),
           ),
           Text(
-            "Asisten Input Hybrid AI",
+            'Asisten Input Hybrid AI',
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppColors.neutral900,
@@ -35,7 +34,7 @@ class SmartAIBottomSheet extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           const Text(
-            "Pilih metode pemindaian transaksi instan Anda.",
+            'Pilih metode pemindaian transaksi instan Anda.',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
           ),
@@ -45,22 +44,21 @@ class SmartAIBottomSheet extends StatelessWidget {
             children: [
               _buildAIButton(
                 icon: Icons.document_scanner_rounded,
-                label: "Pindai Struk (OCR)",
+                label: 'Pindai Struk (OCR)',
                 onTap: () {
-                  // ✅ Logika Navigasi Terintegrasi
-                  Navigator.pop(context); // 1. Tutup bottom sheet
+                  Navigator.pop(context);
                   Navigator.push(
-                    // 2. Buka layar simulasi kamera
                     context,
                     MaterialPageRoute(
-                        builder: (context) => const ScannerCameraPage()),
+                      builder: (context) => const ScannerCameraPage(),
+                    ),
                   );
                 },
               ),
               _buildAIButton(
                 icon: Icons.mic_rounded,
-                label: "Input Suara",
-                onTap: () => Navigator.pop(context), // TODO: Modul Input Suara
+                label: 'Input Suara',
+                onTap: () => Navigator.pop(context),
               ),
             ],
           ),
@@ -96,7 +94,7 @@ class SmartAIBottomSheet extends StatelessWidget {
               color: AppColors.neutral800,
               fontSize: 14,
             ),
-          )
+          ),
         ],
       ),
     );

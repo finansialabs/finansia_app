@@ -16,7 +16,6 @@ class ScanResultForm extends StatelessWidget {
         _buildFieldLabel('Nama Merchant / Toko'),
         _buildTextField(initialData.merchantName, Icons.storefront_rounded),
         const SizedBox(height: 16),
-
         _buildFieldLabel('Total Belanja'),
         _buildTextField(
           initialData.amount.toStringAsFixed(0),
@@ -25,9 +24,7 @@ class ScanResultForm extends StatelessWidget {
           prefixText: 'Rp ',
         ),
         const SizedBox(height: 16),
-
         _buildFieldLabel('Kategori Otomatis'),
-        // ✅ API TERBARU: initialValue alih-alih value
         DropdownButtonFormField<String>(
           initialValue: initialData.category,
           icon: const Icon(Icons.keyboard_arrow_down_rounded,
@@ -46,7 +43,7 @@ class ScanResultForm extends StatelessWidget {
                 borderSide:
                     const BorderSide(color: AppColors.primary, width: 2)),
             filled: true,
-            fillColor: Colors.white,
+            fillColor: AppColors.background,
           ),
           items: [
             'Makanan & Minuman',
@@ -62,14 +59,12 @@ class ScanResultForm extends StatelessWidget {
           onChanged: (val) {},
         ),
         const SizedBox(height: 16),
-
         _buildFieldLabel('Tanggal Transaksi'),
         _buildTextField(
           "${initialData.date.day}/${initialData.date.month}/${initialData.date.year}",
           Icons.calendar_today_rounded,
         ),
         const SizedBox(height: 16),
-
         _buildFieldLabel('Catatan Tambahan (Opsional)'),
         _buildTextField(initialData.note, Icons.notes_rounded),
       ],
@@ -113,7 +108,7 @@ class ScanResultForm extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             borderSide: const BorderSide(color: AppColors.primary, width: 2)),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: AppColors.background,
       ),
     );
   }

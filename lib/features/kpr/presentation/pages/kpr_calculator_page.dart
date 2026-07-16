@@ -1,9 +1,12 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/presentation/widgets/app_back_button.dart';
+import '../../data/models/kpr_result_data.dart';
 import '../widgets/kpr_input_form.dart';
 import '../widgets/kpr_result_card.dart';
-import '../../data/models/kpr_result_data.dart';
 
 class KprCalculatorPage extends StatefulWidget {
   const KprCalculatorPage({super.key});
@@ -13,7 +16,6 @@ class KprCalculatorPage extends StatefulWidget {
 }
 
 class _KprCalculatorPageState extends State<KprCalculatorPage> {
-  // Controller dengan nilai default standar
   final TextEditingController _hargaController =
       TextEditingController(text: '500000000');
   final TextEditingController _bungaController =
@@ -42,23 +44,20 @@ class _KprCalculatorPageState extends State<KprCalculatorPage> {
     super.dispose();
   }
 
-  // 🧠 Otak Kalkulasi KPR (Anuitas) - LINT FIX APPLIED
   void _calculateKpr() {
-    double hargaProperti = double.tryParse(
-            _hargaController.text.replaceAll(RegExp(r'[^0-9]'), '')) ??
+    final double hargaProperti = double.tryParse(
+          _hargaController.text.replaceAll(RegExp(r'[^0-9]'), ''),
+        ) ??
         0;
-    double bungaTahunan =
+    final double bungaTahunan =
         double.tryParse(_bungaController.text.replaceAll(',', '.')) ?? 0;
 
-    double dpNominal = hargaProperti * (_dpPersen / 100);
-    double pokokKredit = hargaProperti - dpNominal;
-
-    double sukuBungaBulanan = (bungaTahunan / 100) / 12;
-    int totalBulan = _tenorTahun * 12;
+    final double dpNominal = hargaProperti * (_dpPersen / 100);
+    final double pokokKredit = hargaProperti - dpNominal;
+    final double sukuBungaBulanan = (bungaTahunan / 100) / 12;
+    final int totalBulan = _tenorTahun * 12;
 
     double cicilanPerBulan = 0;
-
-    // ✅ BUG FIX: Explicit conversion ke double & Optimalisasi variabel factor
     if (sukuBungaBulanan > 0 && pokokKredit > 0) {
       final double factor = pow(1 + sukuBungaBulanan, totalBulan).toDouble();
       cicilanPerBulan =
@@ -67,8 +66,8 @@ class _KprCalculatorPageState extends State<KprCalculatorPage> {
       cicilanPerBulan = pokokKredit / totalBulan;
     }
 
-    double totalPembayaran = cicilanPerBulan * totalBulan;
-    double totalBunga = totalPembayaran - pokokKredit;
+    final double totalPembayaran = cicilanPerBulan * totalBulan;
+    final double totalBunga = totalPembayaran - pokokKredit;
 
     setState(() {
       _resultData = KprResultData(
@@ -82,19 +81,24 @@ class _KprCalculatorPageState extends State<KprCalculatorPage> {
 
   @override
   Widget build(BuildContext context) {
+    final bool canPop = ModalRoute.of(context)?.canPop ?? false;
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.neutral900),
+        leading: canPop ? const AppBackButton() : null,
         title: const Text(
           'Kalkulator KPR',
           style: TextStyle(
-              color: AppColors.neutral900,
-              fontSize: 18,
-              fontWeight: FontWeight.bold),
+            color: AppColors.neutral900,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
       body: SingleChildScrollView(

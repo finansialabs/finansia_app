@@ -12,8 +12,7 @@ class IncomeForm extends StatefulWidget {
 class _IncomeFormState extends State<IncomeForm> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
-  final TextEditingController _customSourceController =
-      TextEditingController(); // ✅ Kontroler untuk sumber baru
+  final TextEditingController _customSourceController = TextEditingController();
 
   String _selectedCategory = 'Gaji';
   String _selectedWallet = 'Dompet Utama';
@@ -24,22 +23,22 @@ class _IncomeFormState extends State<IncomeForm> {
     {
       'name': 'Gaji',
       'icon': Icons.monetization_on_rounded,
-      'color': Colors.green
+      'color': AppColors.success
     },
     {
       'name': 'Bonus',
       'icon': Icons.card_giftcard_rounded,
-      'color': Colors.blue
+      'color': AppColors.info
     },
     {
       'name': 'Investasi',
       'icon': Icons.trending_up_rounded,
-      'color': Colors.purple
+      'color': AppColors.purple
     },
     {
       'name': 'Bisnis',
       'icon': Icons.storefront_rounded,
-      'color': Colors.orange
+      'color': AppColors.warning
     },
     {
       'name': 'Lainnya',
@@ -66,7 +65,7 @@ class _IncomeFormState extends State<IncomeForm> {
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
               primary: AppColors.primary,
-              onPrimary: Colors.white,
+              onPrimary: AppColors.glassWhite,
               onSurface: AppColors.neutral900,
             ),
           ),
@@ -85,7 +84,7 @@ class _IncomeFormState extends State<IncomeForm> {
   void dispose() {
     _amountController.dispose();
     _noteController.dispose();
-    _customSourceController.dispose(); // ✅ Dibersihkan agar tidak memory leak
+    _customSourceController.dispose();
     super.dispose();
   }
 
@@ -161,8 +160,7 @@ class _IncomeFormState extends State<IncomeForm> {
                   child: Row(
                     children: _categories.map((cat) {
                       final isSelected = _selectedCategory == cat['name'];
-                      final Color catColor = cat['color']
-                          as Color; // ✅ Tipe Data Aman untuk Linter
+                      final Color catColor = cat['color'] as Color;
                       return GestureDetector(
                         onTap: () =>
                             setState(() => _selectedCategory = cat['name']),
@@ -174,7 +172,7 @@ class _IncomeFormState extends State<IncomeForm> {
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? catColor.withValues(alpha: 0.1)
-                                : Colors.white,
+                                : AppColors.background,
                             border: Border.all(
                               color:
                                   isSelected ? catColor : AppColors.neutral200,
@@ -209,7 +207,6 @@ class _IncomeFormState extends State<IncomeForm> {
                   ),
                 ),
 
-                // ✅ FITUR BARU: Form Tambahan Jika Memilih "Lainnya"
                 AnimatedSize(
                   duration: const Duration(milliseconds: 300),
                   curve: Curves.easeInOut,
@@ -237,7 +234,7 @@ class _IncomeFormState extends State<IncomeForm> {
                                   borderSide: const BorderSide(
                                       color: AppColors.primary, width: 2)),
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: AppColors.background,
                             ),
                           ),
                         )
@@ -271,7 +268,7 @@ class _IncomeFormState extends State<IncomeForm> {
                         borderSide: const BorderSide(
                             color: AppColors.primary, width: 2)),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: AppColors.background,
                   ),
                   items: _wallets
                       .map((wallet) => DropdownMenuItem(
@@ -304,7 +301,7 @@ class _IncomeFormState extends State<IncomeForm> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 12, vertical: 16),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: AppColors.background,
                                 border: Border.all(color: AppColors.neutral200),
                                 borderRadius: BorderRadius.circular(16),
                               ),
@@ -313,7 +310,6 @@ class _IncomeFormState extends State<IncomeForm> {
                                   const Icon(Icons.calendar_today_rounded,
                                       color: AppColors.primary, size: 20),
                                   const SizedBox(width: 8),
-                                  // ✅ FIX OVERFLOW 13px: Membatasi panjang teks tanggal
                                   Expanded(
                                     child: Text(
                                       "${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}",
@@ -360,7 +356,7 @@ class _IncomeFormState extends State<IncomeForm> {
                                   borderSide: const BorderSide(
                                       color: AppColors.primary, width: 2)),
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: AppColors.background,
                             ),
                           ),
                         ],
@@ -377,10 +373,10 @@ class _IncomeFormState extends State<IncomeForm> {
         Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.background,
             boxShadow: [
               BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
+                  color: AppColors.neutral900.withValues(alpha: 0.05),
                   blurRadius: 20,
                   offset: const Offset(0, -5))
             ],
@@ -403,7 +399,7 @@ class _IncomeFormState extends State<IncomeForm> {
                     style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white)),
+                        color: AppColors.glassWhite)),
               ),
             ),
           ),

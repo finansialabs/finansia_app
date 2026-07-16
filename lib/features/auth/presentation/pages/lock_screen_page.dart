@@ -22,7 +22,7 @@ class _LockScreenPageState extends State<LockScreenPage> {
           if (!mounted) {
             return;
           }
-          context.go('/main'); // ✅ Menuju rute /main (MainPage)
+          context.go('/main');
         });
       }
     }
@@ -42,9 +42,9 @@ class _LockScreenPageState extends State<LockScreenPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-          backgroundColor: Colors.transparent,
+          backgroundColor: AppColors.transparent,
           elevation: 0,
           systemOverlayStyle: SystemUiOverlayStyle.dark),
       body: SafeArea(
@@ -84,7 +84,6 @@ class _LockScreenPageState extends State<LockScreenPage> {
                     mainAxisSpacing: 16),
                 itemCount: 12,
                 itemBuilder: (context, index) {
-                  // ✅ LINTER FIX: Menambahkan Kurung Kurawal { }
                   if (index == 9) {
                     return IconButton(
                         onPressed: _goToBiometricScreen,

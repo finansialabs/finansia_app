@@ -30,7 +30,7 @@ class _TransferFormState extends State<TransferForm> {
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
               primary: AppColors.primary,
-              onPrimary: Colors.white,
+              onPrimary: AppColors.glassWhite,
               onSurface: AppColors.neutral900,
             ),
           ),
@@ -83,7 +83,7 @@ class _TransferFormState extends State<TransferForm> {
                             style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.blueAccent),
+                                color: AppColors.info),
                           ),
                           const SizedBox(width: 8),
                           IntrinsicWidth(
@@ -96,7 +96,7 @@ class _TransferFormState extends State<TransferForm> {
                               style: const TextStyle(
                                   fontSize: 40,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.blueAccent),
+                                  color: AppColors.info),
                               decoration: const InputDecoration(
                                 hintText: '0',
                                 hintStyle:
@@ -118,7 +118,7 @@ class _TransferFormState extends State<TransferForm> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.background,
                     border: Border.all(color: AppColors.neutral200),
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -210,7 +210,7 @@ class _TransferFormState extends State<TransferForm> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 12, vertical: 16),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: AppColors.background,
                                 border: Border.all(color: AppColors.neutral200),
                                 borderRadius: BorderRadius.circular(16),
                               ),
@@ -265,7 +265,7 @@ class _TransferFormState extends State<TransferForm> {
                                   borderSide: const BorderSide(
                                       color: AppColors.primary, width: 2)),
                               filled: true,
-                              fillColor: Colors.white,
+                              fillColor: AppColors.background,
                             ),
                           ),
                         ],
@@ -282,10 +282,10 @@ class _TransferFormState extends State<TransferForm> {
         Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.background,
             boxShadow: [
               BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
+                  color: AppColors.neutral900.withValues(alpha: 0.05),
                   blurRadius: 20,
                   offset: const Offset(0, -5))
             ],
@@ -297,8 +297,7 @@ class _TransferFormState extends State<TransferForm> {
               child: ElevatedButton(
                 onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                  backgroundColor:
-                      Colors.blueAccent, // Warna biru untuk Transfer
+                  backgroundColor: AppColors.info,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16)),
                   elevation: 0,
@@ -307,7 +306,7 @@ class _TransferFormState extends State<TransferForm> {
                     style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white)),
+                        color: AppColors.glassWhite)),
               ),
             ),
           ),

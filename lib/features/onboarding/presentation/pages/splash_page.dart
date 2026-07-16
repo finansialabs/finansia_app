@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_colors.dart';
+
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -38,14 +40,13 @@ class _SplashPageState extends State<SplashPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // ✅ BUG FIX: Menyesuaikan path dengan aturan Bab 15 (folder 'logos')
                 SvgPicture.asset(
                   'assets/images/logos/logo_finansia.svg',
                   width: 160,
                   fit: BoxFit.contain,
                   placeholderBuilder: (BuildContext context) =>
                       const CircularProgressIndicator(
-                    color: Colors.white,
+                    color: AppColors.glassWhite,
                   ),
                 ),
                 const SizedBox(height: 5),
@@ -54,7 +55,7 @@ class _SplashPageState extends State<SplashPage> {
                   style: TextStyle(
                     fontSize: 36,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: AppColors.glassWhite,
                     letterSpacing: 1.5,
                   ),
                 ),

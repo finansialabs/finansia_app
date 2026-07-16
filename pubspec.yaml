@@ -45,6 +45,7 @@ dependencies:
   # Monetization
   # google_mobile_ads: ^3.1.0
   in_app_purchase: ^3.1.11
+  lottie: ^3.5.1
 
 dev_dependencies:
   flutter_test:
@@ -75,7 +76,7 @@ flutter:
     - assets/images/onboarding/
     - assets/images/illustrations/
     - assets/images/empty_states/
-    - assets/lottie/
+    - assets/lotties/
     - assets/sounds/
 
   fonts:

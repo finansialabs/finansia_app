@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+
 import '../../data/models/dashboard_balance_data.dart';
 import '../../data/models/transaction_data.dart';
 
-// ✅ MURNI DATA DUMMY UNTUK KEBUTUHAN UI
+// Mock data untuk kebutuhan UI Dashboard.
 
 const mockDashboardBalance = DashboardBalanceData(
-  totalBalance: 12500000.0,
+  totalBalance: 34785900.0,
   totalIncome: 8500000.0,
   totalExpense: 3210000.0,
 );
@@ -20,27 +21,31 @@ const List<String> mockPromoBanners = [
 
 const List<TransactionData> mockTransactions = [
   TransactionData(
-      title: "Makan Siang",
-      category: "Makanan & Minuman",
-      amount: 45000,
-      isIncome: false,
-      icon: Icons.restaurant_rounded),
+    title: 'Makan Siang',
+    category: 'Makanan & Minuman',
+    amount: 45000,
+    isIncome: false,
+    icon: Icons.restaurant_rounded,
+  ),
   TransactionData(
-      title: "Gaji Bulanan",
-      category: "Pendapatan",
-      amount: 8000000,
-      isIncome: true,
-      icon: Icons.work_rounded),
+    title: 'Gaji Bulanan',
+    category: 'Pendapatan',
+    amount: 8000000,
+    isIncome: true,
+    icon: Icons.work_rounded,
+  ),
   TransactionData(
-      title: "Topup GoPay",
-      category: "Transportasi",
-      amount: 150000,
-      isIncome: false,
-      icon: Icons.directions_car_rounded),
+    title: 'Topup GoPay',
+    category: 'Transportasi',
+    amount: 150000,
+    isIncome: false,
+    icon: Icons.directions_car_rounded,
+  ),
   TransactionData(
-      title: "Belanja Bulanan",
-      category: "Kebutuhan Pokok",
-      amount: 1250000,
-      isIncome: false,
-      icon: Icons.shopping_cart_rounded),
+    title: 'Belanja Bulanan',
+    category: 'Kebutuhan Pokok',
+    amount: 1250000,
+    isIncome: false,
+    icon: Icons.shopping_cart_rounded,
+  ),
 ];

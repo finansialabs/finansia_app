@@ -1,10 +1,10 @@
 # SPRINT REFACTOR CHECKLIST
 
-**Version** : 1.0.0
-**Status** : 🔒 LOCKED
-**Phase** : Sprint Refactor (Architecture Freeze)
-**Owner** : Product Owner
-**Reviewer** : ChatGPT & Gemini
+**Version**: 1.0.0
+**Status**: CODE COMPLETE - PRODUCT DIRECTION V2 PENDING
+**Phase**: Sprint Refactor (Architecture Freeze)
+**Owner**: Product Owner
+**Reviewer**: ChatGPT & Gemini
 
 **Reference:**
 - MASTER_DOCUMENT.md
@@ -17,16 +17,19 @@
 
 ---
 
-## 🎯 Objective
-Menyamakan pola seluruh proyek, menghilangkan *technical debt*, dan memastikan kepatuhan mutlak pada ADR sebelum integrasi Backend.
+## Objective
 
-## 🚫 Out of Scope
-Sprint Refactor ini **TIDAK BOLEH**:
+Menyamakan pola seluruh proyek, menghilangkan technical debt, dan memastikan kepatuhan pada ADR sebelum integrasi backend.
+
+## Out Of Scope
+
+Sprint Refactor ini tidak boleh:
+
 - Menambah fitur baru.
 - Mengubah desain UI.
 - Mengubah alur bisnis.
-- Mengganti struktur *Clean Architecture*.
-- Menambahkan *package* baru.
+- Mengganti struktur Clean Architecture.
+- Menambahkan package baru.
 - Mengimplementasikan Riverpod.
 - Menghubungkan Supabase.
 - Mengimplementasikan AI.
@@ -34,56 +37,57 @@ Sprint Refactor ini **TIDAK BOLEH**:
 
 ---
 
-## 📋 Matriks Eksekusi File
+## Matriks Eksekusi File
 
 | File Target | AppAvatar | Formatter | Theme | Mock Data | TODO Standard | Online Only | Status |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `dashboard_page.dart` | ✅ | ✅ | ✅ | ✅ | ✅ | - | [ ] |
-| `wallet_page.dart` | - | ✅ | ✅ | ✅ | - | - | [ ] |
-| `wallet_card.dart` | - | ✅ | ✅ | - | - | - | [ ] |
-| `transaction_page.dart` | - | ✅ | ✅ | - | - | - | [ ] |
-| `scanner_result_form.dart` | - | ✅ | ✅ | ✅ | - | - | [ ] |
-| `profile_page.dart` | ✅ | - | ✅ | - | - | ✅ | [ ] |
-| `premium_paywall_banner.dart` | - | - | ✅ | - | - | - | [ ] |
-| `kpr_result_card.dart` | - | ✅ | ✅ | - | - | - | [ ] |
-| `auth_pages` & `onboarding` | - | - | ✅ | - | ✅ | - | [ ] |
+| `dashboard_page.dart` | Done | Done | Done | Done | Done | - | Code Complete |
+| `wallet_page.dart` | - | Done | Done | Done | - | - | Code Complete |
+| `wallet_card.dart` | - | Done | Done | - | - | - | Code Complete |
+| `transaction_page.dart` | - | Done | Done | - | - | - | Code Complete |
+| `transaction forms` | - | - | Done | Done | Done | - | Code Complete |
+| `scanner_result_form.dart` | - | Done | Done | Done | Done | - | Code Complete |
+| `profile_page.dart` | Done | - | Done | - | Done | Done | Code Complete |
+| `premium_paywall_banner.dart` | - | - | Done | - | - | Done | Code Complete |
+| `kpr_result_card.dart` | - | Done | Done | - | Done | - | Code Complete |
+| `auth_pages` & `onboarding` | - | - | Done | - | Done | - | Code Complete |
+| `AppAvatar` | Done | - | Done | - | Done | - | Code Complete |
+| `AppTheme` & `LanguageSelector` | - | - | Done | - | Done | - | Code Complete |
 
 ---
 
-## ⚙️ Execution Workflow
-Untuk setiap file, eksekusi wajib mengikuti urutan berikut:
-1. **Refactor:** Eksekusi perubahan sesuai matriks.
-2. **flutter analyze:** Pastikan *zero issue* dan *zero warning*.
-3. **dart format:** Rapikan struktur kode.
-4. **Self Review:** Pastikan UI tidak berubah secara visual di emulator.
-5. **Architecture Review:** Validasi silang oleh ChatGPT/Gemini.
-6. **Checklist ✓:** Tandai selesai pada matriks.
-7. **Commit Git:** Kunci perubahan ke repositori.
+## Exit Criteria
 
-## 💬 Commit Convention
-Gunakan format terstandardisasi berikut agar histori Git bersih dan mudah di-*rollback*:
-- `refactor(dashboard): standardize avatar and formatter`
-- `refactor(wallet): isolate mock data`
-- `refactor(scanner): remove local formatter`
-- `refactor(profile): comply with ADR online-only`
+- [x] Tidak ada `CircleAvatar` langsung untuk avatar user/profile di feature.
+- [x] Formatter Rupiah manual di widget sudah dipusatkan ke `CurrencyFormatter.rupiah()`.
+- [x] Warna hardcoded utama sudah dipetakan ke `AppColors`.
+- [x] Mock data baru/aktif dipindahkan ke `presentation/mock/` bila sesuai.
+- [x] Semua TODO aktif memakai format `TODO(Fase 3):`.
+- [x] Tidak ada menu backup manual yang bertentangan dengan arsitektur Online-Only.
+- [x] Lulus `flutter analyze` tanpa warning.
+- [ ] Visual QA emulator: sudah dijalankan manual; revisi lama ditunda karena Product Direction v2. Detail ada di `docs/VISUAL_QA_REPORT.md`.
+- [ ] Commit Git: belum dilakukan karena belum diminta.
 
 ---
 
-## 🚪 Sprint Refactor Exit Criteria (Gate)
-- [ ] Tidak ada `CircleAvatar`, `SvgPicture`, atau `Image` langsung untuk avatar user.
-- [ ] Tidak ada formatter Rupiah manual lokal (`Rp $...`).
-- [ ] Tidak ada *hardcoded color* (`Colors.green`, `Colors.grey`, dll).
-- [ ] Tidak ada inisialisasi *mock data* di dalam fungsi `build()`.
-- [ ] Semua `TODO` menggunakan standar format: `// TODO(Fase 3):`.
-- [ ] Tidak ada fitur bertentangan dengan ADR (*Online-Only*).
-- [ ] Lulus `flutter analyze` tanpa warning.
-- [ ] UI visual identik sebelum dan sesudah refactor.
+## Catatan Gap
 
----
+Gap fitur, module, submodule, screen, dan routing dicatat di `docs/FEATURE_GAP_AUDIT.md`.
 
-## 🏁 Deklarasi Penutup
-Sprint Refactor dinyatakan selesai apabila seluruh *Exit Criteria* terpenuhi. 
+## Catatan Visual QA
 
-Setelah Sprint Refactor selesai, seluruh pengembangan berikutnya wajib mengikuti `ENGINEERING_STANDARD.md` dan seluruh perubahan fondasi harus melalui ADR baru.
+Visual QA manual sudah dilakukan, tetapi revisi visual lama ditunda karena Product Direction v2 mengubah navigasi dan struktur module.
 
-**Tahap berikutnya:** Fase 3A — Complete UI.
+Temuan utama:
+- Bottom Nav akan diganti mengikuti Product Direction v2.
+- Wallet, Scanner, KPR, dan Perencanaan tidak direvisi berdasarkan QA lama; perubahan akan mengikuti arah product baru.
+- Profile dipindahkan dari bottom nav ke avatar Dashboard dan menjadi Profile & Settings.
+- Tombol kembali sudah diperbaiki di kode dengan `AppBackButton`, perlu re-test visual.
+- Efek press/ink pada tab transaksi sudah diperbaiki di kode, perlu re-test visual.
+
+Detail lengkap dicatat di `docs/VISUAL_QA_REPORT.md`.
+Product Direction v2 dicatat di `docs/PRODUCT_DIRECTION_V2.md`.
+
+## Tahap Berikutnya
+
+Gunakan `docs/PRODUCT_DIRECTION_V2.md` sebagai dasar eksekusi berikutnya.

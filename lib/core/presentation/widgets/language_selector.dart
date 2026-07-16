@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-// Import AppColors (Sesuaikan dengan path Anda jika ada garis merah)
 import '../../theme/app_colors.dart';
 
 class LanguageSelector extends StatefulWidget {
@@ -23,8 +22,6 @@ class _LanguageSelectorState extends State<LanguageSelector> {
     final RenderBox overlay =
         Navigator.of(context).overlay!.context.findRenderObject() as RenderBox;
 
-    // ✅ PERUBAHAN DI SINI:
-    // Mengubah posisi Offset menjadi persis di koordinat tombol agar menu menutupi ikon
     final RelativeRect position = RelativeRect.fromRect(
       Rect.fromPoints(
         button.localToGlobal(Offset.zero, ancestor: overlay),
@@ -37,7 +34,7 @@ class _LanguageSelectorState extends State<LanguageSelector> {
     final String? selected = await showMenu<String>(
       context: context,
       position: position,
-      color: Colors.white,
+      color: AppColors.background,
       elevation: 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),

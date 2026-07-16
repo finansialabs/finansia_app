@@ -28,7 +28,7 @@ class _ScanLineAnimationState extends State<ScanLineAnimation>
 
   @override
   void dispose() {
-    _controller.dispose(); // ✅ Memory Leak Prevention
+    _controller.dispose();
     super.dispose();
   }
 
@@ -47,8 +47,7 @@ class _ScanLineAnimationState extends State<ScanLineAnimation>
               color: AppColors.primary,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primary
-                      .withValues(alpha: 0.8), // ✅ Flutter Stable API
+                  color: AppColors.primary.withValues(alpha: 0.8),
                   blurRadius: 16,
                   spreadRadius: 2,
                 )

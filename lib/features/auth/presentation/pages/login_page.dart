@@ -26,7 +26,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
+      statusBarColor: AppColors.transparent,
       statusBarIconBrightness: Brightness.dark,
     ));
 
@@ -135,7 +135,7 @@ class _LoginPageState extends State<LoginPage> {
                           style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white)),
+                              color: AppColors.glassWhite)),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -157,7 +157,7 @@ class _LoginPageState extends State<LoginPage> {
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 56),
-                      backgroundColor: Colors.white,
+                      backgroundColor: AppColors.background,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16)),
                       side: const BorderSide(color: AppColors.neutral300),

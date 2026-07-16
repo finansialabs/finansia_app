@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:lottie/lottie.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../../../transaction/presentation/pages/transaction_page.dart';
 import '../widgets/smart_ai_bottom_sheet.dart';
 import 'dashboard_page.dart';
-import '../../../transaction/presentation/pages/transaction_page.dart'; // ✅ Import Halaman Transaksi
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -17,15 +19,23 @@ class _MainPageState extends State<MainPage> {
 
   final List<Widget> _pages = [
     const DashboardPage(),
-    const TransactionPage(), // ✅ Menggunakan Halaman Transaksi 3-in-1
+    const TransactionPage(),
     const Scaffold(
-        body: Center(
-            child: Text("Halaman Laporan",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)))),
+      body: Center(
+        child: Text(
+          'Halaman Laporan',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+      ),
+    ),
     const Scaffold(
-        body: Center(
-            child: Text("Halaman Profil",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)))),
+      body: Center(
+        child: Text(
+          'Halaman Profil',
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+      ),
+    ),
   ];
 
   void _onItemTapped(int index) {
@@ -38,7 +48,7 @@ class _MainPageState extends State<MainPage> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
       ),
@@ -46,9 +56,13 @@ class _MainPageState extends State<MainPage> {
     );
   }
 
-  Widget _buildNavItem(
-      {required IconData icon, required String label, required int index}) {
+  Widget _buildNavItem({
+    required IconData icon,
+    required String label,
+    required int index,
+  }) {
     final isSelected = _selectedIndex == index;
+
     return InkWell(
       onTap: () => _onItemTapped(index),
       highlightColor: Colors.transparent,
@@ -83,12 +97,10 @@ class _MainPageState extends State<MainPage> {
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
-        statusBarColor:
-            Colors.transparent, // Background Status Bar tembus pandang
-        // Logika cerdas: Ikon Putih jika di Dashboard, Ikon Hitam jika di tab lain
+        statusBarColor: Colors.transparent,
         statusBarIconBrightness:
             _selectedIndex == 0 ? Brightness.light : Brightness.dark,
-        systemNavigationBarColor: Colors.white,
+        systemNavigationBarColor: AppColors.background,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
@@ -97,8 +109,6 @@ class _MainPageState extends State<MainPage> {
           index: _selectedIndex,
           children: _pages,
         ),
-
-        // AREA NAVIGASI BAWAH DAN FAB
         bottomNavigationBar: SafeArea(
           child: SizedBox(
             height: 72,
@@ -106,17 +116,16 @@ class _MainPageState extends State<MainPage> {
               clipBehavior: Clip.none,
               alignment: Alignment.bottomCenter,
               children: [
-                // 1. Kotak Background Navigasi Bawah
                 Container(
                   width: double.infinity,
                   height: 72,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.background,
                     borderRadius:
                         const BorderRadius.vertical(top: Radius.circular(32)),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
+                        color: AppColors.neutral900.withValues(alpha: 0.05),
                         blurRadius: 20,
                         offset: const Offset(0, -5),
                       ),
@@ -129,62 +138,67 @@ class _MainPageState extends State<MainPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         _buildNavItem(
-                            icon: Icons.home_rounded,
-                            label: "Beranda",
-                            index: 0),
+                          icon: Icons.home_rounded,
+                          label: 'Beranda',
+                          index: 0,
+                        ),
                         _buildNavItem(
-                            icon: Icons.history_rounded,
-                            label: "Transaksi",
-                            index: 1),
-                        const SizedBox(
-                            width:
-                                70), // Ruang statis di tengah untuk menampung FAB
+                          icon: Icons.history_rounded,
+                          label: 'Transaksi',
+                          index: 1,
+                        ),
+                        const SizedBox(width: 82),
                         _buildNavItem(
-                            icon: Icons.analytics_rounded,
-                            label: "Laporan",
-                            index: 2),
+                          icon: Icons.analytics_rounded,
+                          label: 'Laporan',
+                          index: 2,
+                        ),
                         _buildNavItem(
-                            icon: Icons.person_rounded,
-                            label: "Profil",
-                            index: 3),
+                          icon: Icons.person_rounded,
+                          label: 'Profil',
+                          index: 3,
+                        ),
                       ],
                     ),
                   ),
                 ),
-
-                // 2. FAB & Teks AI Scan
                 Positioned(
-                  bottom:
-                      12, // Membuat teks "AI Scan" sejajar dengan teks menu lain
+                  bottom: 12,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      InkWell(
-                        onTap: _openSmartAISheet,
-                        borderRadius: BorderRadius.circular(24),
-                        child: Container(
-                          width: 48, // Ukuran proporsional
-                          height: 48,
-                          decoration: const BoxDecoration(
-                            color: AppColors.primary,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black12,
-                                blurRadius: 8,
-                                offset: Offset(0, 4),
-                              )
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.auto_awesome_rounded,
-                            color: Colors.white,
-                            size: 24,
+                      Transform.translate(
+                        offset: const Offset(0, -12),
+                        child: InkWell(
+                          onTap: _openSmartAISheet,
+                          borderRadius: BorderRadius.circular(14),
+                          child: Container(
+                            width: 52,
+                            height: 52,
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.circular(14),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.neutral900
+                                      .withValues(alpha: 0.12),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(5),
+                              child: Lottie.asset(
+                                'assets/lotties/ai_scan_anim_white.json',
+                                fit: BoxFit.contain,
+                                repeat: true,
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                      // Jarak 8px ini mendorong FAB naik overlap 1/3 bagian
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 4),
                       const Text(
                         'AI Scan',
                         style: TextStyle(

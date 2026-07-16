@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart'; // ✅ Import untuk identitas brand
+
+import '../../../../core/theme/app_colors.dart';
 
 class PremiumPaywallBanner extends StatelessWidget {
   const PremiumPaywallBanner({super.key});
@@ -10,9 +11,8 @@ class PremiumPaywallBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        // ✅ UX REVISION: Menggunakan warna Primary Finansia digradasi dengan gelap
         gradient: const LinearGradient(
-          colors: [AppColors.primary, Color(0xFF0A2E22)],
+          colors: [AppColors.primary, AppColors.premiumDark],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -26,26 +26,34 @@ class PremiumPaywallBanner extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.amberAccent.withValues(alpha: 0.2),
+                  color: AppColors.premium.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.workspace_premium_rounded,
-                    color: Colors.amberAccent, size: 24),
+                child: const Icon(
+                  Icons.workspace_premium_rounded,
+                  color: AppColors.premium,
+                  size: 24,
+                ),
               ),
               const SizedBox(width: 12),
               const Text(
-                'Finansia PRO', // ✅ Perbaikan Naming
+                'Finansia PRO',
                 style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold),
+                  color: AppColors.glassWhite,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
           const SizedBox(height: 12),
           const Text(
-            'Buka fitur sinkronisasi cloud, laporan tanpa batas, dan kategori custom.',
-            style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+            'Buka laporan tanpa batas, insight keuangan, dan kategori custom.',
+            style: TextStyle(
+              color: AppColors.glassWhite70,
+              fontSize: 13,
+              height: 1.4,
+            ),
           ),
           const SizedBox(height: 16),
           SizedBox(
@@ -54,14 +62,17 @@ class PremiumPaywallBanner extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.amberAccent,
-                foregroundColor: Colors.black87,
+                backgroundColor: AppColors.premium,
+                foregroundColor: AppColors.neutral900,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 elevation: 0,
               ),
-              child: const Text('Upgrade Sekarang',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+              child: const Text(
+                'Upgrade Sekarang',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+              ),
             ),
           ),
         ],

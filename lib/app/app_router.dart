@@ -14,6 +14,21 @@ import '../features/auth/presentation/pages/forgot_password_page.dart';
 import '../features/dashboard/presentation/pages/main_page.dart';
 import '../features/dashboard/presentation/pages/dashboard_page.dart';
 
+// --- IMPORT MODULE WALLET ---
+import '../features/wallet/presentation/pages/wallet_page.dart';
+
+// --- IMPORT MODULE TRANSACTION ---
+import '../features/transaction/presentation/pages/transaction_page.dart';
+
+// --- IMPORT MODULE KPR ---
+import '../features/kpr/presentation/pages/kpr_calculator_page.dart';
+
+// --- IMPORT MODULE PLANNING ---
+import '../features/planning/presentation/pages/planning_page.dart';
+
+// --- IMPORT MODULE SCANNER ---
+import '../features/scanner/presentation/pages/scanner_camera_page.dart';
+
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: '/',
@@ -58,6 +73,36 @@ class AppRouter {
           path: '/dashboard',
           name: 'dashboard',
           builder: (context, state) => const DashboardPage()),
+
+      // --- WALLET ROUTES ---
+      GoRoute(
+          path: '/wallet',
+          name: 'wallet',
+          builder: (context, state) => const WalletPage()),
+
+      // --- TRANSACTION ROUTES ---
+      GoRoute(
+          path: '/transaction',
+          name: 'transaction',
+          builder: (context, state) => const TransactionPage()),
+
+      // --- KPR ROUTES ---
+      GoRoute(
+          path: '/kpr',
+          name: 'kpr',
+          builder: (context, state) => const KprCalculatorPage()),
+
+      // --- PLANNING ROUTES ---
+      GoRoute(
+          path: '/planning',
+          name: 'planning',
+          builder: (context, state) => const PlanningPage()),
+
+      // --- SCANNER ROUTES ---
+      GoRoute(
+          path: '/scanner',
+          name: 'scanner',
+          builder: (context, state) => const ScannerCameraPage()),
     ],
   );
 }

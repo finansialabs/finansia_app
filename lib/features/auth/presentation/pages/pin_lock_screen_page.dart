@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/presentation/widgets/app_back_button.dart';
 
 class PinLockScreenPage extends StatefulWidget {
   const PinLockScreenPage({super.key});
@@ -22,7 +23,7 @@ class _PinLockScreenPageState extends State<PinLockScreenPage> {
           if (!mounted) {
             return;
           }
-          context.go('/main'); // ✅ Setup PIN selesai, masuk aplikasi
+          context.go('/main');
         });
       }
     }
@@ -38,15 +39,12 @@ class _PinLockScreenPageState extends State<PinLockScreenPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-          backgroundColor: Colors.transparent,
+          backgroundColor: AppColors.transparent,
           elevation: 0,
           systemOverlayStyle: SystemUiOverlayStyle.dark,
-          leading: IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new,
-                  color: AppColors.neutral900),
-              onPressed: () => context.pop())),
+          leading: const AppBackButton()),
       body: SafeArea(
         child: Column(
           children: [
@@ -87,10 +85,8 @@ class _PinLockScreenPageState extends State<PinLockScreenPage> {
                     mainAxisSpacing: 16),
                 itemCount: 12,
                 itemBuilder: (context, index) {
-                  // ✅ LINTER FIX: Menambahkan Kurung Kurawal { }
                   if (index == 9) {
-                    return const SizedBox
-                        .shrink(); // Kosong karena setup PIN awal tidak ada biometrik
+                    return const SizedBox.shrink();
                   }
                   if (index == 10) {
                     return _buildNumpadButton("0", () => _onNumberPressed("0"));

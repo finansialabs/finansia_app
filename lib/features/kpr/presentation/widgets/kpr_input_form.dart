@@ -48,7 +48,7 @@ class KprInputForm extends StatelessWidget {
                 borderSide:
                     const BorderSide(color: AppColors.primary, width: 2)),
             filled: true,
-            fillColor: Colors.white,
+            fillColor: AppColors.background,
           ),
           onChanged: (_) => onCalculate(),
         ),
@@ -72,8 +72,7 @@ class KprInputForm extends StatelessWidget {
             activeTrackColor: AppColors.primary,
             inactiveTrackColor: AppColors.neutral200,
             thumbColor: AppColors.primary,
-            overlayColor:
-                AppColors.primary.withValues(alpha: 0.1), // ✅ API TERBARU
+            overlayColor: AppColors.primary.withValues(alpha: 0.1),
           ),
           child: Slider(
             value: dpPersen,
@@ -106,8 +105,7 @@ class KprInputForm extends StatelessWidget {
             activeTrackColor: AppColors.primary,
             inactiveTrackColor: AppColors.neutral200,
             thumbColor: AppColors.primary,
-            overlayColor:
-                AppColors.primary.withValues(alpha: 0.1), // ✅ API TERBARU
+            overlayColor: AppColors.primary.withValues(alpha: 0.1),
           ),
           child: Slider(
             value: tenorTahun.toDouble(),
@@ -143,7 +141,7 @@ class KprInputForm extends StatelessWidget {
                 borderSide:
                     const BorderSide(color: AppColors.primary, width: 2)),
             filled: true,
-            fillColor: Colors.white,
+            fillColor: AppColors.background,
           ),
           onChanged: (_) => onCalculate(),
         ),

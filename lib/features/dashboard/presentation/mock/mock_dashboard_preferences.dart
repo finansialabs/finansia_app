@@ -1,6 +1,6 @@
 import '../constants/dashboard_menu_item.dart';
 
-// ✅ USER FAVORITES: Urutan Menu Favorit Pengguna (Dinamis / User State)
+// Urutan menu favorit pengguna untuk kebutuhan UI mock.
 const List<QuickActionType> mockFavoriteActionTypes = [
   QuickActionType.scanner,
   QuickActionType.planning,
