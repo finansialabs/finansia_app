@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:lottie/lottie.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../analytics/presentation/pages/analytics_page.dart';
 import '../../../transaction/presentation/pages/transaction_page.dart';
+import '../../../wallet/presentation/pages/wallet_page.dart';
 import '../widgets/smart_ai_bottom_sheet.dart';
 import 'dashboard_page.dart';
 
@@ -20,22 +22,8 @@ class _MainPageState extends State<MainPage> {
   final List<Widget> _pages = [
     const DashboardPage(),
     const TransactionPage(),
-    const Scaffold(
-      body: Center(
-        child: Text(
-          'Halaman Laporan',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
-      ),
-    ),
-    const Scaffold(
-      body: Center(
-        child: Text(
-          'Halaman Profil',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
-      ),
-    ),
+    const AnalyticsPage(),
+    const WalletPage(),
   ];
 
   void _onItemTapped(int index) {
@@ -79,12 +67,16 @@ class _MainPageState extends State<MainPage> {
               size: 24,
             ),
             const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                fontSize: 12,
-                color: isSelected ? AppColors.primary : AppColors.neutral400,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: TextStyle(
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                  fontSize: 12,
+                  color: isSelected ? AppColors.primary : AppColors.neutral400,
+                ),
               ),
             ),
           ],
@@ -95,6 +87,8 @@ class _MainPageState extends State<MainPage> {
 
   @override
   Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -104,114 +98,119 @@ class _MainPageState extends State<MainPage> {
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        extendBody: true,
+        backgroundColor: AppColors.transparent,
         body: IndexedStack(
           index: _selectedIndex,
           children: _pages,
         ),
-        bottomNavigationBar: SafeArea(
-          child: SizedBox(
-            height: 72,
-            child: Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.bottomCenter,
-              children: [
-                Container(
-                  width: double.infinity,
-                  height: 72,
+        bottomNavigationBar: SizedBox(
+          height: 72 + bottomInset,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.bottomCenter,
+            children: [
+              Positioned.fill(
+                child: Container(
                   decoration: BoxDecoration(
                     color: AppColors.background,
                     borderRadius:
                         const BorderRadius.vertical(top: Radius.circular(32)),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.neutral900.withValues(alpha: 0.05),
-                        blurRadius: 20,
-                        offset: const Offset(0, -5),
+                        color: AppColors.neutral900.withValues(alpha: 0.08),
+                        blurRadius: 22,
+                        offset: const Offset(0, -6),
                       ),
                     ],
                   ),
-                  child: ClipRRect(
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(32)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _buildNavItem(
-                          icon: Icons.home_rounded,
-                          label: 'Beranda',
-                          index: 0,
-                        ),
-                        _buildNavItem(
-                          icon: Icons.history_rounded,
-                          label: 'Transaksi',
-                          index: 1,
-                        ),
-                        const SizedBox(width: 82),
-                        _buildNavItem(
-                          icon: Icons.analytics_rounded,
-                          label: 'Laporan',
-                          index: 2,
-                        ),
-                        _buildNavItem(
-                          icon: Icons.person_rounded,
-                          label: 'Profil',
-                          index: 3,
-                        ),
-                      ],
-                    ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: 72,
+                child: ClipRRect(
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(32)),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      _buildNavItem(
+                        icon: Icons.home_rounded,
+                        label: 'Dashboard',
+                        index: 0,
+                      ),
+                      _buildNavItem(
+                        icon: Icons.history_rounded,
+                        label: 'Transaksi',
+                        index: 1,
+                      ),
+                      const SizedBox(width: 82),
+                      _buildNavItem(
+                        icon: Icons.analytics_rounded,
+                        label: 'Laporan',
+                        index: 2,
+                      ),
+                      _buildNavItem(
+                        icon: Icons.account_balance_wallet_rounded,
+                        label: 'Dompet',
+                        index: 3,
+                      ),
+                    ],
                   ),
                 ),
-                Positioned(
-                  bottom: 12,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Transform.translate(
-                        offset: const Offset(0, -12),
-                        child: InkWell(
-                          onTap: _openSmartAISheet,
-                          borderRadius: BorderRadius.circular(14),
-                          child: Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(14),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.neutral900
-                                      .withValues(alpha: 0.12),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(5),
-                              child: Lottie.asset(
-                                'assets/lotties/ai_scan_anim_white.json',
-                                fit: BoxFit.contain,
-                                repeat: true,
+              ),
+              Positioned(
+                top: -14,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Transform.translate(
+                      offset: const Offset(0, -12),
+                      child: InkWell(
+                        onTap: _openSmartAISheet,
+                        borderRadius: BorderRadius.circular(14),
+                        child: Container(
+                          width: 52,
+                          height: 52,
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            borderRadius: BorderRadius.circular(14),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.neutral900
+                                    .withValues(alpha: 0.12),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
                               ),
+                            ],
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(5),
+                            child: Lottie.asset(
+                              'assets/lotties/ai_scan_anim_white.json',
+                              fit: BoxFit.contain,
+                              repeat: true,
                             ),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'AI Scan',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
-                          color: AppColors.primary,
-                        ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'AI Scan',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                        color: AppColors.primary,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

@@ -19,13 +19,14 @@ const List<String> mockPromoBanners = [
   'assets/images/banners/banner_premium.png',
 ];
 
-const List<TransactionData> mockTransactions = [
+final List<TransactionData> mockTransactions = [
   TransactionData(
     title: 'Makan Siang',
     category: 'Makanan & Minuman',
     amount: 45000,
     isIncome: false,
     icon: Icons.restaurant_rounded,
+    date: DateTime(2026, 7, 20, 13, 0), // Hari ini 13:00
   ),
   TransactionData(
     title: 'Gaji Bulanan',
@@ -33,6 +34,7 @@ const List<TransactionData> mockTransactions = [
     amount: 8000000,
     isIncome: true,
     icon: Icons.work_rounded,
+    date: DateTime(2026, 7, 5, 14, 0), // 5 Juli 2026 14:00
   ),
   TransactionData(
     title: 'Topup GoPay',
@@ -40,6 +42,7 @@ const List<TransactionData> mockTransactions = [
     amount: 150000,
     isIncome: false,
     icon: Icons.directions_car_rounded,
+    date: DateTime(2026, 7, 18, 9, 30), // 18 Juli 2026 09:30
   ),
   TransactionData(
     title: 'Belanja Bulanan',
@@ -47,5 +50,6 @@ const List<TransactionData> mockTransactions = [
     amount: 1250000,
     isIncome: false,
     icon: Icons.shopping_cart_rounded,
+    date: DateTime(2026, 7, 15, 16, 45), // 15 Juli 2026 16:45
   ),
 ];

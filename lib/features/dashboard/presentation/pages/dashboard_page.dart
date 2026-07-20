@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/presentation/widgets/app_avatar.dart';
@@ -89,14 +90,14 @@ class _DashboardClippedSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ClipRRect(
-      borderRadius: BorderRadius.vertical(
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(
         top: Radius.circular(42),
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: AppColors.background,
-          boxShadow: [
+          color: AppColors.background.withValues(alpha: 0.97),
+          boxShadow: const [
             BoxShadow(
               color: Color(0x260F172A),
               blurRadius: 28,
@@ -105,7 +106,7 @@ class _DashboardClippedSheet extends StatelessWidget {
             ),
           ],
         ),
-        child: CustomScrollView(
+        child: const CustomScrollView(
           physics: ClampingScrollPhysics(),
           slivers: [
             SliverToBoxAdapter(child: SizedBox(height: 30)),
@@ -155,33 +156,37 @@ class _DashboardPinnedHeader extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                const AppAvatar(radius: 20, gender: UserGender.unknown),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      greeting,
-                      style: const TextStyle(
-                        color: AppColors.glassWhite,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => context.push('/profile'),
+              child: Row(
+                children: [
+                  const AppAvatar(radius: 20, gender: UserGender.unknown),
+                  const SizedBox(width: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        greeting,
+                        style: const TextStyle(
+                          color: AppColors.glassWhite,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      userName,
-                      style: const TextStyle(
-                        color: AppColors.glassWhite,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
+                      const SizedBox(height: 1),
+                      Text(
+                        userName,
+                        style: const TextStyle(
+                          color: AppColors.glassWhite,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
             ClipOval(
               child: BackdropFilter(

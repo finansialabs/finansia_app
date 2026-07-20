@@ -14,10 +14,10 @@ class PlanningPage extends StatelessWidget {
     final mockPlans = mockSavingPlans();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.transparent,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.transparent,
         elevation: 0,
         centerTitle: true,
         leading: canPop ? const AppBackButton() : null,

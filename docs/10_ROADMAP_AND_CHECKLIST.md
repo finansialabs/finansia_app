@@ -1,0 +1,206 @@
+# 10_ROADMAP_AND_CHECKLIST
+
+**Version:** 2.2.0 (Merged Product Direction & Feature Gap Content)  
+**Status:** LOCKED & ACTIVE  
+**Target Readers:** Autonomous AI Development Agents (Codex, Claude Code, Gemini VS Code Workspace)  
+**Single Source of Truth (SSOT):** Peta Jalan Eksekusi dan Matriks Penuntasan Tugas
+
+---
+
+## BAB 1: Status Fase Global (Hybrid Approach Roadmap)
+
+Pengembangan Finansia meninggalkan pola linier klasik dan menggunakan pendekatan Hybrid (Sprint Refactor -> UI Complete -> Backend Complete). Berikut adalah status fase proyek secara global:
+
+[LOCKED] FASE 1: Inisialisasi & Fondasi
+* Setup Flutter, Clean Architecture, Environment (.env), Design System dasar.
+
+[LOCKED] FASE 2: Core UI Slicing
+* Slicing antarmuka utama (Splash, Onboarding, Auth, Dashboard, Wallet List, Form 3-in-1).
+
+[CURRENT] SPRINT REFACTOR (Architecture Freeze)
+* Membersihkan technical debt dari Fase 2.
+* Merapikan kode agar sesuai dengan 04_ARCHITECTURE dan 05_ENGINEERING_STANDARD.
+
+[PENDING] FASE 3A: UI Complete
+* Penyelesaian UI untuk seluruh sub-module Kategori A dan B (Detail Dompet, Edit Profil, Utang-Piutang, Kalkulator Cicilan, Laporan, Tagihan).
+
+[PENDING] FASE 3B & 3C: Domain, Data Layer, & Local State
+* Membangun entitas, usecase, kontrak repository.
+* Mengintegrasikan flutter_riverpod.
+
+[PENDING] FASE 3D: Integrasi Real-time Backend (Supabase)
+* Autentikasi, RLS, dan operasi CRUD realtime Supabase. Implementasi Offline UX Guard.
+
+[PENDING] FASE 3E: Advanced AI Features & Extras
+* Itemized Parsing OCR Scanner, Speech-to-Text Voice Input, Narrative Engine, Limitasi Kuota.
+
+---
+
+## BAB 2: Objektif Sprint Refactor (Saat Ini)
+
+Karena status proyek saat ini berada pada [CURRENT] SPRINT REFACTOR, seluruh AI WAJIB berfokus pada pembersihan kode tanpa mengubah desain layout atau menambah fitur. 
+
+Fokus Pembersihan:
+1. AppAvatar: Dilarang menggunakan CircleAvatar/Image langsung, wajib menggunakan Shared Component AppAvatar.
+2. Formatter: Dilarang memformat mata uang secara lokal, wajib memanggil CurrencyFormatter.rupiah().
+3. AppColors: Dilarang menggunakan warna hardcode (Colors.green, 0xFF...), wajib memanggil token AppColors.
+4. Mock Data: Memindahkan data dummy dari dalam fungsi build() komponen anak (Child Widget) ke tingkat Parent atau memisahkannya secara khusus.
+
+---
+
+## BAB 3: Matriks Eksekusi File Refaktor
+
+Berikut adalah daftar file target yang WAJIB dibersihkan selama Sprint Refactor ini. AI Agents harus memeriksa dan membersihkan file ini satu per satu:
+
+1. dashboard_page.dart -> Pembersihan: Avatar, Formatter, Theme, Mock Data, TODO.
+2. wallet_page.dart -> Pembersihan: Formatter, Theme, Mock Data.
+3. wallet_card.dart -> Pembersihan: Formatter, Theme.
+4. transaction_page.dart -> Pembersihan: Formatter, Theme.
+5. scanner_result_form.dart -> Pembersihan: Formatter, Theme.
+
+(Catatan: Beri tanda "[x]" secara mandiri di repositori ketika file tersebut telah sukses di-refaktor dan di-commit).
+
+---
+
+## BAB 4: Sprint Refactor Exit Criteria (Gate)
+
+Sprint Refactor baru dapat dinyatakan SELESAI dan tim diperbolehkan maju ke Fase 3A apabila seluruh syarat kelulusan (Exit Gate) di bawah ini terpenuhi:
+
+[ ] Tidak ada sisa CircleAvatar, SvgPicture, atau Image langsung untuk avatar user di UI.
+[ ] Tidak ada formatter Rupiah manual lokal (contoh: "Rp $...").
+[ ] Tidak ada hardcoded color di dalam UI (Colors.green, Colors.grey, dll).
+[ ] Tidak ada inisialisasi mock data di dalam fungsi build() pada StatelessWidget.
+[ ] Semua TODO menggunakan standar format: // TODO(Fase 3A): atau // TODO(Fase 3D):.
+[ ] Tidak ada modul/fitur yang bertentangan dengan arsitektur Online-Only.
+[ ] Lulus kompilasi `flutter analyze` dengan status mutlak ZERO WARNINGS & ZERO ISSUES.
+[ ] Hasil visual antarmuka di layar emulator identik 100% dengan sebelum kode di-refaktor (tidak ada layout yang bergeser/rusak akibat ekstraksi komponen).
+
+---
+
+## BAB 5: Premium Tiers & AI Chat Global Specs
+
+### 5.1 Premium Tiers
+
+| Tier | Harga | Kuota AI | Fitur |
+|:----:|:-----:|:--------:|:------|
+| **Free** | Rp0 | 10x scan, 10x voice, 10x chat | Export dengan iklan |
+| **Lite** | Rp29.000/bulan | 3x lebih banyak dari Free | Tanpa iklan, export tanpa iklan |
+| **Pro** | Rp129.000/bulan | Unlimited (fair-use) | Sharing wallet, AI insight notification |
+
+### 5.2 AI Chat Global Specs
+- Floating bubble di kanan bawah, di atas bottom nav
+- Minimizable/dismissible bila mengganggu
+- Plan-based usage limit
+- Membantu pengelolaan keuangan, insight, dan pertanyaan umum
+- Free: dibatasi
+- Lite: 3x batas Free
+- Pro: akses penuh dengan fair-use policy
+
+### 5.3 Quick Action Layout Specs
+**Default collapsed (1x4):**
+- Scan AI
+- Target
+- Budget
+- KPR
+
+**Default expanded (2x4):**
+- Scan AI
+- Target
+- Budget
+- KPR
+- Utang/Piutang
+- Tagihan
+- Transfer
+- Lainnya
+
+---
+
+## BAB 6: Feature Gap Audit (Routes & Pages)
+
+### 6.1 Route Aktif Saat Ini (17 routes)
+```
+/, /onboarding, /login, /register, /pin, /lockscreen, /biometric,
+/forgot-password, /main, /dashboard, /wallet, /transaction,
+/analytics, /kpr, /planning, /scanner, /profile
+```
+
+### 6.2 Gap Routes per Module
+
+| Module | Route | Status |
+|--------|-------|--------|
+| **Wallet** | `/wallet/detail` | ❌ MISSING |
+| | `/wallet/add` | ❌ MISSING |
+| | `/wallet/edit` | ❌ MISSING |
+| **Transaction** | `/transactions/history` | ❌ MISSING |
+| | `/transactions/detail` | ❌ MISSING |
+| **Bills** | `/bills` | ❌ MISSING |
+| | `/bills/calendar` | ❌ MISSING |
+| | `/bills/add` | ❌ MISSING |
+| | `/bills/detail` | ❌ MISSING |
+| **Debt** | `/debt` | ❌ MISSING |
+| | `/debt/add` | ❌ MISSING |
+| | `/debt/detail` | ❌ MISSING |
+| **Planning** | `/planning/detail` | ❌ MISSING |
+| | `/planning/add` | ❌ MISSING |
+| | `/planning/completed` | ❌ MISSING |
+| **Profile** | `/profile/edit` | ❌ MISSING |
+| | `/profile/change-pin` | ❌ MISSING |
+| | `/profile/theme` | ❌ MISSING |
+| | `/profile/about` | ❌ MISSING |
+| **KPR** | `/kpr/history` | ❌ MISSING |
+| | `/kpr/result-detail` | ❌ MISSING |
+| **Scanner** | `/scanner/result` | ❌ MISSING |
+| **Analytics** | `/analytics/export` | ❌ MISSING |
+
+### 6.3 Gap Pages per Module
+
+| Module | Page | Status |
+|--------|------|--------|
+| **Wallet** | `wallet_detail_page.dart` | ❌ MISSING |
+| | `add_wallet_page.dart` | ❌ MISSING |
+| | `edit_wallet_page.dart` | ❌ MISSING |
+| **Transaction** | `transaction_history_page.dart` | ❌ MISSING |
+| | `transaction_detail_page.dart` | ❌ MISSING |
+| **Bills** | `bills_list_page.dart` | ❌ MISSING |
+| | `bill_calendar_page.dart` | ❌ MISSING |
+| | `add_subscription_page.dart` | ❌ MISSING |
+| | `bill_detail_page.dart` | ❌ MISSING |
+| **Debt** | `debt_list_page.dart` | ❌ MISSING |
+| | `add_debt_page.dart` | ❌ MISSING |
+| | `debt_detail_page.dart` | ❌ MISSING |
+| **Planning** | `saving_target_detail_page.dart` | ❌ MISSING |
+| | `add_saving_target_page.dart` | ❌ MISSING |
+| | `completed_targets_page.dart` | ❌ MISSING |
+| **Profile** | `edit_profile_page.dart` | ❌ MISSING |
+| | `change_pin_page.dart` | ❌ MISSING |
+| | `theme_settings_page.dart` | ❌ MISSING |
+| | `about_page.dart` | ❌ MISSING |
+| **KPR** | `kpr_history_page.dart` | ❌ MISSING |
+| | `kpr_result_detail_page.dart` | ❌ MISSING |
+
+### 6.4 Prioritas Eksekusi Fase 3A
+1. Wallet: detail, tambah, edit
+2. Transaction: history, detail
+3. Analytics: export preview, data/domain, chart final
+4. Bills: lengkapi struktur data/domain, list, kalender, tambah, detail
+5. Debt: list, tambah, detail
+6. Planning: detail, tambah, completed
+7. Profile: edit, change PIN, theme, about
+8. KPR: history, result detail
+
+---
+
+## BAB 7: Catatan Gate
+
+1. Dashboard tetap **UI LOCKED** dan tidak masuk daftar redesign
+2. Screen baru wajib menggunakan `CurrencyFormatter`, `AppAvatar`, `AppColors`
+3. Background default menggunakan `bg_dashboard.png` melalui `AppDefaultBackground`
+4. Liquid Glass mengikuti aturan di `09_DESIGN_SYSTEM.md` BAB 6
+5. Route baru wajib dicatat di dokumentasi ini
+6. Loading state seluruh screen menggunakan skeleton
+7. Lottie hanya untuk success, error, empty state, AI processing
+
+---
+
+## BAB 8: Lock Policy
+Berkas 10_ROADMAP_AND_CHECKLIST.md ini bersifat LOCKED untuk modifikasi struktur, namun status penugasan ([ ] menjadi [x]) bersifat ACTIVE dan wajib diperbarui oleh pengembang atau AI setiap kali sebuah tahapan selesai dieksekusi.

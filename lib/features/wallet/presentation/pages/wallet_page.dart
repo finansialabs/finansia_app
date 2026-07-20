@@ -43,10 +43,10 @@ class WalletPage extends StatelessWidget {
     final bool canPop = ModalRoute.of(context)?.canPop ?? false;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.transparent,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.transparent,
         elevation: 0,
         centerTitle: true,
         leading: canPop ? const AppBackButton() : null,

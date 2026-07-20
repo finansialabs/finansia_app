@@ -6,6 +6,7 @@ class TransactionData {
   final double amount;
   final bool isIncome;
   final IconData icon;
+  final DateTime date;
 
   const TransactionData({
     required this.title,
@@ -13,5 +14,6 @@ class TransactionData {
     required this.amount,
     required this.isIncome,
     required this.icon,
+    required this.date,
   });
 }

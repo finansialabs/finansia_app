@@ -42,73 +42,90 @@ class _LockScreenPageState extends State<LockScreenPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      extendBodyBehindAppBar: true,
+      backgroundColor: AppColors.transparent,
       appBar: AppBar(
           backgroundColor: AppColors.transparent,
+          surfaceTintColor: AppColors.transparent,
+          shadowColor: AppColors.transparent,
           elevation: 0,
           systemOverlayStyle: SystemUiOverlayStyle.dark),
-      body: SafeArea(
-        child: Column(
-          children: [
-            const Spacer(flex: 1),
-            const Text("Masukkan PIN",
-                style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.neutral900)),
-            const SizedBox(height: 32),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_pinLength, (index) {
-                return Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 8),
-                  width: 20,
-                  height: 20,
-                  decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: index < _enteredPin.length
-                          ? AppColors.primary
-                          : AppColors.neutral200),
-                );
-              }),
-            ),
-            const Spacer(flex: 2),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32.0),
-              child: GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    childAspectRatio: 1.2,
-                    mainAxisSpacing: 16),
-                itemCount: 12,
-                itemBuilder: (context, index) {
-                  if (index == 9) {
-                    return IconButton(
-                        onPressed: _goToBiometricScreen,
-                        icon: const Icon(Icons.fingerprint_rounded,
-                            size: 40, color: AppColors.primary));
-                  }
-                  if (index == 10) {
-                    return _buildNumpadButton("0", () => _onNumberPressed("0"));
-                  }
-                  if (index == 11) {
-                    return IconButton(
-                        onPressed: _onBackspacePressed,
-                        icon: const Icon(Icons.backspace_outlined,
-                            size: 26, color: AppColors.neutral800));
-                  }
+      body: Stack(
+        children: [
+          Image.asset(
+            'assets/images/backgrounds/bg_auth.png',
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+            errorBuilder: (context, error, stackTrace) =>
+                Container(color: AppColors.background),
+          ),
+          SafeArea(
+            child: Column(
+              children: [
+                const Spacer(flex: 1),
+                const Text("Masukkan PIN",
+                    style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.neutral900)),
+                const SizedBox(height: 32),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(_pinLength, (index) {
+                    return Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 8),
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: index < _enteredPin.length
+                              ? AppColors.primary
+                              : AppColors.neutral200),
+                    );
+                  }),
+                ),
+                const Spacer(flex: 2),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                  child: GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            childAspectRatio: 1.2,
+                            mainAxisSpacing: 16),
+                    itemCount: 12,
+                    itemBuilder: (context, index) {
+                      if (index == 9) {
+                        return IconButton(
+                            onPressed: _goToBiometricScreen,
+                            icon: const Icon(Icons.fingerprint_rounded,
+                                size: 40, color: AppColors.primary));
+                      }
+                      if (index == 10) {
+                        return _buildNumpadButton(
+                            "0", () => _onNumberPressed("0"));
+                      }
+                      if (index == 11) {
+                        return IconButton(
+                            onPressed: _onBackspacePressed,
+                            icon: const Icon(Icons.backspace_outlined,
+                                size: 26, color: AppColors.neutral800));
+                      }
 
-                  final number = (index + 1).toString();
-                  return _buildNumpadButton(
-                      number, () => _onNumberPressed(number));
-                },
-              ),
+                      final number = (index + 1).toString();
+                      return _buildNumpadButton(
+                          number, () => _onNumberPressed(number));
+                    },
+                  ),
+                ),
+                const SizedBox(height: 32),
+              ],
             ),
-            const SizedBox(height: 32),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

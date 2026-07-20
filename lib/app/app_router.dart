@@ -1,5 +1,8 @@
 import 'package:go_router/go_router.dart';
 
+// --- IMPORT MODULE ANALYTICS ---
+import '../features/analytics/presentation/pages/analytics_page.dart';
+
 // --- IMPORT MODULE AUTH ---
 import '../features/onboarding/presentation/pages/splash_page.dart';
 import '../features/onboarding/presentation/pages/onboarding_page.dart';
@@ -28,6 +31,9 @@ import '../features/planning/presentation/pages/planning_page.dart';
 
 // --- IMPORT MODULE SCANNER ---
 import '../features/scanner/presentation/pages/scanner_camera_page.dart';
+
+// --- IMPORT MODULE PROFILE ---
+import '../features/profile/presentation/pages/profile_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -86,6 +92,12 @@ class AppRouter {
           name: 'transaction',
           builder: (context, state) => const TransactionPage()),
 
+      // --- ANALYTICS ROUTES ---
+      GoRoute(
+          path: '/analytics',
+          name: 'analytics',
+          builder: (context, state) => const AnalyticsPage()),
+
       // --- KPR ROUTES ---
       GoRoute(
           path: '/kpr',
@@ -103,6 +115,12 @@ class AppRouter {
           path: '/scanner',
           name: 'scanner',
           builder: (context, state) => const ScannerCameraPage()),
+
+      // --- PROFILE ROUTES ---
+      GoRoute(
+          path: '/profile',
+          name: 'profile',
+          builder: (context, state) => const ProfilePage()),
     ],
   );
 }

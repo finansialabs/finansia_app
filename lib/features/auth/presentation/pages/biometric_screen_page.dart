@@ -10,7 +10,7 @@ class BiometricScreenPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.transparent,
       appBar: AppBar(
         backgroundColor: AppColors.transparent,
         elevation: 0,

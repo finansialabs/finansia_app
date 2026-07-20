@@ -158,18 +158,16 @@ class _QuickActionGridState extends State<QuickActionGrid> {
               decoration: BoxDecoration(
                 color: AppColors.background,
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: AppColors.neutral100,
-                  width: 1.2,
-                ),
+                border: Border.all(color: AppColors.neutral200),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.neutral900.withValues(alpha: 0.08),
+                    color: AppColors.neutral900.withValues(alpha: 0.06),
                     blurRadius: 12,
-                    offset: const Offset(0, 4),
+                    offset: const Offset(0, 6),
                   ),
                 ],
               ),
+              alignment: Alignment.center,
               child: Icon(
                 item.icon,
                 color: isSystemButton ? AppColors.neutral500 : item.color,

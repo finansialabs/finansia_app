@@ -13,10 +13,10 @@ class ScannerResultPage extends StatelessWidget {
     final mockData = mockScannerResult();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.transparent,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.transparent,
         elevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.neutral900),

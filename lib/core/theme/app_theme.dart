@@ -7,7 +7,7 @@ class AppTheme {
       useMaterial3: true,
       fontFamily: 'Poppins',
       primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.neutral50,
+      scaffoldBackgroundColor: AppColors.transparent,
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
         secondary: AppColors.primaryLight,

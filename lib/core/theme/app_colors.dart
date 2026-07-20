@@ -12,6 +12,8 @@ class AppColors {
   static const Color success = Color(0xFF22C55E);
   static const Color warning = Color(0xFFF59E0B);
   static const Color error = Color(0xFFEF4444);
+  static const Color danger =
+      error; // Alias untuk error (indikator pengeluaran/galat)
   static const Color info = Color(0xFF3B82F6);
   static const Color purple = Color(0xFF8B5CF6);
   static const Color teal = Color(0xFF14B8A6);
@@ -37,6 +39,9 @@ class AppColors {
   static const Color textSecondary = neutral500;
   static const Color divider = neutral200;
   static const Color overlayDark = Color(0xFF000000);
+
+  // === Card & Surface Colors ===
+  static const Color cardBackground = neutral100;
 
   // === Glass / Overlay Colors (untuk Liquid Glass Effect) ===
   static const Color glassWhite = Color(0xFFFFFFFF);

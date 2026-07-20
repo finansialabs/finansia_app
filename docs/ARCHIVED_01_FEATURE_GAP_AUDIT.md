@@ -11,7 +11,7 @@ Dokumen ini mencatat gap fitur, module, submodule, screen, dan routing setelah S
 - Product Direction v2 menjadi dasar gap terbaru. Detail ada di `docs/PRODUCT_DIRECTION_V2.md`.
 - Dashboard Screen: UI LOCKED, tidak masuk daftar refactor visual berikutnya.
 - Fase berikutnya: Fase 3A UI Complete berdasarkan Product Direction v2.
-- Route aktif saat ini: `/`, `/onboarding`, `/login`, `/register`, `/pin`, `/lockscreen`, `/biometric`, `/forgot-password`, `/main`, `/dashboard`, `/wallet`, `/transaction`, `/kpr`, `/planning`, `/scanner`.
+- Route aktif saat ini: `/`, `/onboarding`, `/login`, `/register`, `/pin`, `/lockscreen`, `/biometric`, `/forgot-password`, `/main`, `/dashboard`, `/wallet`, `/transaction`, `/analytics`, `/kpr`, `/planning`, `/scanner`, `/profile`.
 - Route yang belum ada: seluruh route detail/turunan Fase 3A.
 
 ---
@@ -28,15 +28,15 @@ Perlu diubah menjadi:
 - Dompet
 
 Gap:
-- Placeholder Laporan perlu diganti dengan `analytics_page.dart`.
-- Dompet perlu menjadi tab utama.
-- Profile perlu dihapus dari bottom nav dan dipindahkan ke avatar Dashboard.
+- Placeholder Laporan sudah diganti dengan `analytics_page.dart`.
+- Dompet sudah menjadi tab utama.
+- Profile sudah dihapus dari bottom nav dan dipindahkan ke avatar Dashboard.
 
 ### Profile Dari Avatar
 
 Gap:
-- Route `/profile`.
-- Wiring tap avatar Dashboard ke Profile & Settings.
+- Route `/profile` sudah tersedia.
+- Wiring tap avatar Dashboard ke Profile & Settings sudah tersedia.
 - Profile & Settings final.
 
 ### Transaksi Overview 3-in-1
@@ -50,14 +50,16 @@ Gap:
 
 ### Laporan
 
-Gap:
-- Feature `analytics/`.
-- `analytics_page.dart`.
-- Summary pemasukan/pengeluaran.
-- Pie chart.
-- Tren keuangan.
-- Sumber pemasukan.
-- Export PDF/Excel dari header.
+Progress:
+- Feature `analytics/` presentation awal sudah tersedia.
+- `analytics_page.dart` sudah menggantikan placeholder Laporan.
+- Summary pemasukan/pengeluaran, tren dummy, breakdown pengeluaran, dan sumber pemasukan sudah tersedia.
+- Filter periode sudah disederhanakan menjadi Bulan Ini, 3 Bulan, Semua, dengan tombol filter tanggal custom.
+- Tombol export sudah digabung menjadi satu menu pilihan `.pdf` dan `.xls`.
+
+Sisa gap:
+- Pie chart/chart final setelah strategi chart diputuskan.
+- Export preview atau confirmation flow.
 
 ### Dompet Kategori
 
@@ -104,12 +106,13 @@ Gap:
 | Onboarding | `splash_page.dart`, `onboarding_page.dart` | `/`, `/onboarding` | Core UI tersedia. |
 | Auth | `login_page.dart`, `register_page.dart`, `pin_lock_screen_page.dart`, `lock_screen_page.dart`, `biometric_screen_page.dart`, `forgot_password_page.dart` | `/login`, `/register`, `/pin`, `/lockscreen`, `/biometric`, `/forgot-password` | Core UI tersedia. |
 | Dashboard | `main_page.dart`, `dashboard_page.dart` | `/main`, `/dashboard` | UI LOCKED. |
-| Wallet | `wallet_page.dart` | `/wallet` | Hanya list/overview utama yang tersedia. |
+| Wallet | `wallet_page.dart` | `/wallet` | Masuk bottom nav utama. |
 | Transaction | `transaction_page.dart` | `/transaction` | Form pemasukan, pengeluaran, transfer tersedia sebagai tab. |
+| Analytics / Laporan | `analytics_page.dart` | `/analytics` | Foundation laporan tersedia sebagai tab utama. |
 | Scanner | `scanner_camera_page.dart`, `scanner_result_page.dart` | `/scanner` | Result page belum punya route langsung. |
 | KPR | `kpr_calculator_page.dart` | `/kpr` | Kalkulator utama tersedia. |
 | Planning | `planning_page.dart` | `/planning` | List target tabungan tersedia. |
-| Profile | `profile_page.dart` | Belum ada route langsung | Ditampilkan via tab MainPage, belum terdaftar di `app_router.dart`. |
+| Profile | `profile_page.dart` | `/profile` | Dibuka dari avatar Dashboard, bukan bottom nav. |
 
 ---
 
@@ -147,19 +150,17 @@ Masukan:
 
 ### Analytics / Laporan
 
-Status saat ini: feature `analytics/` belum ada.
+Status saat ini: foundation `analytics_page.dart` sudah ada dan menggantikan placeholder Laporan di `MainPage`.
 
 Kurang:
-- `lib/features/analytics/`
 - `lib/features/analytics/data/`
 - `lib/features/analytics/domain/`
-- `lib/features/analytics/presentation/`
-- `lib/features/analytics/presentation/pages/analytics_page.dart`
-- Route `/analytics`
+- `analytics_export_preview_page.dart` atau bottom sheet export confirmation.
+- Route `/analytics/export`
+- Chart final setelah package/strategi chart diputuskan.
 
 Masukan:
-- Module ini sebaiknya menggantikan placeholder tab "Laporan" di `MainPage`.
-- Minimal Fase 3A: summary cards, pie chart dummy, dan bar chart dummy.
+- Foundation Fase 3A sudah memuat summary cards, tren dummy, breakdown pengeluaran, sumber pemasukan, filter periode, filter tanggal custom, dan tombol export gabungan.
 
 ### Bills / Tagihan
 
@@ -212,10 +213,9 @@ Masukan:
 
 ### Profile
 
-Status saat ini: profile utama tersedia via tab, belum punya route langsung dan sub screen belum ada.
+Status saat ini: profile utama tersedia via route `/profile` dan dibuka dari avatar Dashboard.
 
 Kurang:
-- Route `/profile`
 - `lib/features/profile/presentation/pages/edit_profile_page.dart`
 - `lib/features/profile/presentation/pages/change_pin_page.dart`
 - `lib/features/profile/presentation/pages/theme_settings_page.dart`
@@ -263,11 +263,11 @@ Masukan:
 
 1. Wallet: detail, tambah, edit, route.
 2. Transaction: history, detail, route.
-3. Analytics: buat module baru, page laporan, route.
+3. Analytics: export preview, data/domain, chart final.
 4. Bills: lengkapi struktur data/domain, list, kalender, tambah, detail, route.
 5. Debt: list, tambah, detail, route.
 6. Planning: detail, tambah, completed, route.
-7. Profile: route profile, edit, change PIN, theme, about.
+7. Profile: edit, change PIN, theme, about.
 8. KPR: history, result detail, route.
 
 ---
@@ -279,5 +279,7 @@ Masukan:
 - Semua nominal harus memakai `CurrencyFormatter.rupiah()`.
 - Semua avatar user harus melalui `AppAvatar`.
 - Semua warna harus memakai `AppColors`.
+- Background default screen harus memakai `AppDefaultBackground` dengan `bg_dashboard.png`; onboarding dan screen dengan background khusus boleh override.
+- Efek liquid glass harus melalui `AppGlassSurface` dan dibatasi untuk hero card Dashboard, menu 3-in-1/segmented control, filter, tombol export, dan notification, mengikuti `docs/FINANSIA_LIQUID_GLASS_STANDARD.md`.
 - Semua route baru harus dicatat ulang di audit ini dan `ROADMAP.md`.
 - Loading state seluruh screen memakai skeleton; kebutuhan Lottie dicatat di `docs/LOTTIE_ASSET_REQUIREMENTS.md`.
