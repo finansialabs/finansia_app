@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/images/logos/logo.svg" alt="Finansia Logo" width="120"/>
+<img src="assets/images/logos/logo_finansia.svg" alt="Finansia Logo" width="120"/>
 
 # Finansia
 
