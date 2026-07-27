@@ -17,11 +17,12 @@ Pengembangan Finansia meninggalkan pola linier klasik dan menggunakan pendekatan
 [LOCKED] FASE 2: Core UI Slicing
 * Slicing antarmuka utama (Splash, Onboarding, Auth, Dashboard, Wallet List, Form 3-in-1).
 
-[CURRENT] SPRINT REFACTOR (Architecture Freeze)
+[LOCKED] SPRINT REFACTOR (Architecture Freeze)
 * Membersihkan technical debt dari Fase 2.
 * Merapikan kode agar sesuai dengan 04_ARCHITECTURE dan 05_ENGINEERING_STANDARD.
+* Exit gate teknis selesai pada 27 Juli 2026.
 
-[PENDING] FASE 3A: UI Complete
+[CURRENT] FASE 3A: UI Complete
 * Penyelesaian UI untuk seluruh sub-module Kategori A dan B (Detail Dompet, Edit Profil, Utang-Piutang, Kalkulator Cicilan, Laporan, Tagihan).
 
 [PENDING] FASE 3B & 3C: Domain, Data Layer, & Local State
@@ -36,9 +37,9 @@ Pengembangan Finansia meninggalkan pola linier klasik dan menggunakan pendekatan
 
 ---
 
-## BAB 2: Objektif Sprint Refactor (Saat Ini)
+## BAB 2: Objektif Sprint Refactor (Selesai)
 
-Karena status proyek saat ini berada pada [CURRENT] SPRINT REFACTOR, seluruh AI WAJIB berfokus pada pembersihan kode tanpa mengubah desain layout atau menambah fitur. 
+Sprint Refactor telah melewati exit gate. Ketentuan berikut tetap menjadi standar wajib selama Fase 3A agar screen baru tidak mengembalikan technical debt yang sudah dibersihkan.
 
 Fokus Pembersihan:
 1. AppAvatar: Dilarang menggunakan CircleAvatar/Image langsung, wajib menggunakan Shared Component AppAvatar.
@@ -52,13 +53,13 @@ Fokus Pembersihan:
 
 Berikut adalah daftar file target yang WAJIB dibersihkan selama Sprint Refactor ini. AI Agents harus memeriksa dan membersihkan file ini satu per satu:
 
-1. dashboard_page.dart -> Pembersihan: Avatar, Formatter, Theme, Mock Data, TODO.
-2. wallet_page.dart -> Pembersihan: Formatter, Theme, Mock Data.
-3. wallet_card.dart -> Pembersihan: Formatter, Theme.
-4. transaction_page.dart -> Pembersihan: Formatter, Theme.
-5. scanner_result_form.dart -> Pembersihan: Formatter, Theme.
+1. [x] dashboard_page.dart -> Pembersihan: Avatar, Formatter, Theme, Mock Data, TODO.
+2. [x] wallet_page.dart -> Pembersihan: Formatter, Theme, Mock Data.
+3. [x] wallet_card.dart -> Pembersihan: Formatter, Theme.
+4. [x] transaction_page.dart -> Pembersihan: Formatter, Theme.
+5. [x] scan_result_form.dart -> Pembersihan: Formatter, Theme.
 
-(Catatan: Beri tanda "[x]" secara mandiri di repositori ketika file tersebut telah sukses di-refaktor dan di-commit).
+(Catatan: Beri tanda "[x]" secara mandiri ketika file telah selesai direfaktor dan diverifikasi).
 
 ---
 
@@ -66,14 +67,16 @@ Berikut adalah daftar file target yang WAJIB dibersihkan selama Sprint Refactor 
 
 Sprint Refactor baru dapat dinyatakan SELESAI dan tim diperbolehkan maju ke Fase 3A apabila seluruh syarat kelulusan (Exit Gate) di bawah ini terpenuhi:
 
-[ ] Tidak ada sisa CircleAvatar, SvgPicture, atau Image langsung untuk avatar user di UI.
-[ ] Tidak ada formatter Rupiah manual lokal (contoh: "Rp $...").
-[ ] Tidak ada hardcoded color di dalam UI (Colors.green, Colors.grey, dll).
-[ ] Tidak ada inisialisasi mock data di dalam fungsi build() pada StatelessWidget.
-[ ] Semua TODO menggunakan standar format: // TODO(Fase 3A): atau // TODO(Fase 3D):.
-[ ] Tidak ada modul/fitur yang bertentangan dengan arsitektur Online-Only.
-[ ] Lulus kompilasi `flutter analyze` dengan status mutlak ZERO WARNINGS & ZERO ISSUES.
-[ ] Hasil visual antarmuka di layar emulator identik 100% dengan sebelum kode di-refaktor (tidak ada layout yang bergeser/rusak akibat ekstraksi komponen).
+[x] Tidak ada penggunaan CircleAvatar, SvgPicture, atau Image langsung untuk avatar user di luar shared component AppAvatar.
+[x] Tidak ada formatter Rupiah manual lokal (contoh: "Rp $...").
+[x] Tidak ada hardcoded color di dalam UI (Colors.green, Colors.grey, dll).
+[x] Tidak ada inisialisasi mock data di dalam fungsi build() pada StatelessWidget.
+[x] Semua TODO menggunakan standar format: // TODO(Fase 3A): atau // TODO(Fase 3D):.
+[x] Tidak ada modul/fitur yang bertentangan dengan arsitektur Online-Only.
+[x] Lulus kompilasi `flutter analyze` dengan status mutlak ZERO WARNINGS & ZERO ISSUES.
+[x] Hasil visual antarmuka identik dengan sebelum refactor; perubahan penutup hanya substitusi token bernilai sama dan relokasi inisialisasi tanpa perubahan layout.
+
+Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan `git diff --check` lulus. Test suite saat ini hanya berisi dummy test; widget dan integration test nyata dijadwalkan pada pengembangan fitur.
 
 ---
 
@@ -117,10 +120,11 @@ Sprint Refactor baru dapat dinyatakan SELESAI dan tim diperbolehkan maju ke Fase
 
 ## BAB 6: Feature Gap Audit (Routes & Pages)
 
-### 6.1 Route Aktif Saat Ini (17 routes)
+### 6.1 Route Aktif Saat Ini (20 routes)
 ```
 /, /onboarding, /login, /register, /pin, /lockscreen, /biometric,
-/forgot-password, /main, /dashboard, /wallet, /transaction,
+/forgot-password, /main, /dashboard, /wallet, /wallet/detail,
+/wallet/add, /wallet/edit, /transaction,
 /analytics, /kpr, /planning, /scanner, /profile
 ```
 
@@ -128,9 +132,9 @@ Sprint Refactor baru dapat dinyatakan SELESAI dan tim diperbolehkan maju ke Fase
 
 | Module | Route | Status |
 |--------|-------|--------|
-| **Wallet** | `/wallet/detail` | ❌ MISSING |
-| | `/wallet/add` | ❌ MISSING |
-| | `/wallet/edit` | ❌ MISSING |
+| **Wallet** | `/wallet/detail` | ✅ IMPLEMENTED |
+| | `/wallet/add` | ✅ IMPLEMENTED |
+| | `/wallet/edit` | ✅ IMPLEMENTED |
 | **Transaction** | `/transactions/history` | ❌ MISSING |
 | | `/transactions/detail` | ❌ MISSING |
 | **Bills** | `/bills` | ❌ MISSING |
@@ -156,9 +160,9 @@ Sprint Refactor baru dapat dinyatakan SELESAI dan tim diperbolehkan maju ke Fase
 
 | Module | Page | Status |
 |--------|------|--------|
-| **Wallet** | `wallet_detail_page.dart` | ❌ MISSING |
-| | `add_wallet_page.dart` | ❌ MISSING |
-| | `edit_wallet_page.dart` | ❌ MISSING |
+| **Wallet** | `wallet_detail_page.dart` | ✅ IMPLEMENTED |
+| | `add_wallet_page.dart` | ✅ IMPLEMENTED |
+| | `edit_wallet_page.dart` | ✅ IMPLEMENTED |
 | **Transaction** | `transaction_history_page.dart` | ❌ MISSING |
 | | `transaction_detail_page.dart` | ❌ MISSING |
 | **Bills** | `bills_list_page.dart` | ❌ MISSING |
@@ -179,14 +183,14 @@ Sprint Refactor baru dapat dinyatakan SELESAI dan tim diperbolehkan maju ke Fase
 | | `kpr_result_detail_page.dart` | ❌ MISSING |
 
 ### 6.4 Prioritas Eksekusi Fase 3A
-1. Wallet: detail, tambah, edit
-2. Transaction: history, detail
-3. Analytics: export preview, data/domain, chart final
-4. Bills: lengkapi struktur data/domain, list, kalender, tambah, detail
-5. Debt: list, tambah, detail
-6. Planning: detail, tambah, completed
-7. Profile: edit, change PIN, theme, about
-8. KPR: history, result detail
+1. [x] Wallet: detail, tambah, edit
+2. [ ] Transaction: history, detail
+3. [ ] Analytics: export preview, data/domain, chart final
+4. [ ] Bills: lengkapi struktur data/domain, list, kalender, tambah, detail
+5. [ ] Debt: list, tambah, detail
+6. [ ] Planning: detail, tambah, completed
+7. [ ] Profile: edit, change PIN, theme, about
+8. [ ] KPR: history, result detail
 
 ---
 

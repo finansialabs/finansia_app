@@ -49,7 +49,7 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
     * Menampilkan total akumulasi sisa saldo bersih (*Total Combined Balance*) dari seluruh dompet aktif di bagian paling atas halaman.
 
 ### REQ-MOD-002: Detail Dompet (Wallet Detail Screen)
-* **Kebutuhan Visual:** Menampilkan informasi nama dompet, nomor rekening/identitas dompet, saldo spesifik dompet, serta riwayat mutasi transaksi khusus yang mengalir keluar-masuk dari dompet tersebut.
+* **Kebutuhan Visual:** Menampilkan informasi nama dompet, nomor rekening dompet, saldo spesifik dompet, logo Bank/E-Wallet tanpa label institusi, serta riwayat mutasi transaksi khusus yang mengalir keluar-masuk dari dompet tersebut. Form tambah/edit wajib meminta nomor rekening untuk Bank, E-Wallet, dan Kartu Kredit; field disembunyikan untuk Cash. Halaman edit menyediakan aksi hapus destruktif dengan dialog konfirmasi sebelum dompet dihapus dari daftar.
 * **Fungsionalitas Kunci:** Riwayat transaksi **WAJIB** mendukung fungsi *Infinite Scroll (Lazy Loading)* bersambung per 20 data mutasi untuk mencegah kebocoran konsumsi memori gawai pengguna.
 
 ### REQ-MOD-003: Tambah/Edit Dompet (Wallet Form Screen)
@@ -57,7 +57,7 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
 * **Masukan Data Wajib (Input Fields):**
     1.  Nama Dompet (Teks, Maksimal 30 Karakter).
     2.  Jenis Aset (Pilihan Terikat/Enum: Cash, Bank, E-Wallet, Credit Card).
-    3.  Nama Institusi (Teks, Opsional, contoh: BCA, Mandiri, GoPay).
+    3.  Nama Bank/E-Wallet (Dropdown terikat aset logo; wajib untuk Bank, E-Wallet, dan Credit Card; disembunyikan untuk Cash).
     4.  Saldo Awal (Angka Bulat Positif, Otomatis Memanggil Utilitas `CurrencyFormatter.rupiah()`).
     5.  Catatan Tambahan (Teks, Opsional, Maksimal 100 Karakter).
 

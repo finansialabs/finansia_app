@@ -40,7 +40,7 @@ class AppAvatar extends StatelessWidget {
           shape: BoxShape.circle,
         ),
         child: ClipOval(
-          // TODO(Fase 3): Tambahkan dukungan photo URL setelah dependency image resmi dipilih.
+          // TODO(Fase 3D): Tambahkan dukungan photo URL setelah dependency image resmi dipilih.
           child: SvgPicture.asset(
             _assetPath,
             width: size,

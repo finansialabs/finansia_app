@@ -18,6 +18,11 @@ import '../features/dashboard/presentation/pages/main_page.dart';
 import '../features/dashboard/presentation/pages/dashboard_page.dart';
 
 // --- IMPORT MODULE WALLET ---
+import '../features/wallet/data/models/wallet_data.dart';
+import '../features/wallet/presentation/mock/mock_wallet_data.dart';
+import '../features/wallet/presentation/pages/add_wallet_page.dart';
+import '../features/wallet/presentation/pages/edit_wallet_page.dart';
+import '../features/wallet/presentation/pages/wallet_detail_page.dart';
 import '../features/wallet/presentation/pages/wallet_page.dart';
 
 // --- IMPORT MODULE TRANSACTION ---
@@ -85,6 +90,31 @@ class AppRouter {
           path: '/wallet',
           name: 'wallet',
           builder: (context, state) => const WalletPage()),
+      GoRoute(
+        path: '/wallet/detail',
+        name: 'wallet-detail',
+        builder: (context, state) => WalletDetailPage(
+          wallet: state.extra is WalletData
+              ? state.extra! as WalletData
+              : mockWallets.first,
+          initialSensitiveDataVisible:
+              state.uri.queryParameters['hideSensitive'] != 'true',
+        ),
+      ),
+      GoRoute(
+        path: '/wallet/add',
+        name: 'wallet-add',
+        builder: (context, state) => const AddWalletPage(),
+      ),
+      GoRoute(
+        path: '/wallet/edit',
+        name: 'wallet-edit',
+        builder: (context, state) => EditWalletPage(
+          wallet: state.extra is WalletData
+              ? state.extra! as WalletData
+              : mockWallets.first,
+        ),
+      ),
 
       // --- TRANSACTION ROUTES ---
       GoRoute(

@@ -27,7 +27,7 @@ class _QuickActionGridState extends State<QuickActionGrid> {
     QuickActionType.kpr: '/kpr',
     QuickActionType.planning: '/planning',
     QuickActionType.scanner: '/scanner',
-    // TODO(Fase 3): Tambahkan route bill, report, dan debt setelah screen dibuat.
+    // TODO(Fase 3A): Tambahkan route bill, report, dan debt setelah screen dibuat.
   };
 
   void _handleActionTap(QuickActionType type) {
@@ -51,7 +51,7 @@ class _QuickActionGridState extends State<QuickActionGrid> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       builder: (context) => const QuickActionBottomSheet(),
     );
   }
@@ -148,7 +148,7 @@ class _QuickActionGridState extends State<QuickActionGrid> {
     return GestureDetector(
       onTap: () => _handleActionTap(item.type),
       child: Container(
-        color: Colors.transparent,
+        color: AppColors.transparent,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

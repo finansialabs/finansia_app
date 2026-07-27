@@ -70,6 +70,8 @@ flutter:
     - assets/icons/flags/
     - assets/icons/social/
     - assets/images/logos/
+    - assets/images/logos/Bank/
+    - assets/images/logos/Ewallet/
     - assets/images/avatars/
     - assets/images/backgrounds/
     - assets/images/banners/

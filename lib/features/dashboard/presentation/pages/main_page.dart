@@ -53,8 +53,8 @@ class _MainPageState extends State<MainPage> {
 
     return InkWell(
       onTap: () => _onItemTapped(index),
-      highlightColor: Colors.transparent,
-      splashColor: Colors.transparent,
+      highlightColor: AppColors.transparent,
+      splashColor: AppColors.transparent,
       child: SizedBox(
         width: 70,
         child: Column(
@@ -91,7 +91,7 @@ class _MainPageState extends State<MainPage> {
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
+        statusBarColor: AppColors.transparent,
         statusBarIconBrightness:
             _selectedIndex == 0 ? Brightness.light : Brightness.dark,
         systemNavigationBarColor: AppColors.background,

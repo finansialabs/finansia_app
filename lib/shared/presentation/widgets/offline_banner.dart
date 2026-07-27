@@ -41,15 +41,15 @@ class _OfflineBannerContent extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Color(0xFFDC2626), // Red-600
-            Color(0xFF000000), // Black
+            AppColors.offlineDanger,
+            AppColors.overlayDark,
           ],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
         boxShadow: [
           BoxShadow(
-            color: Color(0x40000000),
+            color: AppColors.overlayDark25,
             blurRadius: 8,
             offset: Offset(0, -2),
           ),

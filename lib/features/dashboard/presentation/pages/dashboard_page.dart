@@ -1,10 +1,10 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/presentation/widgets/app_avatar.dart';
+import '../../../../shared/presentation/widgets/app_clipped_sheet.dart';
+import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
 import '../widgets/header_balance_card.dart';
 import '../widgets/promo_carousel.dart';
 import '../widgets/quick_action_grid.dart';
@@ -13,7 +13,7 @@ import '../widgets/recent_transactions.dart';
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
 
-  // TODO(Fase 3): Ambil nama user dari state/profile user yang login.
+  // TODO(Fase 3D): Ambil nama user dari state/profile user yang login.
   static const String _userName = 'BUDI SANTOSO';
   static const double _heroTopGap = 4;
   static const double _heroCardHeight = 112;
@@ -90,34 +90,27 @@ class _DashboardClippedSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(42),
-      ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.background.withValues(alpha: 0.97),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x260F172A),
-              blurRadius: 28,
-              spreadRadius: 2,
-              offset: Offset(0, -10),
-            ),
-          ],
+    return const AppClippedSheet(
+      radius: 42,
+      boxShadow: [
+        BoxShadow(
+          color: AppColors.shadowDark15,
+          blurRadius: 28,
+          spreadRadius: 2,
+          offset: Offset(0, -10),
         ),
-        child: const CustomScrollView(
-          physics: ClampingScrollPhysics(),
-          slivers: [
-            SliverToBoxAdapter(child: SizedBox(height: 30)),
-            SliverToBoxAdapter(child: QuickActionGrid()),
-            SliverToBoxAdapter(child: SizedBox(height: 24)),
-            SliverToBoxAdapter(child: PromoCarousel()),
-            SliverToBoxAdapter(child: SizedBox(height: 32)),
-            SliverToBoxAdapter(child: RecentTransactions()),
-            SliverToBoxAdapter(child: SizedBox(height: 104)),
-          ],
-        ),
+      ],
+      child: CustomScrollView(
+        physics: ClampingScrollPhysics(),
+        slivers: [
+          SliverToBoxAdapter(child: SizedBox(height: 30)),
+          SliverToBoxAdapter(child: QuickActionGrid()),
+          SliverToBoxAdapter(child: SizedBox(height: 24)),
+          SliverToBoxAdapter(child: PromoCarousel()),
+          SliverToBoxAdapter(child: SizedBox(height: 32)),
+          SliverToBoxAdapter(child: RecentTransactions()),
+          SliverToBoxAdapter(child: SizedBox(height: 104)),
+        ],
       ),
     );
   }
@@ -188,26 +181,9 @@ class _DashboardPinnedHeader extends StatelessWidget {
                 ],
               ),
             ),
-            ClipOval(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: AppColors.glassWhite.withValues(alpha: 0.24),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: AppColors.glassWhite.withValues(alpha: 0.28),
-                    ),
-                  ),
-                  child: const Icon(
-                    Icons.notifications_none_rounded,
-                    color: AppColors.glassWhite,
-                    size: 22,
-                  ),
-                ),
-              ),
+            const AppGlassIconButton(
+              tooltip: 'Notifikasi',
+              icon: Icons.notifications_none_rounded,
             ),
           ],
         ),

@@ -42,6 +42,10 @@ AI Agents **WAJIB** menempatkan setiap berkas `.dart` baru dengan memetakan posi
     │       └── widgets/
     │           ├── app_avatar.dart
     │           ├── app_back_button.dart
+    │           ├── app_balance_hero_card.dart
+    │           ├── app_clipped_sheet.dart
+    │           ├── app_confirmation_dialog.dart
+    │           ├── app_glass_icon_button.dart
     │           ├── app_glass_surface.dart
     │           ├── app_segmented_control.dart
     │           └── offline_banner.dart
@@ -76,6 +80,7 @@ Seluruh AI Agents wajib membatasi ruang lingkup penulisan logika program sesuai 
 * **Regulasi:** * **WAJIB** mengimplementasikan arsitektur *Parent Data Injection* (Smart Parent & Dumb Child).
   * Komponen layar utama (*Pages*) bertindak sebagai *Smart Component* yang memegang kendali injeksi data.
   * Komponen kartu atau baris item (*Widgets*) bertindak sebagai *Dumb Component* (`StatelessWidget`) yang pasif menerima pasokan data bersih.
+  * Pola visual yang digunakan lintas fitur atau direncanakan untuk digunakan kembali **WAJIB** dibuat sebagai komponen pada `shared/presentation/widgets/`; halaman fitur hanya memasok konten, state, dan callback.
   * **DILARANG KERAS** menyuntikkan atau memanggil fungsi basis data Supabase Client (`Supabase.instance.client`) langsung di dalam komponen UI.
 
 ### 3.2 Lapisan Domain (Domain Layer)

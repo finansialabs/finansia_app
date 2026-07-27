@@ -39,6 +39,11 @@ class AppColors {
   static const Color textSecondary = neutral500;
   static const Color divider = neutral200;
   static const Color overlayDark = Color(0xFF000000);
+  static const Color overlayDark25 = Color(0x40000000);
+  static const Color shadowDark15 = Color(0x260F172A);
+
+  // === Connectivity Colors ===
+  static const Color offlineDanger = Color(0xFFDC2626);
 
   // === Card & Surface Colors ===
   static const Color cardBackground = neutral100;

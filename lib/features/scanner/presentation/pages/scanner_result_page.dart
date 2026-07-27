@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/presentation/widgets/app_back_button.dart';
+import '../../data/models/scanner_result_data.dart';
 import '../mock/mock_scanner_result.dart';
 import '../widgets/scan_result_form.dart';
 
 class ScannerResultPage extends StatelessWidget {
   const ScannerResultPage({super.key});
 
+  static final ScannerResultData _mockData = mockScannerResult();
+
   @override
   Widget build(BuildContext context) {
-    final mockData = mockScannerResult();
-
     return Scaffold(
       backgroundColor: AppColors.transparent,
       appBar: AppBar(
@@ -68,7 +69,7 @@ class ScannerResultPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  ScanResultForm(initialData: mockData),
+                  ScanResultForm(initialData: _mockData),
                 ],
               ),
             ),

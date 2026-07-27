@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/utils/currency_formatter.dart';
 import '../../data/models/scanner_result_data.dart';
 
 class ScanResultForm extends StatelessWidget {
@@ -18,7 +20,7 @@ class ScanResultForm extends StatelessWidget {
         const SizedBox(height: 16),
         _buildFieldLabel('Total Belanja'),
         _buildTextField(
-          initialData.amount.toStringAsFixed(0),
+          CurrencyFormatter.rupiahInput(initialData.amount),
           Icons.monetization_on_rounded,
           isNumeric: true,
           prefixText: 'Rp ',
