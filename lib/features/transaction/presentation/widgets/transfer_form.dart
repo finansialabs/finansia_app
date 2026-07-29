@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/presentation/widgets/app_date_picker.dart';
+import '../../../../shared/presentation/widgets/app_rupiah_amount_field.dart';
 import '../../../../shared/utils/date_formatter.dart';
 
 class TransferForm extends StatefulWidget {
@@ -65,40 +65,9 @@ class _TransferFormState extends State<TransferForm> {
                                 fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              const Text(
-                                'Rp',
-                                style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.glassWhite),
-                              ),
-                              const SizedBox(width: 8),
-                              IntrinsicWidth(
-                                child: TextField(
-                                  controller: _amountController,
-                                  keyboardType: TextInputType.number,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly
-                                  ],
-                                  style: const TextStyle(
-                                      fontSize: 40,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppColors.glassWhite),
-                                  decoration: const InputDecoration(
-                                    hintText: '0',
-                                    hintStyle: TextStyle(
-                                        color: AppColors.glassWhite70),
-                                    border: InputBorder.none,
-                                    isDense: true,
-                                    contentPadding: EdgeInsets.zero,
-                                  ),
-                                ),
-                              ),
-                            ],
+                          AppRupiahAmountField(
+                            controller: _amountController,
+                            semanticLabel: 'Nominal transfer',
                           ),
                         ],
                       ),

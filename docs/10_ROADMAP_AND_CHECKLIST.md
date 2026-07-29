@@ -120,11 +120,12 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 
 ## BAB 6: Feature Gap Audit (Routes & Pages)
 
-### 6.1 Route Aktif Saat Ini (20 routes)
+### 6.1 Route Aktif Saat Ini (22 routes)
 ```
 /, /onboarding, /login, /register, /pin, /lockscreen, /biometric,
 /forgot-password, /main, /dashboard, /wallet, /wallet/detail,
-/wallet/add, /wallet/edit, /transaction,
+/wallet/add, /wallet/edit, /transaction, /transactions/history,
+/transactions/detail,
 /analytics, /kpr, /planning, /scanner, /profile
 ```
 
@@ -135,8 +136,8 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | **Wallet** | `/wallet/detail` | ✅ IMPLEMENTED |
 | | `/wallet/add` | ✅ IMPLEMENTED |
 | | `/wallet/edit` | ✅ IMPLEMENTED |
-| **Transaction** | `/transactions/history` | ❌ MISSING |
-| | `/transactions/detail` | ❌ MISSING |
+| **Transaction** | `/transactions/history` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| | `/transactions/detail` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | **Bills** | `/bills` | ❌ MISSING |
 | | `/bills/calendar` | ❌ MISSING |
 | | `/bills/add` | ❌ MISSING |
@@ -163,8 +164,8 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | **Wallet** | `wallet_detail_page.dart` | ✅ IMPLEMENTED |
 | | `add_wallet_page.dart` | ✅ IMPLEMENTED |
 | | `edit_wallet_page.dart` | ✅ IMPLEMENTED |
-| **Transaction** | `transaction_history_page.dart` | ❌ MISSING |
-| | `transaction_detail_page.dart` | ❌ MISSING |
+| **Transaction** | `transaction_history_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| | `transaction_detail_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | **Bills** | `bills_list_page.dart` | ❌ MISSING |
 | | `bill_calendar_page.dart` | ❌ MISSING |
 | | `add_subscription_page.dart` | ❌ MISSING |
@@ -184,7 +185,7 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 
 ### 6.4 Prioritas Eksekusi Fase 3A
 1. [x] Wallet: detail, tambah, edit
-2. [ ] Transaction: history, detail
+2. [x] Transaction: history, detail
 3. [ ] Analytics: export preview, data/domain, chart final
 4. [ ] Bills: lengkapi struktur data/domain, list, kalender, tambah, detail
 5. [ ] Debt: list, tambah, detail
@@ -195,6 +196,10 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 ---
 
 ## BAB 7: Catatan Gate
+
+Catatan verifikasi 29 Juli 2026: modul riwayat dan detail transaksi lulus
+`dart format .`, `flutter analyze`, 13 automated tests, debug APK build,
+serta Visual QA pada perangkat Android fisik tanpa overflow atau error runtime.
 
 1. Dashboard tetap **UI LOCKED** dan tidak masuk daftar redesign
 2. Screen baru wajib menggunakan `CurrencyFormatter`, `AppAvatar`, `AppColors`

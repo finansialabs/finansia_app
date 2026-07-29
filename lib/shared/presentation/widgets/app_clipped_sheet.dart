@@ -24,13 +24,19 @@ class AppClippedSheet extends StatelessWidget {
 
     return ClipRRect(
       borderRadius: borderRadius,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: color ?? AppColors.background.withValues(alpha: 0.97),
-          borderRadius: borderRadius,
-          boxShadow: boxShadow,
-        ),
-        child: child,
+      clipBehavior: Clip.hardEdge,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: color ?? AppColors.background.withValues(alpha: 0.97),
+              borderRadius: borderRadius,
+              boxShadow: boxShadow,
+            ),
+          ),
+          ClipRect(child: child),
+        ],
       ),
     );
   }

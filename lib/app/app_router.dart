@@ -27,6 +27,8 @@ import '../features/wallet/presentation/pages/wallet_page.dart';
 
 // --- IMPORT MODULE TRANSACTION ---
 import '../features/transaction/presentation/pages/transaction_page.dart';
+import '../features/transaction/presentation/pages/transaction_detail_page.dart';
+import '../features/transaction/presentation/pages/transaction_history_page.dart';
 
 // --- IMPORT MODULE KPR ---
 import '../features/kpr/presentation/pages/kpr_calculator_page.dart';
@@ -121,6 +123,18 @@ class AppRouter {
           path: '/transaction',
           name: 'transaction',
           builder: (context, state) => const TransactionPage()),
+      GoRoute(
+        path: '/transactions/history',
+        name: 'transaction-history',
+        builder: (context, state) => const TransactionHistoryPage(),
+      ),
+      GoRoute(
+        path: '/transactions/detail',
+        name: 'transaction-detail',
+        builder: (context, state) => TransactionDetailPage(
+          transactionId: state.extra is String ? state.extra! as String : null,
+        ),
+      ),
 
       // --- ANALYTICS ROUTES ---
       GoRoute(

@@ -37,6 +37,7 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
 | **REQ-MOD-010** | Kalkulator Cicilan Otomatis (Tenure Engine)| Kategori B (Semi-Dinamis) | ❌ Belum Slicing | ❌ Belum Ada |
 | **REQ-MOD-011** | Target Perencanaan Tabungan (Financial Goals) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
 | **REQ-MOD-012** | Analisis Laporan Keuangan (Narrative Report UI) | Kategori B (Semi-Dinamis) | 🟡 UI Core Selesai | ⏳ Export/Narrative Pending |
+| **REQ-MOD-013** | Riwayat & Detail Transaksi | Kategori A (UI Stabil) | ✅ UI Selesai | 🟡 Mock Repository; Backend Pending |
 
 ---
 
@@ -108,6 +109,11 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
 ### REQ-MOD-012: Analisis Laporan Keuangan (Narrative Report UI)
 * **Kebutuhan Visual:** Menampilkan hero selisih, ringkasan pemasukan/pengeluaran, tren keuangan dua seri, diagram lingkaran (*Pie Chart*) kategori pengeluaran, sumber pemasukan, preset periode, filter rentang tanggal, kontrol privasi nominal, serta aksi export tunggal untuk `.pdf` dan `.xls`.
 * **Fungsionalitas Kunci:** Seluruh ringkasan dan grafik wajib mengikuti periode aktif. Diagram lingkaran wajib bersifat interaktif; mengetuk irisan kategori harus membuka daftar transaksi kategori tersebut. Export preview dan kotak rekomendasi dari *Narrative Engine* diselesaikan pada tahap Analytics berikutnya.
+
+### REQ-MOD-013: Riwayat & Detail Transaksi
+* **Kebutuhan Visual:** Riwayat transaksi menampilkan pencarian, filter tipe `Semua/Pengeluaran/Pemasukan/Transfer`, filter rentang tanggal, daftar transaksi berkelompok secara kronologis, serta status nominal berwarna hijau untuk pemasukan, merah untuk pengeluaran, dan biru untuk transfer.
+* **Fungsionalitas Kunci:** Daftar wajib menggunakan lazy loading sebanyak 20 item per halaman. Perubahan pencarian atau filter memuat ulang halaman pertama. Mengetuk item membuka detail yang menampilkan nominal, tipe, kategori, tanggal, dompet sumber/tujuan, dan catatan.
+* **State Wajib:** Initial loading menggunakan skeleton, halaman kosong menggunakan empty state, kegagalan menyediakan aksi coba lagi, dan pemuatan halaman berikutnya tidak boleh menghilangkan data yang sudah terlihat.
 
 ---
 

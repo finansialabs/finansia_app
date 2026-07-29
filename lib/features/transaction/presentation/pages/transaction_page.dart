@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/presentation/widgets/app_back_button.dart';
@@ -60,12 +61,7 @@ class _TransactionPageState extends State<TransactionPage>
   }
 
   void _showTransactionHistory() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Riwayat transaksi akan tersedia di tahap berikutnya.'),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    context.push('/transactions/history');
   }
 
   @override
