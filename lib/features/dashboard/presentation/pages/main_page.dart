@@ -21,9 +21,9 @@ class _MainPageState extends State<MainPage> {
 
   final List<Widget> _pages = [
     const DashboardPage(),
-    const TransactionPage(),
-    const AnalyticsPage(),
-    const WalletPage(),
+    const TransactionPage(showBackButton: false),
+    const AnalyticsPage(showBackButton: false),
+    const WalletPage(showBackButton: false),
   ];
 
   void _onItemTapped(int index) {

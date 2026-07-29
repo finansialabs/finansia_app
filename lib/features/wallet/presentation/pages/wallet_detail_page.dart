@@ -11,6 +11,7 @@ import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
 import '../../../../shared/presentation/widgets/skeleton_shimmer.dart';
 import '../../../../shared/utils/currency_formatter.dart';
 import '../../../../shared/utils/date_formatter.dart';
+import '../../../../shared/utils/sensitive_value_masker.dart';
 import '../../data/models/wallet_data.dart';
 import '../../data/models/wallet_mutation_data.dart';
 import '../mock/mock_wallet_data.dart';
@@ -114,7 +115,7 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
         ? _wallet.accountNumber
         : _wallet.type == WalletType.cash
             ? 'Cash'
-            : '**** ****';
+            : SensitiveValueMasker.digits(_wallet.accountNumber);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -298,7 +299,9 @@ class _WalletMetadata extends StatelessWidget {
         Expanded(
           child: _MetadataItem(
             label: 'Nomor Rekening',
-            value: isSensitiveDataVisible ? wallet.accountNumber : '**** ****',
+            value: isSensitiveDataVisible || wallet.type == WalletType.cash
+                ? wallet.accountNumber
+                : SensitiveValueMasker.digits(wallet.accountNumber),
           ),
         ),
       ],

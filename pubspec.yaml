@@ -70,8 +70,30 @@ flutter:
     - assets/icons/flags/
     - assets/icons/social/
     - assets/images/logos/
-    - assets/images/logos/Bank/
-    - assets/images/logos/Ewallet/
+    - assets/images/logos/rendered/
+    - assets/images/logos/Bank/Bank_BCA.svg
+    - assets/images/logos/Bank/Bank_BCA_Syariah.svg
+    - assets/images/logos/Bank/Bank_BJB.svg
+    - assets/images/logos/Bank/Bank_BNI.svg
+    - assets/images/logos/Bank/Bank_BPD_DIY.svg
+    - assets/images/logos/Bank/Bank_BRI.svg
+    - assets/images/logos/Bank/Bank_BSI.svg
+    - assets/images/logos/Bank/Bank_CIMB.svg
+    - assets/images/logos/Bank/Bank_DKI.svg
+    - assets/images/logos/Bank/Bank_Jago.svg
+    - assets/images/logos/Bank/Bank_Jateng.svg
+    - assets/images/logos/Bank/Bank_Jatim.svg
+    - assets/images/logos/Bank/Bank_Mandiri.svg
+    - assets/images/logos/Bank/Bank_Mandiri_Syariah.svg
+    - assets/images/logos/Bank/Bank_Mega.svg
+    - assets/images/logos/Bank/Bank_Nagari.svg
+    - assets/images/logos/Bank/Bank_OCBC.svg
+    - assets/images/logos/Bank/Bank_Permata.svg
+    - assets/images/logos/Bank/Bank_SeaBank.svg
+    - assets/images/logos/Bank/Bank_Superbank.svg
+    - assets/images/logos/Ewallet/Ewallet_Gopay.svg
+    - assets/images/logos/Ewallet/Ewallet_LinkAja.svg
+    - assets/images/logos/Ewallet/Ewallet_OVO.svg
     - assets/images/avatars/
     - assets/images/backgrounds/
     - assets/images/banners/

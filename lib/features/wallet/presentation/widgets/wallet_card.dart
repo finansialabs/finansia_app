@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/utils/currency_formatter.dart';
+import '../../../../shared/utils/sensitive_value_masker.dart';
 import '../../data/models/wallet_data.dart';
 import 'wallet_brand_mark.dart';
 
@@ -25,14 +26,15 @@ class WalletCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final balance = wallet.balance.abs();
+    final formattedBalance = CurrencyFormatter.rupiah(balance);
     final balanceText = isSensitiveDataVisible
-        ? CurrencyFormatter.rupiah(balance)
-        : 'Rp *********';
+        ? formattedBalance
+        : SensitiveValueMasker.compactDigits(formattedBalance);
     final accountNumberText = isSensitiveDataVisible
         ? wallet.accountNumber
         : wallet.type == WalletType.cash
             ? 'Cash'
-            : '**** ****';
+            : SensitiveValueMasker.digits(wallet.accountNumber);
 
     return Semantics(
       button: onTap != null,

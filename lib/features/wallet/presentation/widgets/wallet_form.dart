@@ -39,6 +39,8 @@ class _WalletFormPageState extends State<WalletFormPage> {
   WalletInstitutionOption? _selectedInstitution;
 
   bool get _isEditing => widget.initialWallet != null;
+  WalletAccountNumberRule get _accountNumberRule =>
+      walletAccountNumberRuleFor(_selectedType, _selectedInstitution);
 
   @override
   void initState() {
@@ -91,7 +93,7 @@ class _WalletFormPageState extends State<WalletFormPage> {
       institution: _selectedInstitution?.name ?? '',
       note: _noteController.text.trim(),
       logoAsset: _selectedInstitution?.logoAsset,
-      color: _colorForType(_selectedType),
+      color: _selectedInstitution?.primaryColor ?? _colorForType(_selectedType),
       icon: _iconForType(_selectedType),
     );
 
@@ -231,6 +233,9 @@ class _WalletFormPageState extends State<WalletFormPage> {
                             }).toList(),
                             onChanged: (institution) {
                               setState(() {
+                                if (institution != _selectedInstitution) {
+                                  _accountNumberController.clear();
+                                }
                                 _selectedInstitution = institution;
                               });
                             },
@@ -247,23 +252,41 @@ class _WalletFormPageState extends State<WalletFormPage> {
                           const _FieldLabel('Nomor Rekening'),
                           const SizedBox(height: 8),
                           TextFormField(
+                            key: ValueKey(
+                              '${_selectedType.name}-${_selectedInstitution?.name}',
+                            ),
                             controller: _accountNumberController,
                             keyboardType: TextInputType.number,
                             textInputAction: TextInputAction.next,
+                            maxLength: _accountNumberRule.maxDigits,
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(
+                                _accountNumberRule.maxDigits,
+                              ),
                             ],
                             decoration: _inputDecoration(
                               hintText: _selectedType == WalletType.eWallet
                                   ? 'Masukkan nomor akun e-wallet'
                                   : 'Masukkan nomor rekening',
                               icon: Icons.credit_card_rounded,
+                              helperText:
+                                  'Gunakan ${_accountNumberRule.description}',
+                              hideCounter: true,
                             ),
                             validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
+                              final accountNumber = value?.trim() ?? '';
+                              if (accountNumber.isEmpty) {
                                 return _selectedType == WalletType.eWallet
                                     ? 'Nomor akun e-wallet wajib diisi'
                                     : 'Nomor rekening wajib diisi';
+                              }
+                              if (!_accountNumberRule.accepts(accountNumber)) {
+                                return _selectedType == WalletType.eWallet
+                                    ? 'Nomor e-wallet harus ${_accountNumberRule.description}'
+                                    : _selectedType == WalletType.creditCard
+                                        ? 'Nomor kartu harus ${_accountNumberRule.description}'
+                                        : 'Nomor rekening harus ${_accountNumberRule.description}';
                               }
                               return null;
                             },
@@ -474,6 +497,7 @@ InputDecoration _inputDecoration({
   required String hintText,
   required IconData icon,
   String? prefixText,
+  String? helperText,
   bool hideCounter = false,
 }) {
   final border = OutlineInputBorder(
@@ -484,6 +508,11 @@ InputDecoration _inputDecoration({
   return InputDecoration(
     hintText: hintText,
     prefixText: prefixText,
+    helperText: helperText,
+    helperStyle: const TextStyle(
+      color: AppColors.neutral500,
+      fontSize: 11,
+    ),
     prefixIcon: Icon(icon, color: AppColors.neutral500, size: 21),
     counterText: hideCounter ? '' : null,
     filled: true,

@@ -3,13 +3,17 @@ import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/presentation/widgets/app_back_button.dart';
+import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
+import '../../../../shared/presentation/widgets/app_main_page_header.dart';
 import '../../../../shared/presentation/widgets/app_segmented_control.dart';
 import '../widgets/expense_form.dart';
 import '../widgets/income_form.dart';
 import '../widgets/transfer_form.dart';
 
 class TransactionPage extends StatefulWidget {
-  const TransactionPage({super.key});
+  const TransactionPage({this.showBackButton = true, super.key});
+
+  final bool showBackButton;
 
   @override
   State<TransactionPage> createState() => _TransactionPageState();
@@ -55,6 +59,15 @@ class _TransactionPageState extends State<TransactionPage>
     _tabController.animateTo(index);
   }
 
+  void _showTransactionHistory() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Riwayat transaksi akan tersedia di tahap berikutnya.'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _tabController.removeListener(_syncSelectedTab);
@@ -64,8 +77,6 @@ class _TransactionPageState extends State<TransactionPage>
 
   @override
   Widget build(BuildContext context) {
-    final bool canPop = ModalRoute.of(context)?.canPop ?? false;
-
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: AppColors.transparent,
@@ -78,28 +89,15 @@ class _TransactionPageState extends State<TransactionPage>
           bottom: false,
           child: Column(
             children: [
-              // Header
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 12, 24, 8),
-                child: Row(
-                  children: [
-                    if (canPop) ...[
-                      const AppBackButton(light: true),
-                      const SizedBox(width: 16),
-                    ],
-                    const Expanded(
-                      child: Text(
-                        'Catat Transaksi',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.glassWhite,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    if (canPop) const SizedBox(width: 56),
-                  ],
+              AppMainPageHeader(
+                title: 'Transaksi',
+                leading: widget.showBackButton
+                    ? const AppBackButton(light: true)
+                    : null,
+                action: AppGlassIconButton(
+                  tooltip: 'Riwayat transaksi',
+                  onPressed: _showTransactionHistory,
+                  icon: Icons.history_rounded,
                 ),
               ),
 

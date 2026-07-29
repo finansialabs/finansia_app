@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../utils/sensitive_value_masker.dart';
 import 'app_glass_surface.dart';
 
 class AppBalanceHeroCard extends StatelessWidget {
@@ -10,7 +11,7 @@ class AppBalanceHeroCard extends StatelessWidget {
     required this.isAmountVisible,
     required this.onVisibilityToggle,
     super.key,
-    this.hiddenAmount = 'Rp *********',
+    this.hiddenAmount,
     this.footer,
   });
 
@@ -18,11 +19,15 @@ class AppBalanceHeroCard extends StatelessWidget {
   final String amount;
   final bool isAmountVisible;
   final VoidCallback onVisibilityToggle;
-  final String hiddenAmount;
+  final String? hiddenAmount;
   final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
+    final displayedAmount = isAmountVisible
+        ? amount
+        : hiddenAmount ?? SensitiveValueMasker.compactDigits(amount);
+
     return AppGlassSurface(
       level: AppGlassLevel.prominent,
       radius: 28,
@@ -55,7 +60,7 @@ class AppBalanceHeroCard extends StatelessWidget {
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        isAmountVisible ? amount : hiddenAmount,
+                        displayedAmount,
                         maxLines: 1,
                         style: const TextStyle(
                           color: AppColors.glassWhite,

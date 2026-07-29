@@ -69,7 +69,7 @@ class AppSegmentedControl<T> extends StatelessWidget {
   });
 
   final List<AppSegmentedControlItem<T>> items;
-  final T selectedValue;
+  final T? selectedValue;
   final ValueChanged<T> onChanged;
 
   @override
@@ -80,8 +80,6 @@ class AppSegmentedControl<T> extends StatelessWidget {
 
     final selectedIndex =
         items.indexWhere((item) => item.value == selectedValue);
-    final activeIndex = selectedIndex < 0 ? 0 : selectedIndex;
-
     return AppGlassSurface(
       level: AppGlassLevel.chrome,
       height: 44,
@@ -98,27 +96,28 @@ class AppSegmentedControl<T> extends StatelessWidget {
 
           return Stack(
             children: [
-              AnimatedPositioned(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                left: inset + (segmentWidth * activeIndex),
-                top: inset,
-                bottom: inset,
-                width: segmentWidth,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(30),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.2),
-                        blurRadius: 8,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+              if (selectedIndex >= 0)
+                AnimatedPositioned(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  left: inset + (segmentWidth * selectedIndex),
+                  top: inset,
+                  bottom: inset,
+                  width: segmentWidth,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withValues(alpha: 0.2),
+                          blurRadius: 8,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
               Row(
                 children: items.map((item) {
                   final isSelected = selectedValue == item.value;

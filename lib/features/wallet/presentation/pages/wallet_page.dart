@@ -7,6 +7,7 @@ import '../../../../shared/presentation/widgets/app_balance_hero_card.dart';
 import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
 import '../../../../shared/presentation/widgets/app_glass_surface.dart';
+import '../../../../shared/presentation/widgets/app_main_page_header.dart';
 import '../../../../shared/utils/currency_formatter.dart';
 import '../../data/models/wallet_data.dart';
 import '../mock/mock_wallet_data.dart';
@@ -48,7 +49,9 @@ extension on _WalletFilter {
 }
 
 class WalletPage extends StatefulWidget {
-  const WalletPage({super.key});
+  const WalletPage({this.showBackButton = true, super.key});
+
+  final bool showBackButton;
 
   @override
   State<WalletPage> createState() => _WalletPageState();
@@ -125,7 +128,6 @@ class _WalletPageState extends State<WalletPage> {
 
   @override
   Widget build(BuildContext context) {
-    final canPop = ModalRoute.of(context)?.canPop ?? false;
     final wallets = _filteredWallets;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -141,7 +143,7 @@ class _WalletPageState extends State<WalletPage> {
           child: Column(
             children: [
               _WalletHeader(
-                canPop: canPop,
+                showBackButton: widget.showBackButton,
                 combinedBalance: _combinedBalance,
                 isPrivacyEnabled: _isPrivacyEnabled,
                 onPrivacyToggle: () {
@@ -256,14 +258,14 @@ class _WalletPageState extends State<WalletPage> {
 
 class _WalletHeader extends StatelessWidget {
   const _WalletHeader({
-    required this.canPop,
+    required this.showBackButton,
     required this.combinedBalance,
     required this.isPrivacyEnabled,
     required this.onPrivacyToggle,
     required this.onAddTap,
   });
 
-  final bool canPop;
+  final bool showBackButton;
   final double combinedBalance;
   final bool isPrivacyEnabled;
   final VoidCallback onPrivacyToggle;
@@ -271,40 +273,28 @@ class _WalletHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              if (canPop) const AppBackButton(light: true),
-              Expanded(
-                child: Text(
-                  'Dompet',
-                  textAlign: canPop ? TextAlign.center : TextAlign.left,
-                  style: const TextStyle(
-                    color: AppColors.glassWhite,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              AppGlassIconButton(
-                tooltip: 'Tambah dompet',
-                onPressed: onAddTap,
-                icon: Icons.add_rounded,
-              ),
-            ],
+    return Column(
+      children: [
+        AppMainPageHeader(
+          title: 'Dompet',
+          leading: showBackButton ? const AppBackButton(light: true) : null,
+          action: AppGlassIconButton(
+            tooltip: 'Tambah dompet',
+            onPressed: onAddTap,
+            icon: Icons.add_rounded,
           ),
-          const SizedBox(height: 18),
-          AppBalanceHeroCard(
+        ),
+        const SizedBox(height: 10),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: AppBalanceHeroCard(
             label: 'Total Saldo Bersih',
             amount: CurrencyFormatter.rupiah(combinedBalance),
             isAmountVisible: !isPrivacyEnabled,
             onVisibilityToggle: onPrivacyToggle,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

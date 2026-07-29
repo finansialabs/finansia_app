@@ -53,14 +53,42 @@ class WalletBrandMark extends StatelessWidget {
                 child: SizedBox(
                   width: logoWidth,
                   height: logoHeight,
-                  child: SvgPicture.asset(
-                    asset,
-                    fit: BoxFit.contain,
-                    alignment: Alignment.center,
+                  child: _LogoAsset(
+                    asset: asset,
+                    cacheWidth:
+                        (logoWidth * MediaQuery.devicePixelRatioOf(context))
+                            .ceil(),
                   ),
                 ),
               ),
             ),
+    );
+  }
+}
+
+class _LogoAsset extends StatelessWidget {
+  const _LogoAsset({required this.asset, required this.cacheWidth});
+
+  final String asset;
+  final int cacheWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    if (asset.toLowerCase().endsWith('.svg')) {
+      return SvgPicture.asset(
+        asset,
+        fit: BoxFit.contain,
+        alignment: Alignment.center,
+      );
+    }
+
+    return Image.asset(
+      asset,
+      fit: BoxFit.contain,
+      alignment: Alignment.center,
+      cacheWidth: cacheWidth,
+      filterQuality: FilterQuality.high,
+      gaplessPlayback: true,
     );
   }
 }

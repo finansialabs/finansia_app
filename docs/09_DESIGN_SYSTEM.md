@@ -16,9 +16,9 @@ Dalam aplikasi Finansia, keterbacaan angka dan data numerik adalah prioritas ter
 
 ### 1.2 Pengecualian Liquid Glass (Glassmorphism)
 Aturan minimalis memiliki satu pengecualian mutlak (berdasarkan PO Override Titah Khusus):
-* Desain efek kaca transparan (Liquid Glass) BERLAKU EKSKLUSIF hanya untuk komponen Hero Card / Kartu Saldo Utama di Header Dashboard.
-* DILARANG menerapkan efek Liquid Glass pada list item, form input, atau komponen lain karena dapat memicu jank (penurunan frame rate) saat pengguna melakukan scrolling.
-* Kartu Liquid Glass tersebut harus memiliki opsi "Hide Balance" (sembunyikan saldo) dan dilarang memuat rincian kotak kecil pengeluaran/pemasukan demi menjaga minimalisme ruang.
+* Desain Liquid Glass hanya diperbolehkan untuk hero ringkasan finansial, segmented control, filter tanggal, export, notification, dan header action yang setara.
+* DILARANG menerapkan Liquid Glass pada list item, form input, quick action, atau konten berulang yang ikut bergeser saat scrolling.
+* Hero finansial yang menampilkan nominal sensitif wajib menyediakan opsi "Hide Balance" melalui shared component yang sama.
 
 ---
 
@@ -78,6 +78,11 @@ AI Agents WAJIB menggunakan komponen bersama (Shared Components) yang telah dist
 1. AppAvatar: Located at `lib/shared/presentation/widgets/app_avatar.dart`. Digunakan untuk seluruh tampilan foto profil pengguna.
 2. Skeleton / Shimmer Loading: Located at `lib/shared/presentation/widgets/skeleton_shimmer.dart`. Komponen placeholder berwarna abu-abu tipis yang WAJIB dimunculkan menutupi area angka atau daftar saat aplikasi memuat data asinkron atau saat internet terputus.
 3. Persistent Offline Banner: Located at `lib/shared/presentation/widgets/offline_banner.dart`. Pita peringatan melayang berwarna Merah/Hitam yang WAJIB muncul secara otomatis di bagian bawah layar saat konektivitas internet hilang.
+4. AppMainPageHeader: Located at `lib/shared/presentation/widgets/app_main_page_header.dart`. Header tab utama wajib memakai judul putih `20px` rata kiri dan action liquid-glass `40px` rata kanan. Tombol kembali hanya ditampilkan ketika page dibuka sebagai route standalone.
+5. AppBalanceHeroCard: Located at `lib/shared/presentation/widgets/app_balance_hero_card.dart`. Digunakan untuk hero saldo/ringkasan finansial dengan kontrol privasi nominal.
+6. AppGlassIconButton: Located at `lib/shared/presentation/widgets/app_glass_icon_button.dart`. Digunakan untuk notification dan action lingkaran pada header.
+7. AppSegmentedControl: Located at `lib/shared/presentation/widgets/app_segmented_control.dart`. Digunakan untuk pilihan mode/periode dengan sliding indicator.
+8. AppDatePicker: Located at `lib/shared/presentation/widgets/app_date_picker.dart`. Digunakan untuk pemilihan tanggal tunggal maupun rentang tanggal.
 
 ---
 
@@ -95,7 +100,7 @@ Liquid Glass di Finansia harus terasa seperti material, bukan sekadar container 
 |-------|-----------|----------|
 | **Subtle** | Filter date field, filter option, date picker control | Opacity tinggi, blur sedang, shadow lembut, border tipis |
 | **Medium** | Segmented control 3-in-1, export button, filter panel/action | Blur lebih kuat, highlight edge terlihat, border putih halus |
-| **Prominent** | Total saldo Dashboard (Hero Card) | Tint lebih kaya, edge highlight paling jelas, shadow dalam |
+| **Prominent** | Hero saldo/ringkasan finansial Dashboard, Wallet, dan Analytics | Tint lebih kaya, edge highlight paling jelas, shadow dalam |
 | **Chrome** | Notification button, header action setara notification | Compact, border/highlight tajam, blur tinggi |
 
 ### 6.2 Larangan Liquid Glass

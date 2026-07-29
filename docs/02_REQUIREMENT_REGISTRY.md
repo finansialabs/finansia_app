@@ -36,14 +36,14 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
 | **REQ-MOD-009** | Manajemen Utang-Piutang (Debt Module) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
 | **REQ-MOD-010** | Kalkulator Cicilan Otomatis (Tenure Engine)| Kategori B (Semi-Dinamis) | ❌ Belum Slicing | ❌ Belum Ada |
 | **REQ-MOD-011** | Target Perencanaan Tabungan (Financial Goals) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
-| **REQ-MOD-012** | Analisis Laporan Keuangan (Narrative Report UI) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
+| **REQ-MOD-012** | Analisis Laporan Keuangan (Narrative Report UI) | Kategori B (Semi-Dinamis) | 🟡 UI Core Selesai | ⏳ Export/Narrative Pending |
 
 ---
 
 ## BAB 3: Spesifikasi Detil Kebutuhan Fungsional per Sub-Modul
 
 ### REQ-MOD-001: List Dompet (Wallet List Screen)
-* **Kebutuhan Visual:** Layar **WAJIB** menampilkan ringkasan seluruh aset finansial pengguna dalam bentuk daftar kartu modular. Kategori *Cash* (Uang Tunai) **WAJIB** ditampilkan setara derajatnya dengan Rekening Bank, E-Wallet, dan Kartu Kredit.
+* **Kebutuhan Visual:** Layar **WAJIB** menampilkan ringkasan seluruh aset finansial pengguna dalam bentuk daftar kartu modular. Kategori *Cash* (Uang Tunai) **WAJIB** ditampilkan setara derajatnya dengan Rekening Bank, E-Wallet, dan Kartu Kredit. Warna kartu Bank/E-Wallet mengikuti warna utama institusi yang dipilih, sedangkan logo wajib mempertahankan warna asli aset tanpa `ColorFilter`.
 * **Fungsionalitas Kunci:** * Menyediakan fungsi pencarian (*Search*) nama dompet secara instan.
     * Menyediakan komponen penyaringan (*Filter*) berdasarkan jenis tipe aset dompet.
     * Menampilkan total akumulasi sisa saldo bersih (*Total Combined Balance*) dari seluruh dompet aktif di bagian paling atas halaman.
@@ -58,8 +58,9 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
     1.  Nama Dompet (Teks, Maksimal 30 Karakter).
     2.  Jenis Aset (Pilihan Terikat/Enum: Cash, Bank, E-Wallet, Credit Card).
     3.  Nama Bank/E-Wallet (Dropdown terikat aset logo; wajib untuk Bank, E-Wallet, dan Credit Card; disembunyikan untuk Cash).
-    4.  Saldo Awal (Angka Bulat Positif, Otomatis Memanggil Utilitas `CurrencyFormatter.rupiah()`).
-    5.  Catatan Tambahan (Teks, Opsional, Maksimal 100 Karakter).
+    4.  Nomor Rekening/Akun (Angka; wajib selain Cash dan disembunyikan untuk Cash).
+    5.  Saldo Awal (Angka Bulat Positif, Otomatis Memanggil Utilitas `CurrencyFormatter.rupiah()`).
+    6.  Catatan Tambahan (Teks, Opsional, Maksimal 100 Karakter).
 
 ### REQ-MOD-004: Edit Profil Pengguna (Profile Screen)
 * **Kebutuhan Visual:** Menampilkan kartu ringkasan identitas pengguna, status keanggotaan langganan (Free, Lite, Pro Premium), sisa kuota Kredit AI mingguan, dan daftar opsi konfigurasi gawai.
@@ -105,8 +106,8 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
 * **Fungsionalitas Kunci:** Menyediakan form alokasi khusus untuk memindahkan sekian rupiah dari saldo dompet aktif masuk ke dalam kantong pengunci target tabungan tanpa dihitung sebagai pengeluaran transaksi harian.
 
 ### REQ-MOD-012: Analisis Laporan Keuangan (Narrative Report UI)
-* **Kebutuhan Visual:** Menampilkan diagram lingkaran (*Pie Chart*) sebaran total pengeluaran per kategori transaksi dalam satu bulan berjalan, serta menampilkan kotak teks narasi berisi kesimpulan rekomendasi anggaran dari *Narrative Engine*.
-* **Fungsionalitas Kunci:** Diagram lingkaran wajib bersifat interaktif. Mengetuk salah satu irisan kategori (contoh: Makanan) harus otomatis mengarahkan navigasi pengguna ke daftar detil transaksi spesifik milik kategori tersebut.
+* **Kebutuhan Visual:** Menampilkan hero selisih, ringkasan pemasukan/pengeluaran, tren keuangan dua seri, diagram lingkaran (*Pie Chart*) kategori pengeluaran, sumber pemasukan, preset periode, filter rentang tanggal, kontrol privasi nominal, serta aksi export tunggal untuk `.pdf` dan `.xls`.
+* **Fungsionalitas Kunci:** Seluruh ringkasan dan grafik wajib mengikuti periode aktif. Diagram lingkaran wajib bersifat interaktif; mengetuk irisan kategori harus membuka daftar transaksi kategori tersebut. Export preview dan kotak rekomendasi dari *Narrative Engine* diselesaikan pada tahap Analytics berikutnya.
 
 ---
 

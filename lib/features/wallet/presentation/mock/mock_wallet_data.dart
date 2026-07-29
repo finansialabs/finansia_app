@@ -24,7 +24,7 @@ const List<WalletData> mockWallets = [
     institution: 'BCA',
     logoAsset: 'assets/images/logos/Bank/Bank_BCA.svg',
     note: 'Rekening utama untuk menerima gaji.',
-    color: AppColors.info,
+    color: Color(0xFF0060AF),
     icon: Icons.account_balance_rounded,
   ),
   WalletData(
@@ -36,7 +36,7 @@ const List<WalletData> mockWallets = [
     institution: 'GoPay',
     logoAsset: 'assets/images/logos/Ewallet/Ewallet_Gopay.svg',
     note: 'Pembayaran transportasi dan kebutuhan digital.',
-    color: AppColors.teal,
+    color: Color(0xFF008AAA),
     icon: Icons.phone_android_rounded,
   ),
   WalletData(
@@ -48,7 +48,7 @@ const List<WalletData> mockWallets = [
     institution: 'Bank Mandiri',
     logoAsset: 'assets/images/logos/Bank/Bank_Mandiri.svg',
     note: 'Tagihan berjalan kartu kredit.',
-    color: AppColors.purple,
+    color: Color(0xFF003D79),
     icon: Icons.credit_card_rounded,
   ),
 ];
