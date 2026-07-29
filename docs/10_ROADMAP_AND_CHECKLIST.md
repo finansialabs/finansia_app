@@ -155,7 +155,7 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | **KPR** | `/kpr/history` | ❌ MISSING |
 | | `/kpr/result-detail` | ❌ MISSING |
 | **Scanner** | `/scanner/result` | ❌ MISSING |
-| **Analytics** | `/analytics/export` | ✅ IMPLEMENTED & AUTOMATED QA PASSED |
+| **Analytics** | `/analytics/export` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 
 ### 6.3 Gap Pages per Module
 
@@ -166,7 +166,7 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | | `edit_wallet_page.dart` | ✅ IMPLEMENTED |
 | **Transaction** | `transaction_history_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | | `transaction_detail_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
-| **Analytics** | `analytics_export_page.dart` | ✅ IMPLEMENTED & AUTOMATED QA PASSED |
+| **Analytics** | `analytics_export_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | **Bills** | `bills_list_page.dart` | ❌ MISSING |
 | | `bill_calendar_page.dart` | ❌ MISSING |
 | | `add_subscription_page.dart` | ❌ MISSING |
@@ -202,9 +202,12 @@ Catatan verifikasi 29 Juli 2026: modul riwayat dan detail transaksi lulus
 `dart format .`, `flutter analyze`, 13 automated tests, debug APK build,
 serta Visual QA pada perangkat Android fisik tanpa overflow atau error runtime.
 
-Catatan verifikasi 29 Juli 2026: Analytics completion lulus `flutter analyze`,
-22 automated tests, widget QA viewport 360x800, dan debug APK build. Visual QA
-perangkat masih pending karena perangkat fisik terputus dan emulator ADB offline.
+Catatan verifikasi 30 Juli 2026: Analytics completion lulus `flutter analyze`,
+23 automated tests, widget QA viewport 360x800, debug APK build, serta Visual QA
+pada perangkat Android fisik SM-G990E. Filter periode, hide saldo, date picker,
+preview export PDF/XLS, chart, scroll, dan navigasi kategori ke riwayat transaksi
+lulus tanpa overflow maupun error runtime. Regression test ditambahkan untuk
+filter awal riwayat transaksi dari route Analytics.
 
 1. Dashboard tetap **UI LOCKED** dan tidak masuk daftar redesign
 2. Screen baru wajib menggunakan `CurrencyFormatter`, `AppAvatar`, `AppColors`

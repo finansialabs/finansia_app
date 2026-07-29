@@ -47,10 +47,13 @@ class _TransactionHistoryPageState
     _scrollController.addListener(_handleScroll);
     _searchController.text = widget.initialQuery;
     if (widget.initialType != null || widget.initialQuery.isNotEmpty) {
-      ref.read(transactionHistoryControllerProvider.notifier).applyFilter(
-            type: widget.initialType,
-            query: widget.initialQuery,
-          );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref.read(transactionHistoryControllerProvider.notifier).applyFilter(
+              type: widget.initialType,
+              query: widget.initialQuery,
+            );
+      });
     }
   }
 
