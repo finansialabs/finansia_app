@@ -2,6 +2,8 @@ import 'package:go_router/go_router.dart';
 
 // --- IMPORT MODULE ANALYTICS ---
 import '../features/analytics/presentation/pages/analytics_page.dart';
+import '../features/analytics/domain/entities/analytics_export_request.dart';
+import '../features/analytics/presentation/pages/analytics_export_page.dart';
 
 // --- IMPORT MODULE AUTH ---
 import '../features/onboarding/presentation/pages/splash_page.dart';
@@ -29,6 +31,7 @@ import '../features/wallet/presentation/pages/wallet_page.dart';
 import '../features/transaction/presentation/pages/transaction_page.dart';
 import '../features/transaction/presentation/pages/transaction_detail_page.dart';
 import '../features/transaction/presentation/pages/transaction_history_page.dart';
+import '../features/transaction/domain/entities/transaction_entity.dart';
 
 // --- IMPORT MODULE KPR ---
 import '../features/kpr/presentation/pages/kpr_calculator_page.dart';
@@ -126,7 +129,18 @@ class AppRouter {
       GoRoute(
         path: '/transactions/history',
         name: 'transaction-history',
-        builder: (context, state) => const TransactionHistoryPage(),
+        builder: (context, state) {
+          final type = switch (state.uri.queryParameters['type']) {
+            'expense' => TransactionType.expense,
+            'income' => TransactionType.income,
+            'transfer' => TransactionType.transfer,
+            _ => null,
+          };
+          return TransactionHistoryPage(
+            initialType: type,
+            initialQuery: state.uri.queryParameters['query'] ?? '',
+          );
+        },
       ),
       GoRoute(
         path: '/transactions/detail',
@@ -141,6 +155,15 @@ class AppRouter {
           path: '/analytics',
           name: 'analytics',
           builder: (context, state) => const AnalyticsPage()),
+      GoRoute(
+        path: '/analytics/export',
+        name: 'analytics-export',
+        builder: (context, state) => AnalyticsExportPage(
+          request: state.extra is AnalyticsExportRequest
+              ? state.extra! as AnalyticsExportRequest
+              : null,
+        ),
+      ),
 
       // --- KPR ROUTES ---
       GoRoute(

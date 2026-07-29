@@ -5,6 +5,7 @@ import '../../data/datasources/transaction_data_source.dart';
 import '../../data/datasources/transaction_mock_data_source.dart';
 import '../../data/repositories/transaction_repository_impl.dart';
 import '../../domain/entities/transaction_entity.dart';
+import '../../domain/entities/transaction_filter.dart';
 import '../../domain/repositories/transaction_repository.dart';
 import '../../domain/usecases/get_transaction_detail.dart';
 import '../../domain/usecases/get_transactions.dart';
@@ -129,6 +130,16 @@ class TransactionHistoryController
 
   Future<void> setQuery(String query) {
     state = state.copyWith(filter: state.filter.copyWith(query: query));
+    return loadInitial();
+  }
+
+  Future<void> applyFilter({
+    TransactionType? type,
+    String query = '',
+  }) {
+    state = state.copyWith(
+      filter: TransactionFilter(type: type, query: query),
+    );
     return loadInitial();
   }
 

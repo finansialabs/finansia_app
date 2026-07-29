@@ -36,7 +36,7 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
 | **REQ-MOD-009** | Manajemen Utang-Piutang (Debt Module) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
 | **REQ-MOD-010** | Kalkulator Cicilan Otomatis (Tenure Engine)| Kategori B (Semi-Dinamis) | ❌ Belum Slicing | ❌ Belum Ada |
 | **REQ-MOD-011** | Target Perencanaan Tabungan (Financial Goals) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
-| **REQ-MOD-012** | Analisis Laporan Keuangan (Narrative Report UI) | Kategori B (Semi-Dinamis) | 🟡 UI Core Selesai | ⏳ Export/Narrative Pending |
+| **REQ-MOD-012** | Analisis Laporan Keuangan (Narrative Report UI) | Kategori B (Semi-Dinamis) | ✅ UI & Preview Selesai | 🟡 Mock Repository; Export Backend Pending |
 | **REQ-MOD-013** | Riwayat & Detail Transaksi | Kategori A (UI Stabil) | ✅ UI Selesai | 🟡 Mock Repository; Backend Pending |
 
 ---
@@ -108,7 +108,8 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
 
 ### REQ-MOD-012: Analisis Laporan Keuangan (Narrative Report UI)
 * **Kebutuhan Visual:** Menampilkan hero selisih, ringkasan pemasukan/pengeluaran, tren keuangan dua seri, diagram lingkaran (*Pie Chart*) kategori pengeluaran, sumber pemasukan, preset periode, filter rentang tanggal, kontrol privasi nominal, serta aksi export tunggal untuk `.pdf` dan `.xls`.
-* **Fungsionalitas Kunci:** Seluruh ringkasan dan grafik wajib mengikuti periode aktif. Diagram lingkaran wajib bersifat interaktif; mengetuk irisan kategori harus membuka daftar transaksi kategori tersebut. Export preview dan kotak rekomendasi dari *Narrative Engine* diselesaikan pada tahap Analytics berikutnya.
+* **Fungsionalitas Kunci:** Seluruh ringkasan dan grafik wajib mengikuti periode aktif. Diagram lingkaran wajib bersifat interaktif; mengetuk irisan kategori membuka riwayat transaksi pengeluaran yang sudah terfilter. Export preview `.pdf`/`.xls` dan rekomendasi deterministik dari *Narrative Engine* sudah tersedia; pembuatan berkas final menunggu integrasi backend export.
+* **State Wajib:** Initial loading dan perubahan periode menggunakan skeleton, kegagalan menyediakan aksi coba lagi, dan laporan tanpa transaksi menampilkan empty state.
 
 ### REQ-MOD-013: Riwayat & Detail Transaksi
 * **Kebutuhan Visual:** Riwayat transaksi menampilkan pencarian, filter tipe `Semua/Pengeluaran/Pemasukan/Transfer`, filter rentang tanggal, daftar transaksi berkelompok secara kronologis, serta status nominal berwarna hijau untuk pemasukan, merah untuk pengeluaran, dan biru untuk transfer.

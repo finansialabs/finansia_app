@@ -120,13 +120,13 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 
 ## BAB 6: Feature Gap Audit (Routes & Pages)
 
-### 6.1 Route Aktif Saat Ini (22 routes)
+### 6.1 Route Aktif Saat Ini (23 routes)
 ```
 /, /onboarding, /login, /register, /pin, /lockscreen, /biometric,
 /forgot-password, /main, /dashboard, /wallet, /wallet/detail,
 /wallet/add, /wallet/edit, /transaction, /transactions/history,
 /transactions/detail,
-/analytics, /kpr, /planning, /scanner, /profile
+/analytics, /analytics/export, /kpr, /planning, /scanner, /profile
 ```
 
 ### 6.2 Gap Routes per Module
@@ -155,7 +155,7 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | **KPR** | `/kpr/history` | ❌ MISSING |
 | | `/kpr/result-detail` | ❌ MISSING |
 | **Scanner** | `/scanner/result` | ❌ MISSING |
-| **Analytics** | `/analytics/export` | ❌ MISSING |
+| **Analytics** | `/analytics/export` | ✅ IMPLEMENTED & AUTOMATED QA PASSED |
 
 ### 6.3 Gap Pages per Module
 
@@ -166,6 +166,7 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | | `edit_wallet_page.dart` | ✅ IMPLEMENTED |
 | **Transaction** | `transaction_history_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | | `transaction_detail_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| **Analytics** | `analytics_export_page.dart` | ✅ IMPLEMENTED & AUTOMATED QA PASSED |
 | **Bills** | `bills_list_page.dart` | ❌ MISSING |
 | | `bill_calendar_page.dart` | ❌ MISSING |
 | | `add_subscription_page.dart` | ❌ MISSING |
@@ -186,7 +187,7 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 ### 6.4 Prioritas Eksekusi Fase 3A
 1. [x] Wallet: detail, tambah, edit
 2. [x] Transaction: history, detail
-3. [ ] Analytics: export preview, data/domain, chart final
+3. [x] Analytics: export preview, data/domain, chart final
 4. [ ] Bills: lengkapi struktur data/domain, list, kalender, tambah, detail
 5. [ ] Debt: list, tambah, detail
 6. [ ] Planning: detail, tambah, completed
@@ -200,6 +201,10 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 Catatan verifikasi 29 Juli 2026: modul riwayat dan detail transaksi lulus
 `dart format .`, `flutter analyze`, 13 automated tests, debug APK build,
 serta Visual QA pada perangkat Android fisik tanpa overflow atau error runtime.
+
+Catatan verifikasi 29 Juli 2026: Analytics completion lulus `flutter analyze`,
+22 automated tests, widget QA viewport 360x800, dan debug APK build. Visual QA
+perangkat masih pending karena perangkat fisik terputus dan emulator ADB offline.
 
 1. Dashboard tetap **UI LOCKED** dan tidak masuk daftar redesign
 2. Screen baru wajib menggunakan `CurrencyFormatter`, `AppAvatar`, `AppColors`

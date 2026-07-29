@@ -21,7 +21,14 @@ import '../providers/transaction_history_state.dart';
 import '../widgets/transaction_history_item.dart';
 
 class TransactionHistoryPage extends ConsumerStatefulWidget {
-  const TransactionHistoryPage({super.key});
+  const TransactionHistoryPage({
+    super.key,
+    this.initialType,
+    this.initialQuery = '',
+  });
+
+  final TransactionType? initialType;
+  final String initialQuery;
 
   @override
   ConsumerState<TransactionHistoryPage> createState() =>
@@ -38,6 +45,13 @@ class _TransactionHistoryPageState
   void initState() {
     super.initState();
     _scrollController.addListener(_handleScroll);
+    _searchController.text = widget.initialQuery;
+    if (widget.initialType != null || widget.initialQuery.isNotEmpty) {
+      ref.read(transactionHistoryControllerProvider.notifier).applyFilter(
+            type: widget.initialType,
+            query: widget.initialQuery,
+          );
+    }
   }
 
   @override
