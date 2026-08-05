@@ -8,6 +8,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/presentation/widgets/app_balance_hero_card.dart';
 import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
+import '../../../../shared/presentation/widgets/app_main_page_header.dart';
 import '../../../../shared/presentation/widgets/skeleton_shimmer.dart';
 import '../../../../shared/utils/currency_formatter.dart';
 import '../../../../shared/utils/date_formatter.dart';
@@ -129,29 +130,15 @@ class _WalletDetailPageState extends State<WalletDetailPage> {
           bottom: false,
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 8, 12, 12),
-                child: Row(
-                  children: [
-                    AppBackButton(light: true, onPressed: _close),
-                    const Expanded(
-                      child: Text(
-                        'Detail Dompet',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.glassWhite,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    AppGlassIconButton(
-                      tooltip: 'Edit dompet',
-                      onPressed: _editWallet,
-                      icon: Icons.edit_rounded,
-                    ),
-                  ],
+              AppMainPageHeader.detail(
+                title: 'Detail Dompet',
+                leading: AppBackButton(light: true, onPressed: _close),
+                action: AppGlassIconButton(
+                  tooltip: 'Edit dompet',
+                  onPressed: _editWallet,
+                  icon: Icons.edit_rounded,
                 ),
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),

@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_clipped_sheet.dart';
+import '../../../../shared/presentation/widgets/app_main_page_header.dart';
 import '../../../../shared/utils/currency_formatter.dart';
 import '../../data/models/wallet_data.dart';
 import '../constants/wallet_institutions.dart';
@@ -114,30 +114,10 @@ class _WalletFormPageState extends State<WalletFormPage> {
           bottom: false,
           child: Column(
             children: [
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  8,
-                  8,
-                  widget.headerAction == null ? 56 : 12,
-                  14,
-                ),
-                child: Row(
-                  children: [
-                    const AppBackButton(light: true),
-                    Expanded(
-                      child: Text(
-                        widget.title,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: AppColors.glassWhite,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    if (widget.headerAction != null) widget.headerAction!,
-                  ],
-                ),
+              AppMainPageHeader.detail(
+                title: widget.title,
+                action: widget.headerAction,
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 14),
               ),
               Expanded(
                 child: AppClippedSheet(

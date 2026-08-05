@@ -219,6 +219,14 @@ backend tetap dijadwalkan pada Fase 3D. Aset Lottie `bill_empty.json` dan
 `bill_paid.json` belum tersedia; UI sementara memakai fallback Material dan
 SnackBar.
 
+Catatan verifikasi 30 Juli 2026: standardisasi header kontekstual dan viewport
+bottom navigation lulus `flutter analyze`, 39 automated tests, serta Visual QA
+pada perangkat Android fisik SM-G990E melalui Start Debugging/Hot Reload/Hot
+Restart VS Code. Tagihan dan seluruh screen turunan memakai header detail;
+Transaksi, Laporan, dan Dompet berubah antara header main/detail berdasarkan
+konteks bottom navigation atau Quick Action. Konten Dashboard, Transaksi,
+Laporan, dan Dompet keluar dari viewport sebelum mencapai FAB atau navbar.
+
 1. Dashboard tetap **UI LOCKED** dan tidak masuk daftar redesign
 2. Screen baru wajib menggunakan `CurrencyFormatter`, `AppAvatar`, `AppColors`
 3. Background default menggunakan `bg_dashboard.png` melalui `AppDefaultBackground`
@@ -226,6 +234,8 @@ SnackBar.
 5. Route baru wajib dicatat di dokumentasi ini
 6. Loading state seluruh screen menggunakan skeleton
 7. Lottie hanya untuk success, error, empty state, AI processing
+8. Header mengikuti FIN-ADR-021: layout utama hanya aktif di dalam shell bottom
+   nav; route standalone/Quick Action memakai layout detail dan tombol kembali
 
 ---
 

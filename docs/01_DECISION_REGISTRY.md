@@ -40,6 +40,8 @@ Semua keputusan arsitektur diikat menggunakan ID Unik berseri `FIN-ADR-XXX` seca
 | **FIN-ADR-017** | Presentation Fail UX | **ACCEPTED** | SOP Bab 04 / Audit Keuangan| 2026-07-18 | - |
 | **FIN-ADR-018** | Refactoring Strategy | **ACCEPTED** | ADR-022 / Checklist | 2026-07-19 | - |
 | **FIN-ADR-019** | Definition of Done | **ACCEPTED** | ADR-023 / SPRINT_REFACTOR| 2026-07-19 | - |
+| **FIN-ADR-020** | Quality Gate | **ACCEPTED** | Definition of Done | 2026-07-19 | - |
+| **FIN-ADR-021** | Header Navigation Layout | **ACCEPTED** | Product Owner Direction | 2026-07-30 | - |
 
 ---
 
@@ -180,8 +182,14 @@ Semua keputusan arsitektur diikat menggunakan ID Unik berseri `FIN-ADR-XXX` seca
     * ✅ Lulus uji verifikasi mandiri (*Self Testing UX Framework*).
 * **Consequences:** Kegagalan memenuhi satu poin checklist di atas otomatis membatalkan status kelayakan tugas dan kode akan ditolak oleh sistem peninjau arsitektur (*Architecture Quality Gate*).
 
+### FIN-ADR-021: Standardisasi Tata Letak Header Navigasi
+* **Status:** `ACCEPTED`
+* **Context:** Penggunaan satu pola `Row` untuk screen utama dan screen turunan menyebabkan tombol kembali hilang, judul bergeser dari pusat viewport, serta ukuran header berbeda antar-module.
+* **Decision:** Header utama dengan judul rata kiri dan tanpa tombol kembali hanya berlaku ketika screen sedang dirender di dalam shell bottom navigation aktif. Screen yang dibuka sebagai route standalone, melalui Quick Action, atau sebagai screen turunan wajib memakai header detail dengan tombol kembali di kiri, judul `20px` tepat di tengah viewport, serta action opsional di kanan. Implementasi wajib melalui constructor shared `AppMainPageHeader` dan `AppMainPageHeader.detail`.
+* **Consequences:** Header hardcode pada feature dilarang. `Transaksi`, `Laporan`, dan `Dompet` wajib menerima konteks shell: tampil sebagai header utama di bottom nav, tetapi berubah menjadi header detail saat dibuka dari Quick Action. Slot kiri dan kanan header detail harus simetris agar action tidak menggeser judul. Tagihan selalu memakai layout detail karena tidak berada di bottom navigation.
+
 ---
 
 ## BAB 4: Resolusi Konflik Hukum Arsitektur
 
-Dokumen `01_DECISION_REGISTRY.md` ini memegang kendali kepemimpinan tertinggi di dalam folder `docs/`. Apabila Claude Code atau Codex menemukan instruksi pada berkas operasional lama (seperti klausul prosedur di dalam file `SOP.md` atau urutan pengerjaan di `WORKFLOW.md` versi terdahulu) yang bertentangan dengan isi kamus **19 Keputusan FIN-ADR** di atas, maka aturan lama tersebut **demi hukum dinyatakan gugur, usang, dan batal secara otomatis**. Agen AI wajib tunduk mutlak pada kompas keputusan yang tercatat di dalam berkas registri ini.
+Dokumen `01_DECISION_REGISTRY.md` ini memegang kendali kepemimpinan tertinggi di dalam folder `docs/`. Apabila Claude Code atau Codex menemukan instruksi pada berkas operasional lama (seperti klausul prosedur di dalam file `SOP.md` atau urutan pengerjaan di `WORKFLOW.md` versi terdahulu) yang bertentangan dengan isi kamus **21 Keputusan FIN-ADR** di atas, maka aturan lama tersebut **demi hukum dinyatakan gugur, usang, dan batal secara otomatis**. Agen AI wajib tunduk mutlak pada kompas keputusan yang tercatat di dalam berkas registri ini.

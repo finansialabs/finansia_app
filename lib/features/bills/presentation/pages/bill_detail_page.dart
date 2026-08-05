@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_clipped_sheet.dart';
 import '../../../../shared/presentation/widgets/app_confirmation_dialog.dart';
 import '../../../../shared/presentation/widgets/app_glass_surface.dart';
@@ -67,9 +66,8 @@ class BillDetailPage extends ConsumerWidget {
           bottom: false,
           child: Column(
             children: [
-              const AppMainPageHeader(
+              const AppMainPageHeader.detail(
                 title: 'Detail Tagihan',
-                leading: AppBackButton(light: true),
               ),
               Expanded(
                 child: detail.when(

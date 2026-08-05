@@ -5,7 +5,14 @@ import '../../../../shared/presentation/widgets/app_rupiah_amount_field.dart';
 import '../../../../shared/utils/date_formatter.dart';
 
 class TransferForm extends StatefulWidget {
-  const TransferForm({super.key});
+  const TransferForm({
+    this.bottomContentPadding = 45,
+    this.buttonTopSpacing = 24,
+    super.key,
+  });
+
+  final double bottomContentPadding;
+  final double buttonTopSpacing;
 
   @override
   State<TransferForm> createState() => _TransferFormState();
@@ -78,7 +85,12 @@ class _TransferFormState extends State<TransferForm> {
                   Expanded(
                     child: Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.fromLTRB(24, 30, 24, 45),
+                      padding: EdgeInsets.fromLTRB(
+                        24,
+                        30,
+                        24,
+                        widget.bottomContentPadding,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.background.withValues(alpha: 0.97),
                         borderRadius: const BorderRadius.vertical(
@@ -265,7 +277,7 @@ class _TransferFormState extends State<TransferForm> {
                             ],
                           ),
                           const Spacer(),
-                          const SizedBox(height: 24),
+                          SizedBox(height: widget.buttonTopSpacing),
                           SafeArea(
                             top: false,
                             child: SizedBox(

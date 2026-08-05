@@ -35,8 +35,9 @@ class BillsListPage extends ConsumerWidget {
           bottom: false,
           child: Column(
             children: [
-              AppMainPageHeader(
+              AppMainPageHeader.detail(
                 title: 'Tagihan',
+                detailSideWidth: 88,
                 action: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

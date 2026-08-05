@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_clipped_sheet.dart';
 import '../../../../shared/presentation/widgets/app_date_picker.dart';
 import '../../../../shared/presentation/widgets/app_main_page_header.dart';
@@ -130,9 +129,8 @@ class _AddBillPageState extends ConsumerState<AddBillPage> {
           bottom: false,
           child: Column(
             children: [
-              const AppMainPageHeader(
+              const AppMainPageHeader.detail(
                 title: 'Tambah Tagihan',
-                leading: AppBackButton(light: true),
               ),
               const SizedBox(height: 10),
               const Text(

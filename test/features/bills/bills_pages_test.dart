@@ -21,6 +21,7 @@ void main() {
       const ProviderScope(child: MaterialApp(home: BillsListPage())),
     );
 
+    expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
     expect(find.byType(BillsLoadingState), findsOneWidget);
     expect(tester.takeException(), isNull);
 
