@@ -15,7 +15,12 @@ import '../widgets/bills_states.dart';
 import '../widgets/bills_summary_card.dart';
 
 class BillsListPage extends ConsumerWidget {
-  const BillsListPage({super.key});
+  const BillsListPage({
+    this.isBottomNavigationActive = false,
+    super.key,
+  });
+
+  final bool isBottomNavigationActive;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,26 +40,47 @@ class BillsListPage extends ConsumerWidget {
           bottom: false,
           child: Column(
             children: [
-              AppMainPageHeader.detail(
-                title: 'Tagihan',
-                detailSideWidth: 88,
-                action: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AppGlassIconButton(
-                      tooltip: 'Kalender tagihan',
-                      onPressed: () => context.push('/bills/calendar'),
-                      icon: Icons.calendar_month_rounded,
-                    ),
-                    const SizedBox(width: 8),
-                    AppGlassIconButton(
-                      tooltip: 'Tambah tagihan',
-                      onPressed: () => context.push('/bills/add'),
-                      icon: Icons.add_rounded,
-                    ),
-                  ],
+              if (isBottomNavigationActive)
+                AppMainPageHeader(
+                  title: 'Tagihan',
+                  action: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AppGlassIconButton(
+                        tooltip: 'Kalender tagihan',
+                        onPressed: () => context.push('/bills/calendar'),
+                        icon: Icons.calendar_month_rounded,
+                      ),
+                      const SizedBox(width: 8),
+                      AppGlassIconButton(
+                        tooltip: 'Tambah tagihan',
+                        onPressed: () => context.push('/bills/add'),
+                        icon: Icons.add_rounded,
+                      ),
+                    ],
+                  ),
+                )
+              else
+                AppMainPageHeader.detail(
+                  title: 'Tagihan',
+                  detailSideWidth: 88,
+                  action: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AppGlassIconButton(
+                        tooltip: 'Kalender tagihan',
+                        onPressed: () => context.push('/bills/calendar'),
+                        icon: Icons.calendar_month_rounded,
+                      ),
+                      const SizedBox(width: 8),
+                      AppGlassIconButton(
+                        tooltip: 'Tambah tagihan',
+                        onPressed: () => context.push('/bills/add'),
+                        icon: Icons.add_rounded,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),

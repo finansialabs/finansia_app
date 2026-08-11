@@ -11,6 +11,7 @@ enum QuickActionType {
   planning,
   scanner,
   debt,
+  profile,
   others
 }
 

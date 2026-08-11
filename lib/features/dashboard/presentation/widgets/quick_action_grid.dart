@@ -29,7 +29,8 @@ class _QuickActionGridState extends State<QuickActionGrid> {
     QuickActionType.scanner: '/scanner',
     QuickActionType.bill: '/bills',
     QuickActionType.report: '/analytics',
-    // TODO(Fase 3A): Tambahkan route debt setelah screen dibuat.
+    QuickActionType.debt: '/debt',
+    QuickActionType.profile: '/profile',
   };
 
   void _handleActionTap(QuickActionType type) {

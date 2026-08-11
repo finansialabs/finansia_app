@@ -51,6 +51,11 @@ import '../features/scanner/presentation/pages/scanner_camera_page.dart';
 // --- IMPORT MODULE PROFILE ---
 import '../features/profile/presentation/pages/profile_page.dart';
 
+// --- IMPORT MODULE DEBT ---
+import '../features/debt/presentation/pages/debt_list_page.dart';
+import '../features/debt/presentation/pages/debt_detail_page.dart';
+import '../features/debt/presentation/pages/add_debt_page.dart';
+
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: '/',
@@ -214,6 +219,24 @@ class AppRouter {
           path: '/scanner',
           name: 'scanner',
           builder: (context, state) => const ScannerCameraPage()),
+
+      // --- DEBT ROUTES ---
+      GoRoute(
+          path: '/debt',
+          name: 'debt',
+          builder: (context, state) => const DebtListPage()),
+      GoRoute(
+        path: '/debt/detail',
+        name: 'debt-detail',
+        builder: (context, state) => DebtDetailPage(
+          debtId: state.extra is String ? state.extra! as String : null,
+        ),
+      ),
+      GoRoute(
+        path: '/debt/add',
+        name: 'debt-add',
+        builder: (context, state) => const AddDebtPage(),
+      ),
 
       // --- PROFILE ROUTES ---
       GoRoute(

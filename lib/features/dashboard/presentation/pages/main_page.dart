@@ -5,6 +5,7 @@ import 'package:lottie/lottie.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/design_system/app_navigation_metrics.dart';
 import '../../../analytics/presentation/pages/analytics_page.dart';
+import '../../../bills/presentation/pages/bills_list_page.dart';
 import '../../../transaction/presentation/pages/transaction_page.dart';
 import '../../../wallet/presentation/pages/wallet_page.dart';
 import '../widgets/smart_ai_bottom_sheet.dart';
@@ -23,6 +24,7 @@ class _MainPageState extends State<MainPage> {
   final List<Widget> _pages = [
     const DashboardPage(),
     const TransactionPage(isBottomNavigationActive: true),
+    const BillsListPage(),
     const AnalyticsPage(isBottomNavigationActive: true),
     const WalletPage(isBottomNavigationActive: true),
   ];
@@ -57,7 +59,7 @@ class _MainPageState extends State<MainPage> {
       highlightColor: AppColors.transparent,
       splashColor: AppColors.transparent,
       child: SizedBox(
-        width: 70,
+        width: 60,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -75,7 +77,7 @@ class _MainPageState extends State<MainPage> {
                 maxLines: 1,
                 style: TextStyle(
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                  fontSize: 12,
+                  fontSize: 11,
                   color: isSelected ? AppColors.primary : AppColors.neutral400,
                 ),
               ),
@@ -140,7 +142,7 @@ class _MainPageState extends State<MainPage> {
                     children: [
                       _buildNavItem(
                         icon: Icons.home_rounded,
-                        label: 'Dashboard',
+                        label: 'Beranda',
                         index: 0,
                       ),
                       _buildNavItem(
@@ -148,16 +150,21 @@ class _MainPageState extends State<MainPage> {
                         label: 'Transaksi',
                         index: 1,
                       ),
-                      const SizedBox(width: 82),
+                      const SizedBox(width: 72),
+                      _buildNavItem(
+                        icon: Icons.receipt_long_rounded,
+                        label: 'Tagihan',
+                        index: 2,
+                      ),
                       _buildNavItem(
                         icon: Icons.analytics_rounded,
                         label: 'Laporan',
-                        index: 2,
+                        index: 3,
                       ),
                       _buildNavItem(
                         icon: Icons.account_balance_wallet_rounded,
                         label: 'Dompet',
-                        index: 3,
+                        index: 4,
                       ),
                     ],
                   ),

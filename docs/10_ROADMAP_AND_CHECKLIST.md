@@ -116,18 +116,41 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 - Transfer
 - Lainnya
 
+### 5.4 Bottom Navigation Layout Specs
+**Main Navigation (5 tabs + FAB):**
+- Beranda (Dashboard)
+- Transaksi
+- [AI Scan FAB]
+- Tagihan (Bills)
+- Laporan (Analytics)
+- Dompet (Wallet)
+
+**Quick Action Grid:**
+- Pemasukan
+- Pengeluaran
+- Transfer
+- Dompet
+- KPR
+- Tagihan
+- Laporan
+- Target
+- Scan AI
+- Utang
+- Profil
+
 ---
 
 ## BAB 6: Feature Gap Audit (Routes & Pages)
 
-### 6.1 Route Aktif Saat Ini (27 routes)
+### 6.1 Route Aktif Saat Ini (30 routes)
 ```
 /, /onboarding, /login, /register, /pin, /lockscreen, /biometric,
 /forgot-password, /main, /dashboard, /wallet, /wallet/detail,
 /wallet/add, /wallet/edit, /transaction, /transactions/history,
 /transactions/detail,
 /analytics, /analytics/export, /bills, /bills/calendar, /bills/add,
-/bills/detail, /kpr, /planning, /scanner, /profile
+/bills/detail, /kpr, /planning, /scanner, /profile,
+/debt, /debt/detail, /debt/add
 ```
 
 ### 6.2 Gap Routes per Module
@@ -143,9 +166,9 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | | `/bills/calendar` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | | `/bills/add` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | | `/bills/detail` | ✅ IMPLEMENTED & VISUAL QA PASSED |
-| **Debt** | `/debt` | ❌ MISSING |
-| | `/debt/add` | ❌ MISSING |
-| | `/debt/detail` | ❌ MISSING |
+| **Debt** | `/debt` | ✅ IMPLEMENTED |
+| | `/debt/add` | ✅ IMPLEMENTED |
+| | `/debt/detail` | ✅ IMPLEMENTED |
 | **Planning** | `/planning/detail` | ❌ MISSING |
 | | `/planning/add` | ❌ MISSING |
 | | `/planning/completed` | ❌ MISSING |
@@ -172,9 +195,9 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | | `bill_calendar_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | | `add_bill_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | | `bill_detail_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
-| **Debt** | `debt_list_page.dart` | ❌ MISSING |
-| | `add_debt_page.dart` | ❌ MISSING |
-| | `debt_detail_page.dart` | ❌ MISSING |
+| **Debt** | `debt_list_page.dart` | ✅ IMPLEMENTED |
+| | `add_debt_page.dart` | ✅ IMPLEMENTED |
+| | `debt_detail_page.dart` | ✅ IMPLEMENTED |
 | **Planning** | `saving_target_detail_page.dart` | ❌ MISSING |
 | | `add_saving_target_page.dart` | ❌ MISSING |
 | | `completed_targets_page.dart` | ❌ MISSING |
@@ -190,7 +213,7 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 2. [x] Transaction: history, detail
 3. [x] Analytics: export preview, data/domain, chart final
 4. [x] Bills: struktur data/domain, list, kalender, tambah, detail
-5. [ ] Debt: list, tambah, detail
+5. [x] Debt: list, tambah, detail
 6. [ ] Planning: detail, tambah, completed
 7. [ ] Profile: edit, change PIN, theme, about
 8. [ ] KPR: history, result detail
@@ -226,6 +249,16 @@ Restart VS Code. Tagihan dan seluruh screen turunan memakai header detail;
 Transaksi, Laporan, dan Dompet berubah antara header main/detail berdasarkan
 konteks bottom navigation atau Quick Action. Konten Dashboard, Transaksi,
 Laporan, dan Dompet keluar dari viewport sebelum mencapai FAB atau navbar.
+
+Catatan verifikasi 12 Agustus 2026: Debt Management lulus `flutter analyze`,
+debug APK build, serta Visual QA pada perangkat Android fisik SM-G990E.
+Implementasi mencakup:
+- Domain layer: DebtEntity, DebtRepository interface, GetDebts/GetDebtDetail/AddDebt/UpdateDebt use cases
+- Data layer: DebtModel, DebtMockDataSource, DebtRepositoryImpl
+- Presentation layer: DebtListPage, DebtDetailPage, AddDebtPage, DebtController, DebtState
+- Bottom navigation: Debt ditambahkan ke quick actions
+- Routes: /debt, /debt/detail, /debt/add
+- UI/UX mengikuti pola yang sudah ada ( Bills sebagai referensi )
 
 1. Dashboard tetap **UI LOCKED** dan tidak masuk daftar redesign
 2. Screen baru wajib menggunakan `CurrencyFormatter`, `AppAvatar`, `AppColors`

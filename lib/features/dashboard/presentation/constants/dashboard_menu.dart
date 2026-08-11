@@ -65,4 +65,10 @@ const List<DashboardMenuItem> allFinansiaActions = [
     label: 'Utang',
     color: AppColors.error,
   ),
+  DashboardMenuItem(
+    type: QuickActionType.profile,
+    icon: Icons.person_rounded,
+    label: 'Profil',
+    color: AppColors.info,
+  ),
 ];
