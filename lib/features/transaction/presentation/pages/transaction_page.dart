@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
+import '../../../../shared/design_system/app_navigation_metrics.dart';
 import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
 import '../../../../shared/presentation/widgets/app_main_page_header.dart';
 import '../../../../shared/presentation/widgets/app_segmented_control.dart';
@@ -12,9 +12,12 @@ import '../widgets/income_form.dart';
 import '../widgets/transfer_form.dart';
 
 class TransactionPage extends StatefulWidget {
-  const TransactionPage({this.showBackButton = true, super.key});
+  const TransactionPage({
+    this.isBottomNavigationActive = false,
+    super.key,
+  });
 
-  final bool showBackButton;
+  final bool isBottomNavigationActive;
 
   @override
   State<TransactionPage> createState() => _TransactionPageState();
@@ -85,17 +88,24 @@ class _TransactionPageState extends State<TransactionPage>
           bottom: false,
           child: Column(
             children: [
-              AppMainPageHeader(
-                title: 'Transaksi',
-                leading: widget.showBackButton
-                    ? const AppBackButton(light: true)
-                    : null,
-                action: AppGlassIconButton(
-                  tooltip: 'Riwayat transaksi',
-                  onPressed: _showTransactionHistory,
-                  icon: Icons.history_rounded,
+              if (widget.isBottomNavigationActive)
+                AppMainPageHeader(
+                  title: 'Transaksi',
+                  action: AppGlassIconButton(
+                    tooltip: 'Riwayat transaksi',
+                    onPressed: _showTransactionHistory,
+                    icon: Icons.history_rounded,
+                  ),
+                )
+              else
+                AppMainPageHeader.detail(
+                  title: 'Transaksi',
+                  action: AppGlassIconButton(
+                    tooltip: 'Riwayat transaksi',
+                    onPressed: _showTransactionHistory,
+                    icon: Icons.history_rounded,
+                  ),
                 ),
-              ),
 
               // Shared Analytics-style 3-in-1 control with sliding indicator.
               Padding(
@@ -110,12 +120,57 @@ class _TransactionPageState extends State<TransactionPage>
 
               // Tab content
               Expanded(
-                child: TabBarView(
-                  controller: _tabController,
-                  children: const [
-                    ExpenseForm(),
-                    IncomeForm(),
-                    TransferForm(),
+                child: Stack(
+                  children: [
+                    if (widget.isBottomNavigationActive)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: AppNavigationMetrics.bottomViewportInset,
+                        child: ColoredBox(
+                          color: AppColors.background.withValues(alpha: 0.97),
+                        ),
+                      ),
+                    Padding(
+                      key: const ValueKey(
+                        'transaction-bottom-navigation-clearance',
+                      ),
+                      padding: EdgeInsets.only(
+                        bottom: widget.isBottomNavigationActive
+                            ? AppNavigationMetrics.bottomViewportInset
+                            : 0,
+                      ),
+                      child: ClipRect(
+                        key: const ValueKey('transaction-content-clip'),
+                        child: TabBarView(
+                          controller: _tabController,
+                          children: [
+                            ExpenseForm(
+                              bottomContentPadding:
+                                  widget.isBottomNavigationActive
+                                      ? AppNavigationMetrics.contentEndPadding
+                                      : 45,
+                              buttonTopSpacing: 24,
+                            ),
+                            IncomeForm(
+                              bottomContentPadding:
+                                  widget.isBottomNavigationActive
+                                      ? AppNavigationMetrics.contentEndPadding
+                                      : 45,
+                              buttonTopSpacing: 24,
+                            ),
+                            TransferForm(
+                              bottomContentPadding:
+                                  widget.isBottomNavigationActive
+                                      ? AppNavigationMetrics.contentEndPadding
+                                      : 45,
+                              buttonTopSpacing: 24,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

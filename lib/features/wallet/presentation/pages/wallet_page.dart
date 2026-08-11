@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/design_system/app_navigation_metrics.dart';
 import '../../../../shared/presentation/widgets/app_balance_hero_card.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
 import '../../../../shared/presentation/widgets/app_glass_surface.dart';
 import '../../../../shared/presentation/widgets/app_main_page_header.dart';
@@ -49,9 +49,12 @@ extension on _WalletFilter {
 }
 
 class WalletPage extends StatefulWidget {
-  const WalletPage({this.showBackButton = true, super.key});
+  const WalletPage({
+    this.isBottomNavigationActive = false,
+    super.key,
+  });
 
-  final bool showBackButton;
+  final bool isBottomNavigationActive;
 
   @override
   State<WalletPage> createState() => _WalletPageState();
@@ -143,7 +146,7 @@ class _WalletPageState extends State<WalletPage> {
           child: Column(
             children: [
               _WalletHeader(
-                showBackButton: widget.showBackButton,
+                isBottomNavigationActive: widget.isBottomNavigationActive,
                 combinedBalance: _combinedBalance,
                 isPrivacyEnabled: _isPrivacyEnabled,
                 onPrivacyToggle: () {
@@ -228,21 +231,42 @@ class _WalletPageState extends State<WalletPage> {
                         ),
                       ),
                       Expanded(
-                        child: wallets.isEmpty
-                            ? const _EmptyWalletResult()
-                            : ListView.builder(
-                                padding:
-                                    const EdgeInsets.fromLTRB(24, 4, 24, 116),
-                                itemCount: wallets.length,
-                                itemBuilder: (context, index) {
-                                  final wallet = wallets[index];
-                                  return WalletCard(
-                                    wallet: wallet,
-                                    isSensitiveDataVisible: !_isPrivacyEnabled,
-                                    onTap: () => _openDetail(wallet),
-                                  );
-                                },
-                              ),
+                        child: Padding(
+                          key: const ValueKey(
+                            'wallet-bottom-navigation-clearance',
+                          ),
+                          padding: EdgeInsets.only(
+                            bottom: widget.isBottomNavigationActive
+                                ? AppNavigationMetrics.bottomViewportInset
+                                : 0,
+                          ),
+                          child: ClipRect(
+                            key: const ValueKey('wallet-content-clip'),
+                            child: wallets.isEmpty
+                                ? const _EmptyWalletResult()
+                                : ListView.builder(
+                                    padding: EdgeInsets.fromLTRB(
+                                      24,
+                                      4,
+                                      24,
+                                      widget.isBottomNavigationActive
+                                          ? AppNavigationMetrics
+                                              .contentEndPadding
+                                          : 32,
+                                    ),
+                                    itemCount: wallets.length,
+                                    itemBuilder: (context, index) {
+                                      final wallet = wallets[index];
+                                      return WalletCard(
+                                        wallet: wallet,
+                                        isSensitiveDataVisible:
+                                            !_isPrivacyEnabled,
+                                        onTap: () => _openDetail(wallet),
+                                      );
+                                    },
+                                  ),
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -258,14 +282,14 @@ class _WalletPageState extends State<WalletPage> {
 
 class _WalletHeader extends StatelessWidget {
   const _WalletHeader({
-    required this.showBackButton,
+    required this.isBottomNavigationActive,
     required this.combinedBalance,
     required this.isPrivacyEnabled,
     required this.onPrivacyToggle,
     required this.onAddTap,
   });
 
-  final bool showBackButton;
+  final bool isBottomNavigationActive;
   final double combinedBalance;
   final bool isPrivacyEnabled;
   final VoidCallback onPrivacyToggle;
@@ -275,15 +299,24 @@ class _WalletHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        AppMainPageHeader(
-          title: 'Dompet',
-          leading: showBackButton ? const AppBackButton(light: true) : null,
-          action: AppGlassIconButton(
-            tooltip: 'Tambah dompet',
-            onPressed: onAddTap,
-            icon: Icons.add_rounded,
+        if (isBottomNavigationActive)
+          AppMainPageHeader(
+            title: 'Dompet',
+            action: AppGlassIconButton(
+              tooltip: 'Tambah dompet',
+              onPressed: onAddTap,
+              icon: Icons.add_rounded,
+            ),
+          )
+        else
+          AppMainPageHeader.detail(
+            title: 'Dompet',
+            action: AppGlassIconButton(
+              tooltip: 'Tambah dompet',
+              onPressed: onAddTap,
+              icon: Icons.add_rounded,
+            ),
           ),
-        ),
         const SizedBox(height: 10),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),

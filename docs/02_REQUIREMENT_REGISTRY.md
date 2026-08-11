@@ -32,7 +32,7 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
 | **REQ-MOD-005** | Pengaturan Keamanan (PIN & Biometric) | Kategori A (UI Stabil) | ✅ 100% Selesai | ⏳ Pending Refactor |
 | **REQ-MOD-006** | Pengaturan Tema & ARB Localization | Kategori A (UI Stabil) | ✅ 100% Selesai | ⏳ Pending Refactor |
 | **REQ-MOD-007** | Form Transaksi Cerdas 3-in-1 | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
-| **REQ-MOD-008** | Manajemen Tagihan (Bills List & Add) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
+| **REQ-MOD-008** | Manajemen Tagihan (Bills Management) | Kategori B (Semi-Dinamis) | ✅ UI & Visual QA Selesai | 🟡 Mock Repository; Backend Pending |
 | **REQ-MOD-009** | Manajemen Utang-Piutang (Debt Module) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
 | **REQ-MOD-010** | Kalkulator Cicilan Otomatis (Tenure Engine)| Kategori B (Semi-Dinamis) | ❌ Belum Slicing | ❌ Belum Ada |
 | **REQ-MOD-011** | Target Perencanaan Tabungan (Financial Goals) | Kategori B (Semi-Dinamis) | ✅ 100% Selesai | ⏳ Pending Refactor |
@@ -84,9 +84,24 @@ Untuk mempermudah manajemen pengerjaan tugas oleh Agen AI, seluruh sub-modul lay
     * **Kondisi Transfer Aset:** Membuka kolom input: *Jumlah Uang, Tanggal, Dompet Sumber (Asal), Dompet Tujuan (Destinasi), Biaya Admin (Opsional, Angka Bulat), Catatan*.
 
 ### REQ-MOD-008: Manajemen Tagihan (Bills Management Engine)
-* **Fungsionalitas Kunci:** * Mencatat daftar pengeluaran rutin berulang pengguna (Sewa Kos, Netflix, Listrik, Internet).
-    * Menampilkan status pelunasan bulan berjalan secara visual (Hijau: Lunas, Kuning: Mendekati Jatuh Tempo, Merah: Terlewat/Tunggakan).
+* **Cakupan Layar:** Daftar tagihan, kalender tagihan, tambah tagihan, dan detail tagihan.
+* **Fungsionalitas Kunci:**
+    * Mencatat daftar pengeluaran rutin berulang pengguna (Sewa Kos, Netflix, Listrik, Internet).
+    * Menampilkan status pelunasan bulan berjalan secara visual: Hijau untuk Lunas, Kuning untuk jatuh tempo dalam 3 hari kalender, Merah untuk Terlewat/Tunggakan, dan Netral untuk Terjadwal lebih dari 3 hari.
+    * Status dihitung relatif terhadap awal hari lokal perangkat. Tagihan hanya berstatus Lunas jika memiliki waktu pelunasan pada siklus aktif.
     * Form Tambah Tagihan wajib memuat konfigurasi frekuensi siklus berulang (Enum: Mingguan, Bulanan, Tahunan).
+    * Kalender menampilkan penanda pada tanggal yang memiliki tagihan dan daftar agenda untuk tanggal yang dipilih.
+    * Aksi Tandai Lunas wajib meminta konfirmasi pengguna. Pada Fase 3A aksi memperbarui mock repository; pencatatan transaksi dan pemotongan saldo dompet menunggu integrasi Fase 3D.
+* **Masukan Data Wajib (Input Fields):**
+    1. Nama Tagihan (Teks, maksimal 40 karakter).
+    2. Kategori (Enum: Hunian, Langganan, Utilitas, Pendidikan, Asuransi, Lainnya).
+    3. Nominal (Angka bulat positif dengan `RupiahInputFormatter`).
+    4. Tanggal Jatuh Tempo Berikutnya (Tanggal, tidak boleh sebelum hari ini).
+    5. Frekuensi (Enum: Mingguan, Bulanan, Tahunan).
+    6. Dompet Pembayaran (Pilihan nama dompet aktif).
+    7. Pengingat (Boolean, aktif secara default).
+    8. Catatan (Teks opsional, maksimal 100 karakter).
+* **State Wajib:** Initial loading menggunakan skeleton, daftar kosong menggunakan empty state, kegagalan menyediakan aksi coba lagi, dan mutasi tambah/pelunasan tidak boleh menghilangkan daftar yang sudah tampil.
 
 ### REQ-MOD-009: Manajemen Utang-Piutang (Debt Module Screen)
 * **Fungsionalitas Kunci:** * Memisahkan daftar pencatatan secara tegas antara Dana Masuk yang Wajib Dikembalikan (Utang) dan Dana Keluar yang Akan Diterima Kembali (Piutang).

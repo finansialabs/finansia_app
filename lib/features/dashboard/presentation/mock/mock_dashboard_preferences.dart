@@ -8,5 +8,5 @@ const List<QuickActionType> mockFavoriteActionTypes = [
   QuickActionType.wallet,
   QuickActionType.kpr,
   QuickActionType.report,
-  QuickActionType.income,
+  QuickActionType.bill,
 ];

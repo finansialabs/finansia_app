@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/presentation/widgets/app_balance_hero_card.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_clipped_sheet.dart';
 import '../../../../shared/presentation/widgets/app_main_page_header.dart';
 import '../../../../shared/presentation/widgets/skeleton_shimmer.dart';
@@ -42,9 +41,8 @@ class _TransactionDetailPageState extends ConsumerState<TransactionDetailPage> {
           bottom: false,
           child: Column(
             children: [
-              const AppMainPageHeader(
+              const AppMainPageHeader.detail(
                 title: 'Detail Transaksi',
-                leading: AppBackButton(light: true),
               ),
               if (transactionId == null)
                 const Expanded(child: _MissingTransaction())

@@ -5,6 +5,12 @@ import '../features/analytics/presentation/pages/analytics_page.dart';
 import '../features/analytics/domain/entities/analytics_export_request.dart';
 import '../features/analytics/presentation/pages/analytics_export_page.dart';
 
+// --- IMPORT MODULE BILLS ---
+import '../features/bills/presentation/pages/add_bill_page.dart';
+import '../features/bills/presentation/pages/bill_calendar_page.dart';
+import '../features/bills/presentation/pages/bill_detail_page.dart';
+import '../features/bills/presentation/pages/bills_list_page.dart';
+
 // --- IMPORT MODULE AUTH ---
 import '../features/onboarding/presentation/pages/splash_page.dart';
 import '../features/onboarding/presentation/pages/onboarding_page.dart';
@@ -162,6 +168,32 @@ class AppRouter {
           request: state.extra is AnalyticsExportRequest
               ? state.extra! as AnalyticsExportRequest
               : null,
+        ),
+      ),
+
+      // --- BILLS ROUTES ---
+      GoRoute(
+        path: '/bills',
+        name: 'bills',
+        builder: (context, state) => const BillsListPage(),
+      ),
+      GoRoute(
+        path: '/bills/calendar',
+        name: 'bills-calendar',
+        builder: (context, state) => const BillCalendarPage(),
+      ),
+      GoRoute(
+        path: '/bills/add',
+        name: 'bills-add',
+        builder: (context, state) => const AddBillPage(),
+      ),
+      GoRoute(
+        path: '/bills/detail',
+        name: 'bills-detail',
+        builder: (context, state) => BillDetailPage(
+          billId: state.extra is String
+              ? state.extra! as String
+              : 'bill-electricity',
         ),
       ),
 

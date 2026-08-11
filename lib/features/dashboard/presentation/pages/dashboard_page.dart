@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/design_system/app_navigation_metrics.dart';
 import '../../../../shared/presentation/widgets/app_avatar.dart';
 import '../../../../shared/presentation/widgets/app_clipped_sheet.dart';
 import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
@@ -100,17 +101,29 @@ class _DashboardClippedSheet extends StatelessWidget {
           offset: Offset(0, -10),
         ),
       ],
-      child: CustomScrollView(
-        physics: ClampingScrollPhysics(),
-        slivers: [
-          SliverToBoxAdapter(child: SizedBox(height: 30)),
-          SliverToBoxAdapter(child: QuickActionGrid()),
-          SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: PromoCarousel()),
-          SliverToBoxAdapter(child: SizedBox(height: 32)),
-          SliverToBoxAdapter(child: RecentTransactions()),
-          SliverToBoxAdapter(child: SizedBox(height: 104)),
-        ],
+      child: Padding(
+        key: ValueKey('dashboard-bottom-navigation-clearance'),
+        padding: EdgeInsets.only(
+          bottom: AppNavigationMetrics.bottomViewportInset,
+        ),
+        child: ClipRect(
+          child: CustomScrollView(
+            physics: ClampingScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(child: SizedBox(height: 30)),
+              SliverToBoxAdapter(child: QuickActionGrid()),
+              SliverToBoxAdapter(child: SizedBox(height: 24)),
+              SliverToBoxAdapter(child: PromoCarousel()),
+              SliverToBoxAdapter(child: SizedBox(height: 32)),
+              SliverToBoxAdapter(child: RecentTransactions()),
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: AppNavigationMetrics.contentEndPadding,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

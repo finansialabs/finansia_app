@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_clipped_sheet.dart';
 import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
 import '../../../../shared/presentation/widgets/app_glass_surface.dart';
@@ -31,9 +30,8 @@ class AnalyticsExportPage extends StatelessWidget {
           bottom: false,
           child: Column(
             children: [
-              AppMainPageHeader(
+              AppMainPageHeader.detail(
                 title: 'Preview Export',
-                leading: const AppBackButton(light: true),
                 action: exportRequest == null
                     ? null
                     : AppGlassIconButton(

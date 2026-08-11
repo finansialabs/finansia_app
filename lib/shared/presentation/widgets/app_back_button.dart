@@ -20,25 +20,22 @@ class AppBackButton extends StatelessWidget {
         ? AppColors.glassWhite.withValues(alpha: 0.16)
         : AppColors.neutral900.withValues(alpha: 0.08);
 
-    return Padding(
-      padding: const EdgeInsets.only(left: 8),
-      child: IconButton(
-        onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
-        style: IconButton.styleFrom(
-          fixedSize: const Size.square(40),
-          backgroundColor: AppColors.transparent,
-          foregroundColor: foregroundColor,
-          hoverColor: overlayColor,
-          highlightColor: overlayColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          padding: EdgeInsets.zero,
+    return IconButton(
+      onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
+      style: IconButton.styleFrom(
+        fixedSize: const Size.square(40),
+        backgroundColor: AppColors.transparent,
+        foregroundColor: foregroundColor,
+        hoverColor: overlayColor,
+        highlightColor: overlayColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
         ),
-        icon: const Icon(
-          Icons.arrow_back_rounded,
-          size: 26,
-        ),
+        padding: EdgeInsets.zero,
+      ),
+      icon: const Icon(
+        Icons.arrow_back_rounded,
+        size: 26,
       ),
     );
   }

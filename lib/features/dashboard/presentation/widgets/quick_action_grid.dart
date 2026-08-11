@@ -27,7 +27,9 @@ class _QuickActionGridState extends State<QuickActionGrid> {
     QuickActionType.kpr: '/kpr',
     QuickActionType.planning: '/planning',
     QuickActionType.scanner: '/scanner',
-    // TODO(Fase 3A): Tambahkan route bill, report, dan debt setelah screen dibuat.
+    QuickActionType.bill: '/bills',
+    QuickActionType.report: '/analytics',
+    // TODO(Fase 3A): Tambahkan route debt setelah screen dibuat.
   };
 
   void _handleActionTap(QuickActionType type) {

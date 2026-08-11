@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
 import '../../../../shared/presentation/widgets/app_clipped_sheet.dart';
 import '../../../../shared/presentation/widgets/app_date_picker.dart';
 import '../../../../shared/presentation/widgets/app_glass_icon_button.dart';
@@ -136,9 +135,8 @@ class _TransactionHistoryPageState
           bottom: false,
           child: Column(
             children: [
-              const AppMainPageHeader(
+              const AppMainPageHeader.detail(
                 title: 'Riwayat Transaksi',
-                leading: AppBackButton(light: true),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),

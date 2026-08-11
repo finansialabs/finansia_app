@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/presentation/widgets/app_back_button.dart';
+import '../../../../shared/design_system/app_navigation_metrics.dart';
 import '../../../../shared/presentation/widgets/app_balance_hero_card.dart';
 import '../../../../shared/presentation/widgets/app_date_picker.dart';
 import '../../../../shared/presentation/widgets/app_main_page_header.dart';
@@ -22,9 +22,12 @@ import '../widgets/analytics_filter_bar.dart';
 import '../widgets/analytics_states.dart';
 
 class AnalyticsPage extends ConsumerStatefulWidget {
-  const AnalyticsPage({this.showBackButton = true, super.key});
+  const AnalyticsPage({
+    this.isBottomNavigationActive = false,
+    super.key,
+  });
 
-  final bool showBackButton;
+  final bool isBottomNavigationActive;
 
   @override
   ConsumerState<AnalyticsPage> createState() => _AnalyticsPageState();
@@ -88,34 +91,60 @@ class _AnalyticsPageState extends ConsumerState<AnalyticsPage> {
           bottom: false,
           child: Column(
             children: [
-              AppMainPageHeader(
-                title: 'Laporan',
-                leading: widget.showBackButton
-                    ? const AppBackButton(light: true)
-                    : null,
-                action: AnalyticsExportMenuButton(
-                  onSelected: _openExportPreview,
-                  enabled: state.status == AnalyticsStatus.data,
+              if (widget.isBottomNavigationActive)
+                AppMainPageHeader(
+                  title: 'Laporan',
+                  action: AnalyticsExportMenuButton(
+                    onSelected: _openExportPreview,
+                    enabled: state.status == AnalyticsStatus.data,
+                  ),
+                )
+              else
+                AppMainPageHeader.detail(
+                  title: 'Laporan',
+                  action: AnalyticsExportMenuButton(
+                    onSelected: _openExportPreview,
+                    enabled: state.status == AnalyticsStatus.data,
+                  ),
                 ),
-              ),
               Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 112),
-                  children: [
-                    AnalyticsFilterBar(
-                      filter: state.filter,
-                      onPeriodChanged: controller.selectPeriod,
-                      onDateRangeTap: _selectDateRange,
-                      onClearDateRange: controller.clearDateRange,
+                child: Padding(
+                  key: const ValueKey(
+                    'analytics-bottom-navigation-clearance',
+                  ),
+                  padding: EdgeInsets.only(
+                    bottom: widget.isBottomNavigationActive
+                        ? AppNavigationMetrics.bottomViewportInset
+                        : 0,
+                  ),
+                  child: ClipRect(
+                    key: const ValueKey('analytics-content-clip'),
+                    child: ListView(
+                      padding: EdgeInsets.fromLTRB(
+                        20,
+                        8,
+                        20,
+                        widget.isBottomNavigationActive
+                            ? AppNavigationMetrics.contentEndPadding
+                            : 32,
+                      ),
+                      children: [
+                        AnalyticsFilterBar(
+                          filter: state.filter,
+                          onPeriodChanged: controller.selectPeriod,
+                          onDateRangeTap: _selectDateRange,
+                          onClearDateRange: controller.clearDateRange,
+                        ),
+                        const SizedBox(height: 18),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          switchInCurve: Curves.easeOut,
+                          switchOutCurve: Curves.easeIn,
+                          child: _buildContent(state, controller),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 18),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 220),
-                      switchInCurve: Curves.easeOut,
-                      switchOutCurve: Curves.easeIn,
-                      child: _buildContent(state, controller),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ],

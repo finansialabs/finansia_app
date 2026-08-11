@@ -120,13 +120,14 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 
 ## BAB 6: Feature Gap Audit (Routes & Pages)
 
-### 6.1 Route Aktif Saat Ini (23 routes)
+### 6.1 Route Aktif Saat Ini (27 routes)
 ```
 /, /onboarding, /login, /register, /pin, /lockscreen, /biometric,
 /forgot-password, /main, /dashboard, /wallet, /wallet/detail,
 /wallet/add, /wallet/edit, /transaction, /transactions/history,
 /transactions/detail,
-/analytics, /analytics/export, /kpr, /planning, /scanner, /profile
+/analytics, /analytics/export, /bills, /bills/calendar, /bills/add,
+/bills/detail, /kpr, /planning, /scanner, /profile
 ```
 
 ### 6.2 Gap Routes per Module
@@ -138,10 +139,10 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | | `/wallet/edit` | ✅ IMPLEMENTED |
 | **Transaction** | `/transactions/history` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | | `/transactions/detail` | ✅ IMPLEMENTED & VISUAL QA PASSED |
-| **Bills** | `/bills` | ❌ MISSING |
-| | `/bills/calendar` | ❌ MISSING |
-| | `/bills/add` | ❌ MISSING |
-| | `/bills/detail` | ❌ MISSING |
+| **Bills** | `/bills` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| | `/bills/calendar` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| | `/bills/add` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| | `/bills/detail` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | **Debt** | `/debt` | ❌ MISSING |
 | | `/debt/add` | ❌ MISSING |
 | | `/debt/detail` | ❌ MISSING |
@@ -167,10 +168,10 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 | **Transaction** | `transaction_history_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | | `transaction_detail_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | **Analytics** | `analytics_export_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
-| **Bills** | `bills_list_page.dart` | ❌ MISSING |
-| | `bill_calendar_page.dart` | ❌ MISSING |
-| | `add_subscription_page.dart` | ❌ MISSING |
-| | `bill_detail_page.dart` | ❌ MISSING |
+| **Bills** | `bills_list_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| | `bill_calendar_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| | `add_bill_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
+| | `bill_detail_page.dart` | ✅ IMPLEMENTED & VISUAL QA PASSED |
 | **Debt** | `debt_list_page.dart` | ❌ MISSING |
 | | `add_debt_page.dart` | ❌ MISSING |
 | | `debt_detail_page.dart` | ❌ MISSING |
@@ -188,7 +189,7 @@ Catatan verifikasi 27 Juli 2026: `flutter analyze` lulus tanpa warning/issue dan
 1. [x] Wallet: detail, tambah, edit
 2. [x] Transaction: history, detail
 3. [x] Analytics: export preview, data/domain, chart final
-4. [ ] Bills: lengkapi struktur data/domain, list, kalender, tambah, detail
+4. [x] Bills: struktur data/domain, list, kalender, tambah, detail
 5. [ ] Debt: list, tambah, detail
 6. [ ] Planning: detail, tambah, completed
 7. [ ] Profile: edit, change PIN, theme, about
@@ -209,6 +210,23 @@ preview export PDF/XLS, chart, scroll, dan navigasi kategori ke riwayat transaks
 lulus tanpa overflow maupun error runtime. Regression test ditambahkan untuk
 filter awal riwayat transaksi dari route Analytics.
 
+Catatan verifikasi 30 Juli 2026: Bills Management lulus `dart format .`,
+`flutter analyze`, 34 automated tests, debug APK build, serta Visual QA pada
+perangkat Android fisik SM-G990E. Quick Action Tagihan, daftar dan filter,
+kalender dan agenda, form tambah, detail, dialog konfirmasi, serta mutasi tandai
+lunas lulus tanpa overflow maupun error runtime. Integrasi transaksi/saldo dan
+backend tetap dijadwalkan pada Fase 3D. Aset Lottie `bill_empty.json` dan
+`bill_paid.json` belum tersedia; UI sementara memakai fallback Material dan
+SnackBar.
+
+Catatan verifikasi 30 Juli 2026: standardisasi header kontekstual dan viewport
+bottom navigation lulus `flutter analyze`, 39 automated tests, serta Visual QA
+pada perangkat Android fisik SM-G990E melalui Start Debugging/Hot Reload/Hot
+Restart VS Code. Tagihan dan seluruh screen turunan memakai header detail;
+Transaksi, Laporan, dan Dompet berubah antara header main/detail berdasarkan
+konteks bottom navigation atau Quick Action. Konten Dashboard, Transaksi,
+Laporan, dan Dompet keluar dari viewport sebelum mencapai FAB atau navbar.
+
 1. Dashboard tetap **UI LOCKED** dan tidak masuk daftar redesign
 2. Screen baru wajib menggunakan `CurrencyFormatter`, `AppAvatar`, `AppColors`
 3. Background default menggunakan `bg_dashboard.png` melalui `AppDefaultBackground`
@@ -216,6 +234,8 @@ filter awal riwayat transaksi dari route Analytics.
 5. Route baru wajib dicatat di dokumentasi ini
 6. Loading state seluruh screen menggunakan skeleton
 7. Lottie hanya untuk success, error, empty state, AI processing
+8. Header mengikuti FIN-ADR-021: layout utama hanya aktif di dalam shell bottom
+   nav; route standalone/Quick Action memakai layout detail dan tombol kembali
 
 ---
 
